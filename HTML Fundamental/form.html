@@ -34,6 +34,21 @@
         button:hover {
             background-color: #45a049;
         }
+        
+        .ex1 {
+            margin-top: 40px;
+            padding: 20px;
+            border: 2px solid #000;
+            border-radius: 10px;
+
+        }
+        .ex2 {
+            margin-top: 40px;
+            padding: 20px;
+            border: 2px solid #000;
+            border-radius: 10px;
+        }
+
     </style>
 </head>
 <body>
@@ -70,9 +85,54 @@
         <input type="file" id="upload" name="upload" required>
         <button type="submit">Submit</button>
 
+    
+    </select>
 
-    <div>
-        
+
+    <!-- Exercise 1: Contact Form (20 min) -->
+    <div class="ex1">
+        <h1>Contact us</h1>
+        <form action="submit">
+            <label for="name">Name:
+                <input type="text" id="name" name="name" required />
+            </label>
+            <label for="email">Email:
+                <input type="email" id="email" name="email" required />
+            </label>
+            <label for="phone">Phone:
+                <input type="tel" id="phone" name="phone" required />   
+            </label>
+            <label for="message">Message:
+                <textarea id="message" name="message" rows="4" required></textarea> 
+            </label>
+            <button type="submit">Submit</button>
+        </form>
     </div>
+
+
+    <!-- Exercise 2: Registration Form (20 min) -->
+     <div class="ex2">
+        <h1>Create Account</h1>
+        <form action="submit">
+            <label for="username">Username:
+                <input type="text" id="username" name="username" required />
+            </label>
+            <label for="password">Password:
+                <input type="password" id="password" name="password" required />
+            </label>
+            <label for="confirm-password">Confirm Password:
+                <input type="password" id="confirm-password" name="confirm-password" required />
+            </label>
+            <label for="email">Email:
+                <input type="email" id="email" name="email" required />
+            </label>
+            <label for="dob">Date of Birth:
+                <input type="date" id="dob" name="dob" required />
+            </label>
+            <button type="submit">Register</button>
+        </form>
+     </div>
+
+     
 </body>
 </html>
