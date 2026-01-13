@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Survey</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background-color: #f4f6f8;
+            color: #333;
+        }
+        header {
+            background-color: #2563eb;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main */
+        main {
+            max-width: 800px;
+            margin: 2rem auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        section {
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            color: #2563eb;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 0.6rem;
+            margin-top: 0.4rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 0.4rem;
+        }
+
+        p {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+        button {
+            background-color: #2563eb;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1e40af;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: #111827;
+            color: white;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Customer Satisfaction Survey</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Survey</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+    <main>
+        <form action="#" method="post">
+            <section>
+                <h2>Personal Information</h2>
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required minlength="2" maxlength="50">
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" required min="13" max="120">
+            </section>
+            <section>
+                <h2>Service Experience</h2>
+
+                <p>How satisfied are you with our service?</p>
+                <input type="radio" name="satisfaction" value="very-satisfied" required> Very Satisfied<br>
+                <input type="radio" name="satisfaction" value="satisfied"> Satisfied<br>
+                <input type="radio" name="satisfaction" value="neutral"> Neutral<br>
+                <input type="radio" name="satisfaction" value="dissatisfied"> Dissatisfied<br>
+
+                <br>
+
+                <p>How often do you use our service?</p>
+                <input type="radio" name="usage" value="daily" required> Daily<br>
+                <input type="radio" name="usage" value="weekly"> Weekly<br>
+                <input type="radio" name="usage" value="monthly"> Monthly<br>
+                <input type="radio" name="usage" value="rarely"> Rarely<br>
+            </section>
+
+            <!-- Checkboxes -->
+            <section>
+                <h2>Features Used</h2>
+
+                <p>Which features do you use? (Select all that apply)</p>
+                <input type="checkbox" value="dashboard"> Dashboard<br>
+                <input type="checkbox" value="notifications"> Notifications<br>
+                <input type="checkbox" value="reports"> Reports<br>
+                <input type="checkbox" value="support"> Customer Support<br>
+                <input type="checkbox" value="mobile"> Mobile App<br>
+            </section>
+
+            <!-- Rating -->
+            <section>
+                <h2>Overall Rating</h2>
+
+                <p>Rate our service (1 = Poor, 5 = Excellent)</p>
+                <input type="radio" name="rating" value="1" required> 1
+                <input type="radio" name="rating" value="2"> 2
+                <input type="radio" name="rating" value="3"> 3
+                <input type="radio" name="rating" value="4"> 4
+                <input type="radio" name="rating" value="5"> 5
+            </section>
+
+            <!-- Feedback -->
+            <section>
+                <h2>Additional Feedback</h2>
+
+                <label for="comments">Your comments or suggestions</label>
+                <textarea id="comments" name="comments" rows="5"
+                    minlength="10" maxlength="500" required></textarea>
+            </section>
+
+            <!-- Submit -->
+            <button type="submit">Submit Survey</button>
+
+        </form>
+    </main>
+    <footer>
+        <p>Created by Dararith Piseth</p>
+        <p>&copy; 2026 Survey Project</p>
+    </footer>
+</body>
+</html>
