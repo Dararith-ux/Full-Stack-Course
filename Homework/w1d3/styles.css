@@ -91,10 +91,13 @@ main > li ul {
 
 /* Individual skills */
 main > li ul li {
-  list-style: disc;
+  list-style-type: none;
   font-weight: normal;
   margin: 0.3rem 0;
   color: #374151;
+  .js {
+    list-style-image: url(https://cdn-icons-png.flaticon.com/512/5968/5968292.png);
+  }
 }
 
 /* Hover effect */
