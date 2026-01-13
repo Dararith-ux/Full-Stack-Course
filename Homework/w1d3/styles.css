@@ -1,39 +1,111 @@
+/* ===== Global Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== Body ===== */
 body {
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #1f2937;
+  line-height: 1.6;
 }
+
+/* ===== Header ===== */
 header {
-    margin: 0;
-    background-color: rgb(36, 113, 235);
-    padding: 20px 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    h1 {
-        margin: 0;
-        color:white;
-   } 
+  background-color: #2563eb;
+  color: white;
+  padding: 2rem 1rem;
+  text-align: center;
 }
+
+header h1 {
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+}
+
+/* ===== Main Layout ===== */
 main {
-    margin: 0;
-    padding-left: 100px;
-    padding-right: 100px;
-    h3 {
-        text-align: center;
-        margin: 0;
-        padding: 20px 10px;
-        font-weight: 500;
-    }
-    h2{ 
-        display: flex;
-        align-items: center;
-        padding-top: 10px;
-        padding-bottom: 10px;
-        font-weight: 600;
-        margin: 0;
-        padding-left: 50px;
-        border-left: 5px solid rgb(36, 113, 235);
-        background-color: rgb(160, 204, 237);
-    }
+  max-width: 900px;
+  margin: 2.5rem auto;
+  padding: 2rem;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Intro Text ===== */
+main h3 {
+  font-weight: normal;
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+  color: #374151;
+}
+
+/* ===== Section Headings ===== */
+main h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+  color: #2563eb;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 0.4rem;
+}
+
+/* ===== Education List ===== */
+main ul {
+  margin-left: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+main ul li {
+  margin: 0.6rem 0;
+  font-size: 1rem;
+}
+
+/* Emoji spacing */
+main ul li span {
+  margin-right: 0.5rem;
+}
+
+/* ===== My Skills Section ===== */
+
+/* Skill category cards */
+main > li {
+  list-style: none;
+  margin-bottom: 1.5rem;
+  padding: 1.2rem;
+  background-color: #f9fafb;
+  border-left: 5px solid #2563eb;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+/* Nested skill list */
+main > li ul {
+  margin-top: 0.7rem;
+  padding-left: 1.4rem;
+}
+
+/* Individual skills */
+main > li ul li {
+  list-style: disc;
+  font-weight: normal;
+  margin: 0.3rem 0;
+  color: #374151;
+}
+
+/* Hover effect */
+main > li:hover {
+  background-color: #eef2ff;
+  transition: 0.3s ease;
+}
+
+/* ===== Interests Section ===== */
+main p {
+  margin-top: 0.8rem;
+  color: #374151;
+  font-size: 1rem;
 }
