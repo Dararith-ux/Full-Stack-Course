@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Structured Web Page</title>
+    <style>
+        .highlight {
+            background-color: #fff3cd;
+            padding: 4px;
+        }
+
+        .important {
+            color: darkred;
+            font-weight: bold;
+        }
+
+        .feature {
+            border-left: 4px solid #4caf50;
+            padding-left: 10px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body style="background-color: rgb(7, 7, 45); color: white;">
+
+<header>
+    <h1>My Website</h1>
+
+    <!-- Nested Menu (2+ levels deep) -->
+    <nav>
+        <ul>
+            <li>Home</li>
+            <li>Services
+                <ul>
+                    <li>Web Development
+                        <ul>
+                            <li class="deepest">Frontend</li>
+                            <li class="deepest">Backend</li>
+                        </ul>
+                    </li>
+                    <li>Design</li>
+                </ul>
+            </li>
+            <li>Contact</li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <!-- Section 1 -->
+    <section id="about">
+        <h2>About Us</h2>
+
+        <p class="highlight">
+            We are a team passionate about creating meaningful digital experiences.
+        </p>
+
+        <p>
+            Our mission is to build websites that are both functional and visually appealing.
+            We focus on clean code and user-friendly design.
+        </p>
+
+        <div class="feature">
+            <p>This section highlights our core values and goals.</p>
+        </div>
+
+        <ul>
+            <li>Quality development</li>
+            <li>User-focused design</li>
+            <li>Continuous improvement</li>
+        </ul>
+    </section>
+
+    <!-- Section 2 -->
+    <section id="services">
+        <h2>Our Services</h2>
+
+        <p>
+            We provide a variety of services tailored to modern web needs.
+        </p>
+
+        <p class="important">
+            All services are customized based on client requirements.
+        </p>
+
+        <p>
+            From planning to deployment, we ensure a smooth development process.
+        </p>
+
+        <ol>
+            <li>Website Development</li>
+            <li>UI/UX Design</li>
+            <li>Maintenance & Support</li>
+        </ol>
+    </section>
+
+    <!-- Section 3 -->
+    <section id="features">
+        <h3>Key Features</h3>
+
+        <p class="feature">
+            Our platform is designed with performance and scalability in mind.
+        </p>
+
+        <p>
+            We use modern technologies to ensure fast load times and reliability.
+        </p>
+
+        <p class="highlight important">
+            Security and accessibility are top priorities.
+        </p>
+
+        <ul>
+            <li>Responsive design</li>
+            <li>Secure architecture</li>
+            <li>Easy maintenance</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 My Website</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

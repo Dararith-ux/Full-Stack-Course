@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body id="body" class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white flex items-center flex-col justify-center min-h-screen">
+    <h1 id="head" class="text-2xl p-6"> This is the heading</h1>
+    <p id="paragraph" class="text-xl p-6">
+        This is paragraph
+    </p>
+    <div>
+    <button id="button" class="p-6 rounded-md bg-green-600 hover:bg-green-400 cursor-pointer text-lg" >Change content in paragraph</button>
+    <button id="undobutton" class="p-6 rounded-md bg-red-600 hover:bg-red-400 cursor-pointer text-lg" >Undo</button>
+    </div>
+    <div class="pt-8 flex flex-col items-center justify-center gap-12">
+        <h1 id="number" class="text-[36px]">0</h1>
+        <button id="increment" class="bg-green-700 px-6 py-2 rounded-md hover:bg-green-400 cursor-pointer">Click me</button>
+
+    </div>
+    
+    
+    <script>
+        let counter = 0;
+        const btn = document.getElementById("button");
+        const para = document.getElementById("paragraph");
+        const body = document.getElementById("body");
+        const undoBtn = document.getElementById("undobutton");
+        const incrementBtn = document.getElementById("increment");
+        const numberDisplay = document.getElementById("number");
+
+        function changeContent (){
+            para.innerText= "The content has been changed!";
+            body.className = "bg-black text-white flex items-center flex-col justify-center min-h-screen";
+        }
+        function undoChange(){
+
+            para.innerText= "This is paragraph";
+            body.className = "bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white flex items-center flex-col justify-center min-h-screen";
+        }
+        function incrementNumber() {
+            counter++;
+            numberDisplay.innerText = counter;
+        }      
+        btn.addEventListener("click", changeContent)
+        undoBtn.addEventListener("click", undoChange)
+        incrementBtn.addEventListener("click", incrementNumber)
+    </script>
+</body>
+</html>
