@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+</head>
+<body class="h-[100vh]">
+    <p class="lowercase text-orange-400">THIS IS PARAGRAPH</p>
+
+    <button class="btn px-6 py-2 bg-green-500 rounded-lg">Toggle Text Color</button>
+    <button class="btn2 px-6 py-2 bg-yellow-500 rounded-lg ml-4">Dark mode</button>
+
+<div class="flex flex-row pt-10">
+    <div>
+        <div class="input flex flex-col">
+        <input class="text-lg px-4 py-1 bg-gray-200 border border-blue-500 rounded-md ml-4 hover:bg-gray-100 hover:text-gray-600" type="text" placeholder="Enter name here">
+        <p class="error-msg ml-4 text-sm text-red-500 hidden">Error! Please input the field</p>
+        </div>
+    </div>
+    
+    
+    <button class="send-btn w-[200px] text-lg text-black px-4 py-1 bg-green-400 rounded-md ml-4 hover:bg-gray-100 hover:text-gray-600">Send name</button>
+</div>
+
+<div class="pt-10">
+    <div class="flex flex-row">
+        <button id="add-child-btn" class="px-6 py-2 bg-blue-500 rounded-lg ml-4">Add Child</button>
+        <button id="remove-child-btn" class="px-6 py-2 bg-red-500 rounded-lg ml-4">Remove Child</button>
+    </div>
+    <div id="child-container" class="pt-4 ml-4">
+        <!-- New children will be appended here -->
+    </div>
+</div>
+    
+    <script src="dom.js"></script>
+</body>
+</html>
