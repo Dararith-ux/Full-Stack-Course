@@ -8,59 +8,109 @@
 </head>
 <body>
     <header>
-        <div class="header">
-            <div class="logo">
-                <img src="https://cdn-icons-png.flaticon.com/512/7412/7412615.png" alt="">
-            </div>
-            <div class="nav">
-                <ul class="nav-element">
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">About</a></li>
-                    <li><a href="#">Services</a></li>
-                    <li><a href="#">Contact</a></li>
-                    <li><a href="#">Subscribe</a></li>
-                </ul>
+        <div class="container">
+            <div class="header">
+                <div class="logo">
+                    <img src="https://cdn-icons-png.flaticon.com/512/7412/7412615.png" alt="">
+                </div>
+                <div class="nav">
+                    <ul class="nav-element">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Subscribe</a></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </header>
     <main>
-        <div class="hero-section">
-            <div class="hero-content">
-                <h1>Welcome to Our Website</h1>
-                <div class="para">
-                    <p>Your journey to excellence starts here.</p>
-                    <p> Explore our services and offerings to find out more.</p>
+        <div class="container">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1>Welcome to Our Website</h1>
+                    <div class="para">
+                        <p>Your journey to excellence starts here.</p>
+                        <p> Explore our services and offerings to find out more.</p>
+                    </div>
+                    <div class="button-container">
+                        <button class="cta-button">Get Started</button>
+                        <button class="cta-button">Contact me</button>
+                    </div>
                 </div>
-                <div class="button-container">
-                    <button class="cta-button">Get Started</button>
-                    <button class="cta-button">Contact me</button>
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bGFuZGluZ3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Hero Image" class="hero-image">
                 </div>
             </div>
-            <div class="image-container">
-                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bGFuZGluZ3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Hero Image" class="hero-image">
+
+
+            <!-- feature cards -->
+             <div class="feature-section">
+                <div class="feature-card">
+                    <img class="img" src="https://cdn-icons-png.flaticon.com/512/190/190411.png" alt="Feature 1">
+                    <h3>Feature One</h3>
+                    <p>Discover the amazing benefits of our first feature.</p>
+                </div>
+                <div class="feature-card">
+                    <img class="img" src="https://cdn-icons-png.flaticon.com/512/190/190422.png" alt="Feature 2">
+                    <h3>Feature Two</h3>
+                    <p>Explore how our second feature can enhance your experience.</p>
+                </div>
+                <div class="feature-card">
+                    <img class="img" src="https://cdn-icons-png.flaticon.com/512/190/190406.png" alt="Feature 3">
+                    <h3>Feature Three</h3>
+                    <p>Learn more about the advantages of our third feature.</p>
+                </div>
+             </div>
+             <!-- Gallery Section -->
+             <section class="gallery-section">
+                <div class="gallery-container">
+                    <div class="gallery-item"><img src="https://picsum.photos/300/300?random=1" alt="Placeholder Image"></div>
+                    <div class="gallery-item"><img src="https://picsum.photos/300/300?random=2" alt="Placeholder Image"></div>
+                    <div class="gallery-item"><img src="https://picsum.photos/300/300?random=3" alt="Placeholder Image"></div>
+                    <div class="gallery-item"><img src="https://picsum.photos/300/300?random=4" alt="Placeholder Image"></div>
+                    <div class="gallery-item"><img src="https://picsum.photos/300/300?random=5" alt="Placeholder Image"></div>
+                    <div class="gallery-item"><img src="https://picsum.photos/300/300?random=6" alt="Placeholder Image"></div>
+                    <div class="gallery-item"><img src="https://picsum.photos/300/300?random=7" alt="Placeholder Image"></div>
+                    <div class="gallery-item"><img src="https://picsum.photos/300/300?random=8" alt="Placeholder Image"></div>
+                    <div class="gallery-item"><img src="https://picsum.photos/300/300?random=9" alt="Placeholder Image"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384005.png" alt="Facebook"></a>
+                        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384017.png" alt="Twitter"></a>
+                        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384015.png" alt="Instagram"></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Newsletter</h4>
+                    <form>
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Your Company. All rights reserved.</p>
             </div>
         </div>
-
-
-        <!-- feature cards -->
-         <div class="feature-section">
-            <div class="feature-card">
-                <img class="img" src="https://cdn-icons-png.flaticon.com/512/190/190411.png" alt="Feature 1">
-                <h3>Feature One</h3>
-                <p>Discover the amazing benefits of our first feature.</p>
-            </div>
-            <div class="feature-card">
-                <img class="img" src="https://cdn-icons-png.flaticon.com/512/190/190422.png" alt="Feature 2">
-                <h3>Feature Two</h3>
-                <p>Explore how our second feature can enhance your experience.</p>
-            </div>
-            <div class="feature-card">
-                <img class="img" src="https://cdn-icons-png.flaticon.com/512/190/190406.png" alt="Feature 3">
-                <h3>Feature Three</h3>
-                <p>Learn more about the advantages of our third feature.</p>
-            </div>
-         </div>
-
-    </main>
+    </footer>
 </body>
 </html>
