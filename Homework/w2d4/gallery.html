@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="gallery.css" />
+    
+  <body>
+    <div class="gallery-grid">
+    </div>
+
+    <div id="modal" class="modal hidden">
+      <button class="close-btn">&times;</button>
+
+      <div class="modal-content">
+        <img id="modal-image" src="" alt="" />
+        <p id="modal-caption"></p>
+        <p id="image-counter"></p>
+      </div>
+      <button class="nav-btn next-btn">›</button>
+      <button class="nav-btn prev-btn">‹</button>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="gallery.js"></script>
+  </body>
+</html>
