@@ -23,9 +23,10 @@ const images =[
 
 const galleryGrid = document.querySelector('.gallery-grid');
 
-images.forEach(image => {
+images.forEach((image, index) => {
     const imageCard = document.createElement('div');
-    imageCard.classList = 'gallery-card w-[100px] h-[100px]';
+    imageCard.classList = 'image-card w-[100px] h-[100px] flex justify-center items-center overflow-hidden rounded-lg shadow-md cursor-pointer';
+    imageCard.dataset.index = index.toString();
 
     const img = document.createElement('img');
     img.src = image.src;
@@ -33,6 +34,34 @@ images.forEach(image => {
 
     imageCard.appendChild(img);
     galleryGrid.appendChild(imageCard);
+
+    imageCard.addEventListener('click', () => {
+        console.log('clicked index:', index);
+        openModal(index);
+    });
 }
 )
 
+const modal = document.getElementById("modal");
+const modalImage = document.getElementById("modal-image");
+const modalCaption = document.getElementById("modal-caption");
+const imageCounter = document.getElementById("image-counter");
+const closeBtn = document.querySelector(".close-btn");
+
+function openModal(index) {
+    modal.classList.remove("hidden");
+    modalImage.src = images[index].src;
+    modalImage.alt = images[index].caption;
+    modalCaption.textContent = images[index].caption;
+    imageCounter.textContent = `${index + 1} / ${images.length}`;
+}
+function closeModal() {
+    modal.classList.add("hidden");
+}
+
+closeBtn.addEventListener("click", closeModal);
+modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+        closeModal();
+    }
+});
