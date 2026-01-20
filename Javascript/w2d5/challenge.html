@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-800">
+    <main> 
+
+        <div class="container h-[100vh] flex items-center flex-col justify-center gap-10">
+            <div class="challenge1 flex flex-col justify-center items-center gap-10">
+                <h1 id="number" class="text-5xl text-white">0</h1>
+                <button id="btn" class="bg-blue-500 px-4 py-2 rounded-xl border-none hover:bg-blue-400 cursor-pointer text-center text-white shadow-lg">Click me</button>
+            </div>
+            <div class="challenge3 ">
+                <div class="flex flex-col items-baseline gap-4">
+                    <input id="name" class="bg-gray-100 border-none px-4 py-2 rounded-lg focus:outline-2 focus:outline-blue-500  focus:border-none" type="text" placeholder="Enter name ">
+                    <p class="error text-red-500 text-sm hidden">Must be more than 3 character</p>
+                </div>
+                
+
+            </div>
+            <div class="challenge4">
+                <div class="display flex flex-col items-baseline gap-4">
+                    <p class="text-white text-xl">Array</p>
+                    <div class="arrayContainer bg-gray-100 px-4 py-2 rounded-lg flex items-center gap-2 px-2 py-2 border-2 border-blue-700 hidden"> 
+                    </div>
+                    <div class="btnConainer">
+                        <button class="focus:outline-none save bg-green-500 px-4 py-2 rounded-lg text-ceenter cursor-pointer hover:bg-green-300 shadow-lg">Save to Local Storage</button>
+                        <button class="focus:outline-none retrieve bg-yellow-500 px-4 py-2 rounded-lg text-ceenter cursor-pointer hover:bg-yellow-300 shadow-lg">Retrieve from Local Storage</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        const btn = document.getElementById("btn")
+        const number = document.getElementById("number")
+        let count = 0
+        btn.addEventListener("click", () => {
+            count++
+            number.innerText = count
+        })
+
+
+        const nameInput = document.getElementById("name")
+        const error = document.querySelector(".error")
+
+        nameInput.addEventListener("input", (e) => {
+            let input = e.target.value
+            if(input.length < 3 || input.value === " " || input.value === ""){
+                error.classList.remove("hidden")
+                nameInput.classList.add("invalid")
+            }else if(input.length >= 3){
+                error.classList.add("hidden")
+                nameInput.classList.remove("invalid")
+            }
+        })
+
+
+        const products = [
+            "apple", "banana", "grape", "orange", "mango"
+        ]
+        const saveBtn = document.querySelector(".save")
+        const retrieveBtn = document.querySelector(".retrieve")
+        const array = document.querySelector(".arrayContainer")
+
+        saveBtn.addEventListener("click", () => {
+            let invalid = document.querySelector(".invalid")
+            if(invalid) return
+            if(!invalid){
+                let newItem = nameInput.value
+                products.push(newItem)
+                localStorage.setItem("products", JSON.stringify(products))
+            }
+            nameInput.value = " "
+        })
+        retrieveBtn.addEventListener("click", () => {
+            array.classList.remove("hidden")
+            let data = localStorage.getItem("products")
+            let parsedData = JSON.parse(data)
+            parsedData.forEach(element => {
+                let pTag = document.createElement("p")
+                pTag.classList = "text-white px-3 py-2 rounded-lg bg-blue-900 text-center"
+                pTag.innerText = element
+                array.appendChild(pTag)
+            });
+        })
+
+
+
+
+    </script>
+</body>
+</html>
