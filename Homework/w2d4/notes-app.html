@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-900">
+    <header class="w-full py-2 px-12 m-0 shadow-2xl flex justify-between items-center">
+        <h1 class="text-4xl text-yellow-500 font-bold">Notify</h1>
+        <button class="add-note bg-blue-500 text-white px-2 py-1 rounded focus:border-none focus:bg-blue-400 hover:bg-blue-400 cursor-pointer">Add new note</button>
+
+    </header>
+    <main class="flex flex-col justify-center items-center gap-4">
+        
+        <form class="note-form w-full max-w-xl bg-gray-100 shadow-lg rounded-2xl p-6 flex flex-col gap-4 hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" action="submit">
+            <div class="flex w-full justify-between items-center">
+                <h1 class="self-start text-2xl font-semibold text-gray-700">Add new note</h1>
+                <button class="cancel-btn self-end bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-400 focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer">Cancel</button>
+            </div>
+                <label class="flex flex-col gap-2">
+                <span class="text-sm font-semibold text-gray-700">Note Title</span>
+                <input class="note-title-input bg-white px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400" type="text" placeholder="e.g. Meeting notes" required>
+                <span class="error-title text-red-400 text-sm px-4 hidden"></span>
+            </label>
+            <label class="flex flex-col gap-2">
+                <span class="text-sm font-semibold text-gray-700">Note Content</span>
+                <textarea class="note-content-input bg-white px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 min-h-28 resize-y" placeholder="Write your note here..." required></textarea>
+                <span class="error-content text-red-400 text-sm px-4 hidden"></span>
+            </label>
+            <button class="self-end bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer" type="submit">Save note</button>
+        </form>
+        <div class="note-container w-full max-w-5xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4">
+        </div>
+
+    </main>
+
+
+
+
+
+    <script>
+        const storageKey = 'notes';
+        const note = JSON.parse(localStorage.getItem(storageKey)) || [];
+        const addNoteBtn = document.querySelector('.add-note');
+        const noteTitleInput = document.querySelector('.note-title-input');
+        const noteContentInput = document.querySelector('.note-content-input');
+        const form = document.querySelector('.note-form');
+        const errorTitle = document.querySelector('.error-title');
+        const errorContent = document.querySelector('.error-content');
+        const addNote = document.querySelector('.add-note');
+        const cancel = document.querySelector('.cancel-btn');
+
+        addNote.addEventListener('click', () => {
+            form.classList.remove('hidden');
+        });
+        cancel.addEventListener('click', () => {
+            form.classList.add('hidden');
+        });
+        
+
+
+
+
+        noteTitleInput.addEventListener('input', (e) => {
+            let title = e.target.value;
+            if(title.length > 50 || title.length === 0) {
+                noteTitleInput.classList.add('invalid')
+                errorTitle.classList.remove('hidden')
+                errorTitle.innerText = "title exceeds 50 characters"
+                }
+            else {
+                noteTitleInput.classList.remove('invalid')
+                errorTitle.classList.add('hidden')
+                errorTitle.innerText = ""
+            }
+
+        });
+        
+        noteContentInput.addEventListener('input', (e) => {
+            let content = e.target.value;
+            if(content.length > 500 || content.length === 0) {
+                noteContentInput.classList.add('invalid')
+                errorContent.classList.remove('hidden')
+                errorContent.innerText = "content exceeds 500 characters"
+            }
+            else {
+                noteContentInput.classList.remove('invalid')
+                errorContent.classList.add('hidden')
+                errorContent.innerText = ""
+            }
+        });
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if(noteTitleInput.classList.contains('invalid') || noteContentInput.classList.contains('invalid')) {
+                return;
+            }
+            else {
+                let title = noteTitleInput.value;
+                let content = noteContentInput.value;
+                let newNote = {
+                    title: title,
+                    content: content
+                }
+                note.push(newNote);
+                localStorage.setItem(storageKey, JSON.stringify(note));
+                noteTitleInput.value = '';
+                noteContentInput.value = '';
+                noteTitleInput.classList.remove('invalid')
+                noteContentInput.classList.remove('invalid')
+                form.classList.add('hidden');
+                alert("New note Added!")
+            }
+        }
+            );
+
+
+        const noteContainer = document.querySelector('.note-container');
+        noteContainer.innerHTML = '';
+        note.forEach(element => {
+            let noteCard = document.createElement('div');
+            noteCard.classList = "note-card bg-white rounded-2xl shadow-md p-4 border border-gray-200";
+            let noteTitle = document.createElement('h2');
+            noteTitle.classList = "note-title text-lg font-semibold text-gray-800";
+            noteTitle.innerText = element.title;
+            let noteContent = document.createElement('p');
+            noteContent.classList = "note-content text-sm text-gray-600 mt-2";
+            noteContent.innerText = element.content;
+            noteCard.appendChild(noteTitle);
+            noteCard.appendChild(noteContent);
+            noteContainer.appendChild(noteCard);
+        });
+
+
+
+
+    </script>
+</body>
+</html>
