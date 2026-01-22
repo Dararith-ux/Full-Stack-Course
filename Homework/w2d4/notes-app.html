@@ -1,123 +1,173 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-</head>
-<body class="bg-gray-900">
-    <header class="w-full py-2 px-12 m-0 shadow-2xl flex justify-between items-center">
-        <h1 class="text-4xl text-yellow-500 font-bold">Notify</h1>
-        <button class="add-note bg-blue-500 text-white px-4 py-2 rounded-lg focus:border-none focus:bg-blue-400 hover:bg-blue-400 cursor-pointer">Add new note</button>
-        <button class="edit-note bg-gray-500 text-white px-4 py-2 rounded-lg focus:border-none focus:bg-gray-400 hover:bg-gray-400 cursor-pointer">Edit note</button>
-
+  </head>
+  <body class="bg-gray-900">
+    <header
+      class="w-full py-2 px-12 m-0 shadow-2xl flex justify-between items-center"
+    >
+      <h1 class="text-4xl text-yellow-500 font-bold">Notify</h1>
+      <button
+        class="add-note bg-blue-500 text-white px-4 py-2 rounded-lg focus:border-none focus:bg-blue-400 hover:bg-blue-400 cursor-pointer"
+      >
+        Add new note
+      </button>
+      <button
+        class="edit-note bg-gray-500 text-white px-4 py-2 rounded-lg focus:border-none focus:bg-gray-400 hover:bg-gray-400 cursor-pointer"
+      >
+        Edit note
+      </button>
     </header>
     <main class="flex flex-col justify-center items-center gap-4">
-        
-        <form class="note-form w-full max-w-xl bg-gray-100 shadow-lg rounded-2xl p-6 flex flex-col gap-4 hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" action="submit">
-            <div class="flex w-full justify-between items-center">
-                <h1 class="self-start text-2xl font-semibold text-gray-700">Add new note</h1>
-                <button class="cancel-btn self-end bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-400 focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer">Cancel</button>
-            </div>
-                <label class="flex flex-col gap-2">
-                <span class="text-sm font-semibold text-gray-700">Note Title</span>
-                <input class="note-title-input bg-white px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400" type="text" placeholder="e.g. Meeting notes" required>
-                <span class="error-title text-red-400 text-sm px-4 hidden"></span>
-            </label>
-            <label class="flex flex-col gap-2">
-                <span class="text-sm font-semibold text-gray-700">Note Content</span>
-                <textarea class="note-content-input bg-white px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 min-h-28 resize-y" placeholder="Write your note here..." required></textarea>
-                <span class="error-content text-red-400 text-sm px-4 hidden"></span>
-            </label>
-            <button class="self-end bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer" type="submit">Save note</button>
-        </form>
-        <div class="note-container w-full max-w-5xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4">
+      <form
+        class="note-form w-full max-w-xl bg-gray-100 shadow-lg rounded-2xl p-6 flex flex-col gap-4 hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+        action="submit"
+      >
+        <div class="flex w-full justify-between items-center">
+          <h1 class="self-start text-2xl font-semibold text-gray-700">
+            Add new note
+          </h1>
+          <button
+            class="cancel-btn self-end bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-400 focus:outline-none focus:ring-2 focus:ring-red-400 cursor-pointer"
+          >
+            Cancel
+          </button>
         </div>
-
+        <label class="flex flex-col gap-2">
+          <span class="text-sm font-semibold text-gray-700">Note Title</span>
+          <input
+            class="note-title-input bg-white px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            type="text"
+            placeholder="e.g. Meeting notes"
+            required
+          />
+          <div class="flex items-center">
+            <p class="error-title text-red-400 text-sm px-4 hidden"></p>
+            <p class="title-counter text-gray-400 text-sm px-4 ml-auto"></p>
+          </div>
+        </label>
+        <label class="flex flex-col gap-2">
+          <span class="text-sm font-semibold text-gray-700">Note Content</span>
+          <textarea
+            class="note-content-input bg-white px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 min-h-28 resize-y"
+            placeholder="Write your note here..."
+            required
+          ></textarea>
+          <div class="flex items-center">
+            <p class="error-content text-red-400 text-sm px-4 hidden"></p>
+            <p class="content-counter text-gray-400 text-sm px-4 ml-auto"></p>
+          </div>
+        </label>
+        <button
+          class="saveBtn self-end bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer"
+          type="submit"
+        >
+          Save note
+        </button>
+      </form>
+      <div
+        class="note-container w-full max-w-5xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4"
+      ></div>
     </main>
 
-
-
-
-
     <script>
-        const storageKey = 'notes';
-        const notes = JSON.parse(localStorage.getItem(storageKey)) || [];
-
-        const noteTitle = document.querySelector('.note-title-input');
-        const noteContent = document.querySelector('.note-content-input');
-        const noteContainer = document.querySelector('.note-container');
-        const errorTitle = document.querySelector('.error-title');
-        const errorContent = document.querySelector('.error-content');
-
-        const noteForm = document.querySelector('.note-form');
-        const cancelBtn = document.querySelector('.cancel-btn');
-        const addNoteBtn = document.querySelector('.add-note');
-        const editNoteBtn = document.querySelector('.edit-note');
+      const addBtn = document.querySelector(".add-note");
+      const cancel = document.querySelector(".cancel-btn");
+      const titleCounter = document.querySelector(".title-counter");
+      const contentCounter = document.querySelector(".content-counter");
+      const editBtn = document.querySelector(".edit-note");
+      const noteTitle = document.querySelector(".note-title-input");
+      const noteContent = document.querySelector(".note-content-input");
+      const errorTitle = document.querySelector(".error-title");
+      const errorContent = document.querySelector(".error-content");
+      const noteForm = document.querySelector(".note-form");
+      const saveBtn = document.querySelector(".saveBtn");
 
 
-
-        function saveNote () {
-            localStorage.setItem(storageKey, JSON.stringify(notes));
+      let noteData = [] 
+       //validating the input of title
+      noteTitle.addEventListener("input", (e) => {
+        let noteTitleInput = e.target.value;
+        titleCounter.innerText = `${noteTitleInput.length}/50`;
+        if (noteTitleInput.length > 50) {
+          errorTitle.classList.remove("hidden");
+          errorTitle.innerText = "Exceed 50 characters";
+          noteTitle.classList.add("invalid");
+          return;
         }
 
-        function validateNote (noteTitle, noteContent){
-            noteTitle.addEventListener('input', () => {
-                let noteTitleInput = e.target.value;
-                if (noteTitleInput.value.lenght > 50) {
-                    errorTitle.classList.remove('hidden');
-                    errorTitle.innerText = "Exceed 50 words";
-        }       else {
-                    errorTitle.classList.add('hidden');
-                }
-        })
-            noteContent.addEventListener('input', () => {
-                let noteContentInput = e.target.value;
-                if (noteContentInput.value.lenght > 500) {
-                    errorContent.classList.remove('hidden');
-                    errorContent.innerText = "Exceed 500 words";
-                } else {
-                    errorContent.classList.add('hidden');
-                }
-            })
-            
+        if (noteTitleInput.length === 0) {
+          errorTitle.classList.remove("hidden");
+          errorTitle.innerText = "Note title is required";
+          noteTitle.classList.add("invalid");
+          return;
         }
+        errorTitle.classList.add("hidden");
+        noteTitle.classList.remove("invalid");
+      });
 
-        function addNote (title, content){
-            let note = {
-                id: Date.now(),
-                title: title,
-                content: content
-            }
-            notes.push(note);
-            saveNote();
+
+      // validating the input of content
+      noteContent.addEventListener("input", (e) => {
+        let noteContentInput = e.target.value;
+        contentCounter.innerText = `${noteContentInput.length}/500`;
+        if (noteContentInput.length === 0) {
+          errorContent.classList.remove("hidden");
+          errorContent.innerText = "Note content is required";
+          noteContent.classList.add("invalid");
+          return;
         }
-        noteForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            let noteTitleInput = noteTitle.value;
-            let noteContentInput = noteContent.value;
-            if (validateNote(noteTitleInput, noteContentInput)) {
-                addNote(noteTitleInput, noteContentInput)
-                noteTitle.value = '';
-                noteContent.value = '';
-                noteForm.classList.add('hidden');
-            }
-            else {
-                return;
-            }
-        });
-        addNoteBtn.addEventListener('click', () => {
-            noteForm.classList.remove('hidden');
-        })
-        cancelBtn.addEventListener('click', () => {
-            noteForm.classList.add('hidden');
-        })
+        if (noteContentInput.length > 500) {
+          errorContent.classList.remove("hidden");
+          errorContent.innerText = "Note content exceed 500 characters";
+          noteContent.classList.add("invalid");
+          return;
+        }
+        errorContent.classList.add("hidden");
+        noteContent.classList.remove("invalid");
+      });
 
-            
+      // click on add button
+      addBtn.addEventListener("click", (e) => {
+        noteForm.classList.remove("hidden");
+      });
+
+      //click on cancel
+      cancel.addEventListener("click", (e) => {
+        noteForm.classList.add("hidden");
+      });
 
 
 
+
+      // save note
+      saveBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (noteTitle.classList.contains("invalid") || noteContent.classList.contains("invalid") ){
+          return;
+        }
+        let noteTitleInput = noteTitle.value;
+        let noteContentInput = noteContent.value;
+        let noteToSave = {
+          title: noteTitleInput,
+          content: noteContentInput,
+        };
+        noteData.push(noteToSave);
+        localStorage.setItem("note", JSON.stringify(noteData));
+        noteForm.classList.add("hidden");
+        noteTitle.value = "";
+        noteContent.value = "";
+        titleCounter.innerText = "0/50";
+        contentCounter.innerText = "0/500";
+        errorTitle.classList.add("hidden");
+        errorContent.classList.add("hidden");
+        noteTitle.classList.remove("invalid");
+        noteContent.classList.remove("invalid");
+      })
     </script>
-</body>
+  </body>
 </html>
