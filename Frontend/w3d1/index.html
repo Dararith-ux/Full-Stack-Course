@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-900 flex justify-center items-center h-screen"> 
+    <div class="flex flex-col justify-center items-center gap-10" id="app">
+        <p class="text-white text-5xl">Title: {{message}}</p>
+        <p class="text-white text-5xl ">Counter: {{counter}}</p>
+        <button @click="increment()" class="mb-12 px-4 py-2 rounded-lg bg-green-500 focus:outline-none cursor-pointer"> Click to increment</button>
+        <button @click="greet()" class="px-4 py-2 rounded-lg bg-green-500 focus:outline-none cursor-pointer"> Click to greet</button>
+        <button @click="decrement()" class="mb-12 px-4 py-2 rounded-lg bg-green-500 focus:outline-none cursor-pointer"> Click to decrement</button>
+        <button @click="reset()" class="mb-12 px-4 py-2 rounded-lg bg-yellow-500 focus:outline-none cursor-pointer"> Click to reset</button>
+    </div>
+    <script>
+        const {createApp} = Vue;
+        const app = createApp({
+            data() {
+                return {
+                    counter: 0,
+                    message: 'Hello Vue!'
+                }
+            },
+            methods: {
+                increment () {
+                    this.counter++;
+                },
+                greet (){
+                    alert(`Message: ${this.message}`)
+                },
+                decrement () {
+                    this.counter--;
+                },
+                reset() {
+                    this.counter = 0;
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+</body>
+</html>

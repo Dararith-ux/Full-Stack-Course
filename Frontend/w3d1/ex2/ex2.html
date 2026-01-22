@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+        <div id="app" class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 min-h-screen flex justify-center items-center p-6">
+            <div class="flex flex-col justify-center items-center gap-4">
+                <p class="text-2xl text-white transition">Counter: {{count}} </p>
+                <div class="flex flex-wrap gap-4">
+                    <button @click="incrementByOne()" class="max-w-md bg-blue-500 text-white px-3 py-2 rounded-lg cursor-pointer hover:bg-blue-600 transition">+1</button>
+                    <button @click="reset()" class="max-w-md bg-green-500 text-white px-3 py-2 rounded-lg cursor-pointer hover:bg-green-600 transition">Reset</button>
+                    <button @click="incrementByFive()" class="max-w-md bg-blue-500 text-white px-3 py-2 rounded-lg cursor-pointer hover:bg-blue-600 transition">+5</button>
+                </div>
+            </div>
+        </div>
+    <script>
+        const app = Vue.createApp({
+            data(){
+                return {
+                    count: 0
+                }
+            },
+            methods: {
+                incrementByOne(){
+                    this.count++;
+                },
+                reset(){
+                    this.count = 0;
+                },
+                incrementByFive(){
+                    this.count += 5;
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+</body>
+</html>
