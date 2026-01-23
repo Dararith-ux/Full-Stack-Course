@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div id="app">
+      <div
+        class="min-h-screen bg-gray-900 flex flex-col justify-center items-center"
+      >
+        <p :class="activeClass" class="text-4xl pb-10">Hello World</p>
+        <button
+          @click="clickChangeColor"
+          class="px-4 py-2 rounded-lg bg-blue-500"
+        >
+          Click Me
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const app = Vue.createApp({
+        data() {
+          return {
+            activeClass: "text-yellow-500",
+          };
+        },
+        methods: {
+          clickChangeColor() {
+            this.activeClass =
+              this.activeClass === "text-red-500"
+                ? "text-yellow-500"
+                : "text-red-500";
+          },
+        },
+      });
+      app.mount("#app");
+    </script>
+  </body>
+</html>

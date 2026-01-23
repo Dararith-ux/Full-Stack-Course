@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div id="app" class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 min-h-screen flex justify-center items-center p-6">
+        <div class="w-full max-w-xl rounded-2xl bg-gray-900 backdrop-blur border border-slate-700 shadow-xl p-4">
+            <div class="heading flex flex-row justify-evenly items-center">
+                <div class="pfp w-[200px] rounded-2xl overflow-hidden">
+                    <img src="https://i.pinimg.com/736x/3e/d5/66/3ed5661fd2e11fdf549239ab81463c26.jpg" alt="">
+                </div>
+                <div class="personal-info text-white flex flex-col justify-center gap-2">
+                    <p>Name: {{firstName}} {{lastName}}</p>
+                    <p>Age: {{age}}</p>
+                    <p>Email: {{email}}</p>
+                    <p>City: {{city}}</p>
+                    <p>Hobbies:</p>
+                    <ul class="flex gap-10">
+                        <li class="list-style-none px-2 py-1 bg-gradient-to-b from-blue-500 via-cyan-500 to-purple-500 rounded-md shadow-lg" v-for="hobby in hobbies">{{hobby}}</li>
+                    </ul>
+                </div>
+            </div>
+            <br>
+            <div class="bio">
+
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    pfp: 'https://i.pinimg.com/736x/3e/d5/66/3ed5661fd2e11fdf549239ab81463c26.jpg',
+                    firstName: 'Dararith',
+                    lastName: 'Piseth',
+                    age: 19,
+                    email: 'pisethdararith9@gmail.com',
+                    city: 'Phnom Penh',
+                    hobbies: ['Coding', 'Running', 'Gaming'],
+                    bio: 'Brief description about yourself',
+                    isProfessional: true,
+                    facts: [
+                    'Fact 1',
+                    'Fact 2',
+                    'Fact 3'
+                    ],
+                    currentFactIndex: 0
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+</body>
+
+</html>
