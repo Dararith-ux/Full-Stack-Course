@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-400 flex justify-center items-center h-screen">
+    <div id="app" class="flex flex-col justify-center items-center gap-2">
+        <!-- one way binding using :value-->
+        <input type="text" :value="title" class="p-2 bg-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <!-- two way binding using v-model -->
+        <input type="text" v-model="title" class="p-2 bg-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+        <p>{{title}}</p>
+        <!-- two way binding using :value and the @input event -->
+        <input type="text" v-model="message" @input="message = $event.target.value" class="p-2 bg-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <p>{{message}}</p>
+
+        <!-- checkbox -->
+        <input type="checkbox" id="agree" v-model="agreed">
+        <label for="agree">I agree to terms</label>
+        <p>Agreed: {{ agreed }}</p>
+
+
+        <!-- multiple checkboxes -->
+        <input type="checkbox" id="html" value="HTML" v-model="skills">
+        <label for="html">HTML</label>
+        
+        <input type="checkbox" id="css" value="CSS" v-model="skills">
+        <label for="css">CSS</label>
+        
+        <input type="checkbox" id="js" value="JavaScript" v-model="skills">
+        <label for="js">JavaScript</label>
+
+        <p>Selected: {{ skills }}</p>
+
+        <!-- radio button -->
+         <input type="radio" v-model="grade" value="A" id="a">
+         <label for="A">A</label>
+
+         <input type="radio" v-model="grade" value="B" id="b">
+         <label for="B">B</label>
+
+         <input type="radio" v-model="grade" value="C" id="c">
+         <label for="C">C</label>
+         <p>Grade: {{ grade }}</p>
+
+<!-- 
+        single option  -->
+         <select v-model="selected">
+        <option disabled value="">Please select</option>
+        <option value="A">Option A</option>
+        <option value="B">Option B</option>
+        <option value="C">Option C</option>
+        </select>
+        <p>Selected: {{ selected }}</p>
+        <!-- multiple select -->
+        <select v-model="selectedCities" multiple>
+        <option value="PP">Phnom Penh</option>
+        <option value="SR">Siem Reap</option>
+        <option value="BB">Battambang</option>
+        <option value="SHV">Sihanoukville</option>
+        </select>
+        <p>Selected cities: {{ selectedCities }}</p>
+
+
+        <!-- dynamic -->
+         <select v-model="selectedDynamic" multiple>
+            <option v-for="(city, index) in selectedCitiesDynamic" :key="index" :value="city.value">{{city.name}}</option>
+        </select>
+        <p>Selected cities: {{ selectedDynamic }}</p>
+        <option>
+    </div>
+
+
+    <script>
+        const app = Vue.createApp ({
+            data() {
+                return {
+                    title: "hello ah chkae roth",
+                    message: "äh chkae poch",
+                    agreed: false,
+                    skills: [],
+                    grade: '',
+                    selected: '',
+                    selectedCities: [],
+                    selectedCitiesDynamic: [{
+                        name: "paris", value:"psg"
+                    },
+                    {
+                        name: "London", value:"lch"
+                    },
+                    {
+                        name: "New York", value:"ny"
+                    },  
+                    {
+                        name: "Tokyo", value:"tk"
+                    }],
+                    selectedDynamic:[]
+                }
+            }}).mount('#app')
+    </script>
+</body>
+
+</html>

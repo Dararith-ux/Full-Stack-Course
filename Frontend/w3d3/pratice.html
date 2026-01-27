@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Form</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <body>
+    <div id="app" class="bg-gray-400 flex justify-center items-center h-screen">
+      <div
+        class="form-container w-full max-w-lg bg-gray-100 p-4 border border-gray-300 rounded-lg shadow-md"
+      >
+        <p class="text-2xl text-blue-500 pb-4">Login</p>
+
+        <form @submit.prevent="submitForm">
+          <!-- Email -->
+          <label class="text-lg mb-2" for="email">Email:</label>
+          <input
+            id="email"
+            v-model="formData.email"
+            @input="validateForm('email')"
+            type="email"
+            placeholder="Enter your email here"
+            class="my-2 focus:outline-none text-md border-2 border-gray-300 rounded-md px-4 py-1 w-full focus:border-blue-600"
+          />
+          <p v-if="errors.email" class="text-red-500">{{ errors.email }}</p>
+
+          <!-- Password -->
+          <label class="text-lg" for="password">Password:</label>
+          <input
+            id="password"
+            v-model="formData.password"
+            @input="validateForm('password')"
+            type="password"
+            placeholder="Enter your password here"
+            class="my-2 focus:outline-none text-md border-2 border-gray-300 rounded-md px-4 py-1 w-full focus:border-blue-600"
+          />
+          <p v-if="errors.password" class="text-red-500">{{ errors.password }}</p>
+
+          <!-- Agree -->
+          <div class="flex flex-row items-center gap-3 mt-2">
+            <input
+              type="checkbox"
+              id="agreed"
+              class="h-4 w-4"
+              v-model="formData.agreed"
+              @change="validateForm('agreed')"
+            />
+            <label for="agreed">I agree to terms and conditions</label>
+          </div>
+          <p v-if="errors.agreed" class="text-red-500">{{ errors.agreed }}</p>
+
+          <!-- Button -->
+          <button
+            type="submit"
+            class="w-full mt-3 bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            :disabled="!isFormValid"
+          >
+            Login
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      Vue.createApp({
+        data() {
+          return {
+            formData: {
+              email: "",
+              password: "",
+              agreed: false,
+            },
+            errors: {
+              email: "",
+              password: "",
+              agreed: "",
+            },
+          };
+        },
+        computed: {
+          isFormValid() {
+            return (
+              this.formData.email &&
+              this.formData.password &&
+              this.formData.agreed &&
+              !this.errors.email &&
+              !this.errors.password &&
+              !this.errors.agreed
+            );
+          },
+        },
+        methods: {
+          validateForm(field) {
+            if (field === "email") {
+              const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+              if (!this.formData.email) {
+                this.errors.email = "Email is required";
+              } else if (!emailRegex.test(this.formData.email)) {
+                this.errors.email = "Invalid email format";
+              } else {
+                this.errors.email = "";
+              }
+            }
+
+            if (field === "password") {
+              if (!this.formData.password) {
+                this.errors.password = "Password is required";
+              } else if (this.formData.password.length < 8) {
+                this.errors.password =
+                  "Password must be at least 8 characters long";
+              } else {
+                this.errors.password = "";
+              }
+            }
+
+            if (field === "agreed") {
+              if (!this.formData.agreed) {
+                this.errors.agreed = "You must agree to terms and conditions";
+              } else {
+                this.errors.agreed = "";
+              }
+            }
+          },
+
+          submitForm() {
+            this.validateForm("email");
+            this.validateForm("password");
+            this.validateForm("agreed");
+
+            if (this.isFormValid) {
+              alert("Form submitted successfully");
+              console.log("Form data:", this.formData);
+              this.resetForm();
+            }
+          },
+          resetForm(){
+            this.formData = {
+              email: "",
+              password: "",
+              agreed: false,
+            };
+            this.errors = {
+              email: "",
+              password: "",
+              agreed: "",
+            };
+          }
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>
