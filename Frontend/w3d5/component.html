@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div id="app">
+        <p>{{person.firstname}} {{person.lastname}}</p>
+        <my-component></my-component>
+        <p>{{person.firstname}} {{person.lastname}}</p>
+       
+    </div>
+
+    <script>
+        const person={
+            firstname: "Dararith",
+            lastname: "Piseth",
+            gender: "Male"
+        }
+        const app = Vue.createApp({
+            data() {
+                return {    
+                    person
+                }
+            }
+        });
+        const myComponent={
+            template: `<div>This is my component! </div>`
+        }
+        app.component('my-component', myComponent);
+
+        app.mount("#app");
+    </script>
+</body>
+</html>

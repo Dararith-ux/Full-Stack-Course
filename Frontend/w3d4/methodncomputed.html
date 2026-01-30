@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body
+    class="bg-gray-900 text-white flex items-center justify-center h-screen"
+  >
+    <div id="app">
+      <p>{{fullname}}</p>
+      <input
+        v-model="question"
+        type="text"
+        placeholder="Enter addition calculation"
+        class="p-2 bg-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-700 text-black max-w-lg w-full"
+      />
+      <p>{{answer}}</p>
+    </div>
+    <script>
+      const app = Vue.createApp({
+        data() {
+          return {
+            person: {
+              firstname: "Dararith",
+              lastname: "Piseth",
+              gender: "Male",
+            },
+            question: "",
+            answer: "",
+            numbers: [],
+          };
+        },
+        computed: {
+          salutation() {
+            return this.person.gender === "Male" ? "Mr." : "Ms.";
+          },
+          fullname() {
+            return `My name is ${this.person.firstname} ${this.person.lastname}. You can call me ${this.salutation} ${this.person.firstname}`;
+          },
+        },
+        watch: {
+          question() {
+            if (!this.question.includes("+")) return;
+            this.answer = "Thinking...";
+            this.getNumber();
+            this.fetchAnswer();
+          },
+        },
+        methods: {
+          getNumber() {
+            this.numbers = this.question
+              .split("+")
+              .map((n) => Number(n.trim()));
+          },
+          fetchAnswer() {
+            setTimeout(() => {
+              this.answer = `The answer is ${this.numbers[0] + this.numbers[1]}`;
+            }, 500);
+          },
+        },
+      });
+      app.mount("#app");
+    </script>
+  </body>
+</html>
