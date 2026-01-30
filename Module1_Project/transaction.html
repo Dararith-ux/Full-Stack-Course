@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Personal Finance Tracker</title>
     <script src="https://cdn.tailwindcss.com"></script>
-        <script src="js/validation.js"></script>
+    <script type="module" src="js/app.js"></script>
   </head>
   <body class="bg-gray-50">
     <!-- Header -->
@@ -104,6 +104,7 @@
             class="border border-gray-200 rounded-lg py-1 max-w-sm px-2"
             placeholder="Description"
           />
+          <p id="error-description" class="p-2 text-red-600 text-sm hidden"></p>
 
           <label class="text-xl py-3" for="date">Select Date</label>
           <input
@@ -113,8 +114,9 @@
             required
             class="border border-gray-200 rounded-lg py-1 max-w-sm px-2"
           />
+          <p id="error-date" class="p-2 text-red-600 text-sm hidden"></p>
 
-          <button class="px-4 py-2 w-full bg-blue-600 text-white rounded-lg mt-4" type="submit" id="submit-form">Add Transaction</button>
+          <button id="submit-btn" class="disabled:bg-gray-400 disabled:text-gray-700 px-4 py-2 w-full bg-blue-600 text-white rounded-lg mt-4" type="submit" id="submit-form">Add Transaction</button>
 
         </form>
       </section>
@@ -136,8 +138,5 @@
         </div>
       </section>
     </main>
-
-    <script src="js/app.js"></script>
-
   </body>
 </html>
