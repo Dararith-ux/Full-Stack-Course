@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Cards with Props</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 p-8">
+    <div id="app">
+      <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold mb-6 text-gray-800">Team Members</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- TODO: Add user-card components here with different props -->
+          <!-- Hint: Pass name, email, age (as :age for number), and role props -->
+          <user-card
+            name="Dararith"
+            :age="19"
+            email="rith@gmail.com"
+            role="student"
+          ></user-card>
+          <user-card
+            name="Tesroth"
+            :age="19"
+            email="roth@gmail.com"
+            role="student"
+          ></user-card>
+          <user-card
+            name="Yeanchea"
+            :age="20"
+            email="chea@gmail.com"
+            role="student"
+          ></user-card>
+          <user-card
+            name="Teng"
+            :age="19"
+            email="teng@gmail.com"
+            role="student"
+          ></user-card>
+
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const { createApp } = Vue;
+
+      const app = createApp({});
+
+      // TODO: Create user-card component
+      app.component("user-card", {
+        // TODO: Declare props array with: 'name', 'email', 'age', 'role'
+        props: ["name", "email", "age", "role"],
+        template: `
+        <div class="flex justify-between items-center bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+            <div>
+                <p class="text-[100px]">{{name.charAt(0).toUpperCase()}}</p>
+            </div>
+            <div class="">
+                <p>Name:{{name}}</p>
+                <p>Email:{{email}}</p>
+                <p>Age:{{age}}</p>
+                <p>Role:{{role}}</p>
+            </div>
+        </div>
+      `,
+      });
+
+      app.mount("#app");
+    </script>
+  </body>
+</html>

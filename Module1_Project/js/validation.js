@@ -1,50 +1,112 @@
+"use strict";
 
+const MAX_DESCRIPTION_LENGTH = 100;
 
-const validation = (data) => {
-    const submitBtn = document.getElementById("submit-btn")
-    if (!data.amount || !data.errorAmount) return;
-    amount.addEventListener("input", (e) => {
-        const value = e.target.value;
-        const numberValue = Number(value);
+const setError = (el, message) => {
+  if (!el) return;
+  el.textContent = message;
+  el.classList.toggle("hidden", !message);
+};
 
-        data.errorAmount.classList.add("hidden");
+const isFutureDate = (value) => {
+  if (!value) return false;
+  const inputDate = new Date(value);
+  const today = new Date();
+  inputDate.setHours(0, 0, 0, 0);
+  today.setHours(0, 0, 0, 0);
+  return inputDate > today;
+};
 
-        if (value.trim() === "") {
-            submitBtn.disabled = true
-            return;
-        };
+const validation = (elements) => {
+  const {
+    type,
+    category,
+    amount,
+    description,
+    date,
+    errorType,
+    errorCategory,
+    errorAmount,
+    errorDescription,
+    errorDate,
+    submitBtn,
+  } = elements;
 
-        if (Number.isNaN(numberValue)) {
-            data.errorAmount.classList.remove("hidden");
-            data.errorAmount.innerText = "Amount must be a number";
-            submitBtn.disabled = true
-            return;
-        }
-        if (numberValue < 0) {
-            data.errorAmount.classList.remove("hidden");
-            data.errorAmount.innerText = "Amount cannot be negative";
-            submitBtn.disabled = true
-        }
-        submitBtn.disabled = false
-    });
+  const validateAll = () => {
+    let isValid = true;
 
-    if (!data.description || !data.errorDescription){
-            submitBtn.disabled = true
-                    return;
+    const typeValue = type.value.trim();
+    if (!typeValue) {
+      setError(errorType, "Please select a transaction type");
+      isValid = false;
+    } else {
+      setError(errorType, "");
     }
-        
-    data.description.addEventListener("input", (e) => {
-        const desValue = e.target.value;
-        data.errorDescription.classList.add("hidden");
-        if(desValue.trim() === " ") return;
-        if(desValue.length > 50){
-            data.errorDescription.classList.remove("hidden")
-            data.errorDescription.innerText = "Exceed 50 characters"
-            submitBtn.disabled = true
-            return;
-        }
-        submitBtn.disabled = false
-    })
 
-}
-export { validation }
+    const categoryValue = category.value.trim();
+    if (!categoryValue) {
+      setError(errorCategory, "Please select a category");
+      isValid = false;
+    } else {
+      setError(errorCategory, "");
+    }
+
+    const amountValue = amount.value.trim();
+    const amountNumber = Number(amountValue);
+    if (!amountValue) {
+      setError(errorAmount, "Amount is required");
+      isValid = false;
+    } else if (Number.isNaN(amountNumber)) {
+      setError(errorAmount, "Amount must be a number");
+      isValid = false;
+    } else if (amountNumber <= 0) {
+      setError(errorAmount, "Amount must be greater than 0");
+      isValid = false;
+    } else {
+      setError(errorAmount, "");
+    }
+
+    const descriptionValue = description.value.trim();
+    if (!descriptionValue) {
+      setError(errorDescription, "Description is required");
+      isValid = false;
+    } else if (descriptionValue.length > MAX_DESCRIPTION_LENGTH) {
+      setError(
+        errorDescription,
+        `Description must be less than ${MAX_DESCRIPTION_LENGTH} characters`,
+      );
+      isValid = false;
+    } else {
+      setError(errorDescription, "");
+    }
+
+    const dateValue = date.value.trim();
+    if (!dateValue) {
+      setError(errorDate, "Date is required");
+      isValid = false;
+    } else if (isFutureDate(dateValue)) {
+      setError(errorDate, "Date cannot be in the future");
+      isValid = false;
+    } else {
+      setError(errorDate, "");
+    }
+
+    if (submitBtn) submitBtn.disabled = !isValid;
+    return isValid;
+  };
+
+  const attachListeners = () => {
+    const inputs = [type, category, amount, description, date].filter(Boolean);
+    inputs.forEach((input) => {
+      const eventName = input.tagName === "SELECT" ? "change" : "input";
+      input.addEventListener(eventName, validateAll);
+    });
+  };
+
+  attachListeners();
+  validateAll();
+
+  return validateAll;
+};
+
+export { validation };

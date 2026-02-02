@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Cards with Validation</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 p-8">
+  <div id="app">
+    <div class="max-w-6xl mx-auto">
+      <h1 class="text-3xl font-bold mb-8 text-gray-800">Our Products</h1>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- 3 product-card components with different data -->
+        <product-card
+          title="Wireless Headphones"
+          :price="59.99"
+          image="https://images.unsplash.com/photo-1518441902117-f0a6a0b1f4f7?auto=format&fit=crop&w=1200&q=80"
+          :in-stock="true"
+          :rating="4.5"
+        ></product-card>
+
+        <product-card
+          title="Smart Watch"
+          :price="129.0"
+          image="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80"
+          :in-stock="false"
+          :rating="3.8"
+        ></product-card>
+
+        <product-card
+          title="Mechanical Keyboard"
+          :price="89.5"
+          image="https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=1200&q=80"
+          :in-stock="true"
+          :rating="5"
+        ></product-card>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+    const app = createApp({});
+
+    app.component("product-card", {
+      // Props with validation
+      props: {
+        title: { type: String, required: true },
+        price: { type: Number, required: true },
+        image: {
+          type: String,
+          default:
+            "https://via.placeholder.com/600x400?text=Product+Image",
+        },
+        inStock: { type: Boolean, default: true },
+        rating: {
+          type: Number,
+          default: 0,
+          validator(value) {
+            // Allow only 0 to 5 (including decimals like 4.5)
+            return typeof value === "number" && value >= 0 && value <= 5;
+          },
+        },
+      },
+
+      // Computed properties
+      computed: {
+        formattedPrice() {
+          // Currency formatting (USD)
+          return new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: "USD",
+          }).format(this.price);
+        },
+        stars() {
+          // Convert rating to 5 stars using: full (★), half (½), empty (☆)
+          const full = Math.floor(this.rating);
+          const hasHalf = this.rating - full >= 0.5 ? 1 : 0;
+          const empty = 5 - full - hasHalf;
+
+          return "★".repeat(full) + (hasHalf ? "½" : "") + "☆".repeat(empty);
+        },
+      },
+
+      template: `
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
+          <!-- Product image -->
+          <img
+            :src="image"
+            :alt="title"
+            class="w-full h-48 object-cover"
+          />
+
+          <div class="p-5">
+            <!-- Title -->
+            <h2 class="text-lg font-semibold text-gray-800 mb-1">{{ title }}</h2>
+
+            <!-- Price + Stock status -->
+            <div class="flex items-center justify-between mb-3">
+              <p class="text-xl font-bold text-gray-900">{{ formattedPrice }}</p>
+
+              <p v-if="inStock" class="text-sm font-medium text-green-600">
+                In Stock
+              </p>
+              <p v-else class="text-sm font-medium text-red-600">
+                Out of Stock
+              </p>
+            </div>
+
+            <!-- Star rating -->
+            <div class="flex items-center gap-2 mb-4">
+              <span class="text-yellow-500 text-lg leading-none">{{ stars }}</span>
+              <span class="text-sm text-gray-500">({{ rating.toFixed(1) }})</span>
+            </div>
+
+            <!-- Add to Cart button -->
+            <button
+              :disabled="!inStock"
+              class="w-full py-2 rounded-md font-semibold transition"
+              :class="inStock
+                ? 'bg-blue-600 text-white hover:bg-blue-700'
+                : 'bg-gray-300 text-gray-600 cursor-not-allowed'"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      `,
+    });
+
+    app.mount("#app");
+  </script>
+</body>
+</html>
