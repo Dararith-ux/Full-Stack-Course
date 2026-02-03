@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog with Nested Components</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 p-8">
+    <div id="app">
+      <div class="max-w-3xl mx-auto">
+        <blog-post
+          img-url="https://i.pinimg.com/236x/68/31/12/68311248ba2f6e0ba94ff6da62eac9f6.jpg"
+          title="Getting Started with Vue.js"
+          author="John Doe"
+          date="January 31, 2026"
+          content="Vue.js is an amazing progressive JavaScript framework for building user interfaces. In this article, we'll explore the basics of component communication using props."
+          :comments="comments"
+        >
+        </blog-post>
+      </div>
+    </div>
+
+    <script>
+      const { createApp } = Vue;
+
+      const app = createApp({
+        data() {
+          return {
+            comments: [
+              // Sample comments data provided
+              {
+                id: 1,
+                username: "Alice",
+                message: "Great article!",
+                timestamp: "2 hours ago",
+              },
+              {
+                id: 2,
+                username: "Bob",
+                message: "Very helpful.",
+                timestamp: "1 hour ago",
+              },
+              {
+                id: 3,
+                username: "Charlie",
+                message: "Thanks!",
+                timestamp: "30 minutes ago",
+              },
+              {
+                id: 4,
+                username: "Charlie kirk",
+                message: "Thanks Jesus!",
+                timestamp: "30 minutes ago",
+              },
+            ],
+          };
+        },
+      });
+
+      // TODO: Create comment-item component
+      app.component("comment-item", {
+        props: {
+          username: { type: String, required: true },
+          message: { type: String, required: true },
+          timestamp: { type: String, required: true },
+        },
+        template: `
+    <div class="bg-gray-50 p-4 rounded-lg mb-3 flex gap-3">
+      <div class="h-10 w-10 rounded-full bg-gray-200 flex items-center justify-center font-bold">
+        {{ username[0].toUpperCase() }}
+      </div>
+
+      <div class="flex-1">
+        <div class="flex justify-between items-center">
+          <p class="font-semibold">{{ username }}</p>
+          <p class="text-xs text-gray-500">{{ timestamp }}</p>
+        </div>
+        <p class="text-gray-700">{{ message }}</p>
+      </div>
+    </div>
+  `,
+      });
+
+      // TODO: Create blog-post component
+      app.component("blog-post", {
+        props: {
+          title: {
+            type: String,
+          },
+          date: {
+            type: String,
+          },
+          author: {
+            type: String,
+          },
+          content: {
+            type: String,
+          },
+          imgUrl: {
+            type: String,
+            default:
+              "https://media.istockphoto.com/id/1223671392/vector/default-profile-picture-avatar-photo-placeholder-vector-illustration.jpg?s=612x612&w=0&k=20&c=s0aTdmT5aU6b8ot7VKm11DeID6NctRCpB755rA1BIP0=",
+          },
+          comments: {
+            type: Array,
+            default: () => [],
+          },
+        },
+        template: `
+        <article class="bg-white rounded-lg shadow-lg p-8 mb-8">
+          <div class="w-full flex gap-4 items-center border-b pb-4">
+            <div class="rounded-full h-16 w-16 overflow-hidden">
+                <img :src="imgUrl" alt="pfp">
+            </div>
+            <div>
+                <p class="text-xl font-semibold ">
+                {{author}}
+                </p>
+                <p class="text-sm text-gray-500">
+                {{date}}
+                </p>
+            </div>
+          </div>
+                    <!-- TODO: Display content -->
+          <div class="w-full gap-4 py-4 flex flex-col gap-4 border-b">
+            <p class="text-xl font-bold ">
+                {{title}}
+            </p>
+            <p class="text-lg">
+                {{content}}
+            </p>
+        </div>
+                <div class="mt-6">
+  <h3 class="text-lg font-semibold mb-4">
+    Comments ({{ comments.length }})
+  </h3>
+
+  <comment-item
+    v-for="comment in comments"
+    :key="comment.id"
+    :username="comment.username"
+    :message="comment.message"
+    :timestamp="comment.timestamp"
+  />
+</div>
+        </article>
+
+      `,
+      });
+
+      app.mount("#app");
+    </script>
+  </body>
+</html>
