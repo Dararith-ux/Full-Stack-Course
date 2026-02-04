@@ -15,8 +15,18 @@
         </h1>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Card 1: All slots filled -->
+          <!-- Card 1: All slots filled --> 
+
+          <!-- as long as the <template #name (this name is correspond to the name slot, it automatically assign this template to the corresponding slot)></template> -->
+           <!-- we can use the footer template before the header, eventually the footer template will go to the buttom as we have assigned and designed at the component in the script -->
           <card>
+            <template #footer>
+              <button
+                class="w-full bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition"
+              >
+                Add to Cart
+              </button>
+            </template>
             <template #header>
               <h3 class="text-xl font-bold text-gray-800">Product Card</h3>
             </template>
@@ -30,13 +40,7 @@
             </p>
             <p class="text-2xl font-bold text-blue-600 mt-2">$199.99</p>
 
-            <template #footer>
-              <button
-                class="w-full bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition"
-              >
-                Add to Cart
-              </button>
-            </template>
+            
           </card>
 
           <!-- Card 2: No footer (uses fallback) -->
