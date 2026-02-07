@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown Timer</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+  <div id="app">
+    <countdown-timer :duration="10"></countdown-timer>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    const app = createApp({});
+
+    // TODO: Create countdown-timer component
+    app.component('countdown-timer', {
+      props: {
+        duration: {
+          type: Number,
+          default: 60 // seconds
+        }
+      },
+      data() {
+        return {
+          timeRemaining: this.duration,
+          isRunning: false,
+          interval: null
+        }
+      },
+      computed: {
+        minutes() {
+          // TODO: Calculate minutes from timeRemaining
+          // Hint: return Math.floor(this.timeRemaining / 60);
+          return Math.floor(this.timeRemaining / 60);
+        },
+        seconds() {
+          // TODO: Calculate seconds from timeRemaining
+          // Hint: return this.timeRemaining % 60;
+          return this.timeRemaining % 60;
+        },
+        displayTime() {
+          // TODO: Format time as MM:SS
+            const m = String(this.minutes).padStart(2, '0');
+            const s = String(this.seconds).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+      },
+      template: `
+        <div class="max-w-md mx-auto bg-white rounded-lg shadow-lg p-8 text-center">
+          <h2 class="text-2xl font-bold mb-6">⏱️ Countdown Timer</h2>
+          
+          <div class="text-6xl font-bold mb-8" :class="{
+            'text-red-500': timeRemaining < 10 && timeRemaining > 0,
+            'text-gray-800': timeRemaining >= 10,
+            'text-green-500': timeRemaining === 0
+          }">
+            {{ displayTime }}
+          </div>
+          
+          <div v-if="timeRemaining === 0" class="mb-4 text-2xl font-bold text-green-600">
+            🎉 Time's Up!
+          </div>
+          
+          <div class="flex gap-3 justify-center">
+            <button 
+              @click="start"
+              :disabled="isRunning || timeRemaining === 0"
+              class="px-6 py-2 bg-green-500 text-white rounded-lg font-semibold hover:bg-green-600 disabled:bg-gray-300 disabled:cursor-not-allowed transition">
+              Start
+            </button>
+            
+            <button 
+              @click="pause"
+              :disabled="!isRunning"
+              class="px-6 py-2 bg-yellow-500 text-white rounded-lg font-semibold hover:bg-yellow-600 disabled:bg-gray-300 disabled:cursor-not-allowed transition">
+              Pause
+            </button>
+            
+            <button 
+              @click="reset"
+              class="px-6 py-2 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition">
+              Reset
+            </button>
+          </div>
+        </div>
+      `,
+      mounted() {
+        // TODO: Log that timer is mounted
+        console.log('Countdown timer mounted');
+      },
+      unmounted() {
+        // TODO: Stop the timer and cleanup
+        clearInterval(this.interval);
+        // Hint: clearInterval(this.interval);
+        console.log('Countdown timer unmounted - cleaning up');
+      },
+      methods: {
+        start() {
+          // TODO: Start the countdown
+          this.isRunning = true;
+          this.interval = setInterval(() => {
+            if (this.timeRemaining > 0) {
+                this.timeRemaining--;
+            } else {
+                clearInterval(this.interval);
+                this.isRunning = false;
+            }
+          }, 1000);
+          // TODO: Set interval to decrease timeRemaining every second
+          // TODO: When timeRemaining reaches 0, stop the timer
+          // Hint: this.isRunning = true;
+          // Hint: this.interval = setInterval(() => { ... }, 1000);
+        },
+        pause() {
+          // TODO: Pause the countdown
+            clearInterval(this.interval);
+              this.isRunning = false;
+          // Hint: clearInterval(this.interval);
+          // Hint: this.isRunning = false;
+        },
+        reset() {
+          // TODO: Reset the countdown to initial duration
+          this.pause();
+        this.timeRemaining = this.duration;
+          // Hint: this.pause();
+          // Hint: this.timeRemaining = this.duration;
+        }
+      }
+    });
+
+    app.mount('#app');
+  </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vue 3 Lifecycle Clock</title>
+
+  <!-- Vue 3 -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+
+  <div id="app">
+    <div class="max-w-md mx-auto bg-white rounded-lg shadow-lg p-6">
+      <h1 class="text-2xl font-bold mb-4">Lifecycle Hooks Demo</h1>
+
+      <button
+        @click="showClock = !showClock"
+        class="mb-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+      >
+        {{ showClock ? 'Hide Clock' : 'Show Clock' }}
+      </button>
+
+      <clock-component v-if="showClock"></clock-component>
+    </div>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    const app = createApp({
+      data() {
+        return {
+          showClock: true
+        };
+      },
+    });
+
+    app.component("clock-component", {
+      data() {
+        return {
+          currentTime: "",
+          intervalId: null
+        };
+      },
+      template: `
+        <div class="p-6 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg">
+          <div class="text-4xl font-bold text-white text-center">
+            {{ currentTime }}
+          </div>
+          <p class="text-white text-center mt-2 text-sm">
+            Current Time
+          </p>
+        </div>
+      `,
+      mounted() {
+        console.log("Clock mounted ✅");
+        this.updateTime();
+        this.intervalId = setInterval(() => {
+          this.updateTime();
+        }, 1000);
+      },
+      unmounted() {
+        console.log("Clock unmounted ✅");
+        clearInterval(this.intervalId);
+      },
+      methods: {
+        updateTime() {
+          this.currentTime = new Date().toLocaleTimeString();
+        }
+      }
+    });
+
+    app.mount("#app");
+  </script>
+
+</body>
+</html>
