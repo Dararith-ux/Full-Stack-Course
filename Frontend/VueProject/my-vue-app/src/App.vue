@@ -1,11 +1,21 @@
-<script setup></script>
-
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+    <p>{{name}}</p>
+    <SimpleComponent></SimpleComponent>
+    <Clock></Clock>
 </template>
 
-<style scoped></style>
+<script>
+import SimpleComponent from '@/components/simplecomponent.vue'; 
+import Clock from '@/components/clock.vue';
+export default {
+    components: {
+        SimpleComponent,
+        Clock
+    },
+    data(){
+        return {
+            name: 'Vue'
+        }
+    }
+};
+</script>
