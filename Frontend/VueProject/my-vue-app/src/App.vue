@@ -2,7 +2,7 @@
     <div class="fixed top-0 inset-x-0 z-50 shadow-2xl">
         <nav-component></nav-component>
     </div>
-    <div class="h-screen flex justify-center items-center dark:bg-gray-900">
+    <div class="h-full flex justify-center items-center dark:bg-gray-900 pt-12">
         <router-view></router-view>
     </div>
 
