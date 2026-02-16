@@ -23,17 +23,17 @@
                         </li>
 
                         <li>
-                            <a class="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
-                                href="#">
-                                Careers
-                            </a>
+                            <router-link class="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
+                                to="/blog">
+                                Blogs
+                            </router-link>
                         </li>
 
                         <li>
-                            <a class="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
-                                href="#">
-                                History
-                            </a>
+                            <router-link class="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
+                                to="/products">
+                                Products
+                            </router-link>
                         </li>
 
                         <li>
@@ -86,6 +86,8 @@
     </header>
 </template>
 <script>
+import router from '@/router/router';
+
 export default {
     name: 'Nav',
     data() {

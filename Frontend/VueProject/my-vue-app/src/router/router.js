@@ -12,7 +12,23 @@ const router = createRouter({
       path: '/about',
       name: 'about',
       component: () => import('../view/aboutcomponent.vue')
-    }
+    },
+    {
+      path: '/blog',
+      name: 'blog',
+      component: () => import('../view/BlogView.vue')
+    },
+    {
+      path: '/blog/:slug',
+      name: 'blog-post',
+      component: () => import('../view/BlogPostView.vue')
+    },
+    {
+      path: '/products',
+      name: 'products-view',
+      component: () => import('../view/ProductsView.vue')
+    },
+    
   ]
 })
 
