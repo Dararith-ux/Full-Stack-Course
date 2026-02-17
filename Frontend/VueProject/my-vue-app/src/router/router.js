@@ -73,5 +73,45 @@ const router = createRouter({
 
   ]
 })
+router.beforeEach((to, from, next) => {
+  // Set page title
+  document.title = to.meta.title || 'Admin Dashboard'
+
+  // Check authentication
+  const requiresAuth = to.matched.some(record => record.meta.requiresAuth)
+  const requiresAdmin = to.matched.some(record => record.meta.requiresAdmin)
+
+  const token = localStorage.getItem('token')
+  const user = JSON.parse(localStorage.getItem('user') || '{}')
+
+  console.log('Navigation Guard:', {
+    to: to.path,
+    requiresAuth,
+    requiresAdmin,
+    isLoggedIn: !!token,
+    userRole: user.role
+  })
+
+  if (requiresAuth && !token) {
+    // Not logged in, redirect to login
+    console.log('Not authenticated, redirecting to login')
+    next({
+      name: 'login',
+      query: { redirect: to.fullPath }
+    })
+  } else if (requiresAdmin && user.role !== 'admin') {
+    // Not admin, redirect to unauthorized
+    console.log('Not authorized, redirecting to unauthorized')
+    next('/unauthorized')
+  } else {
+    // All checks passed
+    next()
+  }
+})
+
+// Global after hook (for analytics, logging, etc.)
+router.afterEach((to, from) => {
+  console.log(`Navigated from ${from.path} to ${to.path}`)
+})
 
 export default router
