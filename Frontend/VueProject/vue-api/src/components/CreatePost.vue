@@ -49,56 +49,47 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import axios from 'axios';
+import { ref } from 'vue';
+const form = ref({
+  title: '',
+  body: ''
+});
 
-export default {
-  name: 'CreatePost',
+const loading = ref(false);
+const successMessage = ref('');
+const error = ref(null);
+
+const createPost = async () => {
+  loading.value = true;
+  error.value = null;
+  successMessage.value = '';
   
-  data() {
-    return {
-      form: {
-        title: '',
-        body: ''
-      },
-      loading: false,
-      successMessage: '',
-      error: null
-    };
-  },
-  
-  methods: {
-    async createPost() {
-      this.loading = true;
-      this.error = null;
-      this.successMessage = '';
-      
-      try {
-        const response = await axios.post('https://jsonplaceholder.typicode.com/posts', {
-          title: this.form.title,
-          body: this.form.body,
-          userId: 1
-        });
-        
-        console.log('Created post:', response.data);
-        this.successMessage = `Post created successfully! ID: ${response.data.id}`;
-        
-        // Clear form
-        this.form.title = '';
-        this.form.body = '';
-        
-        // Hide success message after 5 seconds
-        setTimeout(() => {
-          this.successMessage = '';
-        }, 5000);
-        
-      } catch (error) {
-        this.error = 'Failed to create post. Please try again.';
-        console.error('API Error:', error);
-      } finally {
-        this.loading = false;
-      }
-    }
+  try {
+    const response = await axios.post('https://jsonplaceholder.typicode.com/posts', {
+      title: form.value.title,
+      body: form.value.body,
+      userId: 1
+    });
+    
+    console.log('Created post:', response.data);
+    successMessage.value = `Post created successfully! ID: ${response.data.id}`;
+    
+    // Clear form
+    form.value.title = '';
+    form.value.body = '';
+    
+    // Hide success message after 5 seconds
+    setTimeout(() => {
+      successMessage.value = '';
+    }, 5000);
+    
+  } catch (err) {
+    error.value = 'Failed to create post. Please try again.';
+    console.error('API Error:', err);
+  } finally {
+    loading.value = false;
   }
 };
 </script>

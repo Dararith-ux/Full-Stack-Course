@@ -22,6 +22,11 @@ const router = createRouter({
       path: '/createpost',
       name: 'createpost',
       component: () => import('../components/CreatePost.vue'),
+    },
+    {
+      path: '/counterview',
+      name: 'counter',
+      component: () => import('../components/CounterView.vue')
     }
 
 

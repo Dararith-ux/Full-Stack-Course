@@ -56,7 +56,7 @@ export default {
         { name: 'Product', path: '/postlist' },
         { name: 'Movie Search', path: '/moviesearch' },
         { name: 'Create Post', path: '/createpost' },
-        { name: 'Company', path: '#' },
+        { name: 'Counter', path: '/counterview' },
       ]
     };
   }
