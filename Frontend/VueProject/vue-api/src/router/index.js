@@ -33,6 +33,11 @@ const router = createRouter({
       name: 'form',
       component: () => import('../components/FormView.vue')
     },
+    {
+      path: '/mouseview',
+      name: 'mouse',
+      component: () => import('../components/MouseView.vue')
+    }
 
 
   ],

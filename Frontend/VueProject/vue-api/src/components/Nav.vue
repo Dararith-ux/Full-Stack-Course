@@ -58,6 +58,7 @@ export default {
         { name: 'Create Post', path: '/createpost' },
         { name: 'Counter', path: '/counterview' },
         { name: 'Form', path: '/formview' },
+        { name: 'Mouse Tracker', path: '/mouseview' },
       ]
     };
   }
