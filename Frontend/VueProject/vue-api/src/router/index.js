@@ -27,7 +27,12 @@ const router = createRouter({
       path: '/counterview',
       name: 'counter',
       component: () => import('../components/CounterView.vue')
-    }
+    },
+    {
+      path: '/formview',
+      name: 'form',
+      component: () => import('../components/FormView.vue')
+    },
 
 
   ],

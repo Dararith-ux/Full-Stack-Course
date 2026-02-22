@@ -38,7 +38,7 @@
 </template>
 
 <script setup>
-import { useCounter } from '../composition/useCounter';
+import { useCounter } from '../composable/useCounter';
 
 const { count, increment, decrement, reset, isAtMax, isAtMin } = useCounter(0, {
   min: 0,

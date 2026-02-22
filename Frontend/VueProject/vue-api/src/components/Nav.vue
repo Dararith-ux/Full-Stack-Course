@@ -14,7 +14,7 @@
           </button>
         </div>
         <div class="hidden lg:flex lg:gap-x-12">
-          <router-link v-for="item in navigation" :key="item.name" :to="item.path" class="text-sm/6 font-semibold text-white">{{ item.name }}</router-link>
+          <router-link v-for="item in navigation" :key="item.name" :to="item.path" class="text-sm/6 font-semibold text-yellow-400">{{ item.name }}</router-link>
         </div>
         <div class="hidden lg:flex lg:flex-1 lg:justify-end">
           <a href="#" class="text-sm/6 font-semibold text-white">Log in <span aria-hidden="true">&rarr;</span></a>
@@ -57,6 +57,7 @@ export default {
         { name: 'Movie Search', path: '/moviesearch' },
         { name: 'Create Post', path: '/createpost' },
         { name: 'Counter', path: '/counterview' },
+        { name: 'Form', path: '/formview' },
       ]
     };
   }
