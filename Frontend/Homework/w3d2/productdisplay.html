@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vue Product Catalog (Tailwind + Filter + Sort)</title>
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Vue 3 (CDN) -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <!-- background glow -->
+  <div class="pointer-events-none fixed inset-0 -z-10">
+    <div class="absolute -top-32 left-10 h-80 w-80 rounded-full bg-indigo-600/25 blur-3xl"></div>
+    <div class="absolute top-24 right-10 h-96 w-96 rounded-full bg-fuchsia-600/20 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/3 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl"></div>
+  </div>
+
+  <div id="app" class="mx-auto max-w-6xl px-4 py-8">
+    <!-- Header -->
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h1 class="text-2xl font-semibold tracking-tight">Product Catalog</h1>
+        <p class="text-sm text-slate-300">
+          Filter by stock/category and sort by price/name/rating. Toggle stock or delete items.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs text-slate-300">
+          Showing <span class="font-semibold text-slate-100">{{ filteredAndSorted.length }}</span> / {{ products.length }}
+        </span>
+        <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-200">
+          Active: {{ stockFilterLabel }} • {{ activeCategoryLabel }} • {{ sortLabel }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="mt-5 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur">
+      <div class="grid gap-4 md:grid-cols-3">
+        <!-- Search -->
+        <div class="md:col-span-1">
+          <label class="mb-2 block text-xs font-medium text-slate-300">Search</label>
+          <div class="relative">
+            <input
+              v-model.trim="search"
+              type="text"
+              placeholder="Search products..."
+              class="w-full rounded-xl border border-white/10 bg-slate-900/60 px-3 py-2 pl-9 text-sm text-slate-100 placeholder:text-slate-500 outline-none ring-0 focus:border-indigo-500/60"
+            />
+            <svg class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" viewBox="0 0 24 24" fill="none">
+              <path d="M21 21l-4.3-4.3m1.8-5.2a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="mt-2 text-xs text-slate-400">Tip: try “hoodie”, “watch”, or “coffee”.</p>
+        </div>
+
+        <!-- Stock filter -->
+        <div>
+          <label class="mb-2 block text-xs font-medium text-slate-300">Stock</label>
+          <div class="flex flex-wrap gap-2">
+            <button
+              class="rounded-xl border px-3 py-2 text-sm transition"
+              :class="stockFilter==='all' ? 'border-indigo-400/60 bg-indigo-500/20 text-indigo-100' : 'border-white/10 bg-slate-900/40 text-slate-200 hover:bg-white/10'"
+              @click="stockFilter='all'"
+            >All products</button>
+
+            <button
+              class="rounded-xl border px-3 py-2 text-sm transition"
+              :class="stockFilter==='in' ? 'border-emerald-400/60 bg-emerald-500/15 text-emerald-100' : 'border-white/10 bg-slate-900/40 text-slate-200 hover:bg-white/10'"
+              @click="stockFilter='in'"
+            >In stock only</button>
+
+            <button
+              class="rounded-xl border px-3 py-2 text-sm transition"
+              :class="stockFilter==='out' ? 'border-rose-400/60 bg-rose-500/15 text-rose-100' : 'border-white/10 bg-slate-900/40 text-slate-200 hover:bg-white/10'"
+              @click="stockFilter='out'"
+            >Out of stock only</button>
+          </div>
+        </div>
+
+        <!-- Sort -->
+        <div>
+          <label class="mb-2 block text-xs font-medium text-slate-300">Sort</label>
+          <select
+            v-model="sortKey"
+            class="w-full rounded-xl border border-white/10 bg-slate-900/60 px-3 py-2 text-sm text-slate-100 outline-none focus:border-indigo-500/60"
+          >
+            <option value="priceAsc">Price (low → high)</option>
+            <option value="priceDesc">Price (high → low)</option>
+            <option value="nameAsc">Name (A → Z)</option>
+            <option value="ratingDesc">Rating (high → low)</option>
+          </select>
+
+          <div class="mt-2 flex items-center justify-between text-xs text-slate-400">
+            <span>Total items: {{ products.length }}</span>
+            <button
+              class="rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-slate-200 hover:bg-white/10"
+              @click="resetAll"
+            >Reset</button>
+          </div>
+        </div>
+
+        <!-- Category buttons -->
+        <div class="md:col-span-3">
+          <label class="mb-2 block text-xs font-medium text-slate-300">Category</label>
+          <div class="flex flex-wrap gap-2">
+            <button
+              class="rounded-xl border px-3 py-2 text-sm transition"
+              :class="activeCategory==='All' ? 'border-indigo-400/60 bg-indigo-500/20 text-indigo-100' : 'border-white/10 bg-slate-900/40 text-slate-200 hover:bg-white/10'"
+              @click="activeCategory='All'"
+            >All</button>
+
+            <button
+              v-for="c in categories"
+              :key="c"
+              class="rounded-xl border px-3 py-2 text-sm transition"
+              :class="activeCategory===c ? 'border-indigo-400/60 bg-indigo-500/20 text-indigo-100' : 'border-white/10 bg-slate-900/40 text-slate-200 hover:bg-white/10'"
+              @click="activeCategory=c"
+            >{{ c }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div
+        v-for="p in filteredAndSorted"
+        :key="p.id"
+        class="group overflow-hidden rounded-2xl border bg-white/5 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/10"
+        :class="p.inStock ? 'border-emerald-400/20' : 'border-rose-400/20 opacity-95'"
+      >
+        <!-- image -->
+        <div class="relative">
+          <img
+            :src="p.imageUrl"
+            :alt="p.name"
+            class="h-40 w-full object-cover"
+            loading="lazy"
+            @error="onImgError($event)"
+          />
+
+          <!-- badge -->
+          <div class="absolute left-3 top-3">
+            <span
+              class="rounded-full px-2.5 py-1 text-xs font-medium"
+              :class="p.inStock ? 'bg-emerald-500/15 text-emerald-200 ring-1 ring-emerald-400/30' : 'bg-rose-500/15 text-rose-200 ring-1 ring-rose-400/30'"
+            >
+              {{ p.inStock ? 'In stock' : 'Out of stock' }}
+            </span>
+          </div>
+
+          <!-- category chip -->
+          <div class="absolute right-3 top-3">
+            <span class="rounded-full bg-slate-950/60 px-2.5 py-1 text-xs text-slate-200 ring-1 ring-white/10">
+              {{ p.category }}
+            </span>
+          </div>
+        </div>
+
+        <!-- content -->
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-base font-semibold leading-snug">
+                {{ p.name }}
+              </h3>
+              <div class="mt-1 flex items-center gap-2">
+                <span class="text-lg font-bold">${{ p.price.toFixed(2) }}</span>
+                <span class="text-xs text-slate-400">•</span>
+                <span class="text-xs text-slate-300">{{ p.category }}</span>
+              </div>
+            </div>
+
+            <button
+              class="rounded-xl border border-white/10 bg-white/5 p-2 text-slate-200 transition hover:bg-white/10"
+              title="Delete product"
+              @click="deleteProduct(p.id)"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none">
+                <path d="M6 7h12m-10 0l1 14h6l1-14M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- rating -->
+          <div class="mt-3 flex items-center justify-between">
+            <div class="flex items-center gap-1" :title="`Rating: ${p.rating}/5`">
+              <span v-for="i in 5" :key="i" class="text-sm"
+                :class="i <= p.rating ? 'text-amber-300' : 'text-slate-600'"
+              >★</span>
+              <span class="ml-2 text-xs text-slate-400">{{ p.rating }}/5</span>
+            </div>
+
+            <span
+              class="rounded-lg px-2 py-1 text-xs"
+              :class="p.inStock ? 'bg-emerald-500/10 text-emerald-200' : 'bg-rose-500/10 text-rose-200'"
+            >
+              {{ p.inStock ? 'Available' : 'Unavailable' }}
+            </span>
+          </div>
+
+          <!-- actions -->
+          <div class="mt-4 flex gap-2">
+            <button
+              class="flex-1 rounded-xl border px-3 py-2 text-sm font-medium transition"
+              :class="p.inStock
+                ? 'border-rose-400/40 bg-rose-500/10 text-rose-100 hover:bg-rose-500/15'
+                : 'border-emerald-400/40 bg-emerald-500/10 text-emerald-100 hover:bg-emerald-500/15'"
+              @click="toggleStock(p.id)"
+            >
+              {{ p.inStock ? 'Mark Out of stock' : 'Mark In stock' }}
+            </button>
+
+            <a
+              class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-200 transition hover:bg-white/10"
+              :href="p.imageUrl"
+              target="_blank"
+              rel="noreferrer"
+              title="Open image"
+            >
+              Image
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div v-if="filteredAndSorted.length === 0" class="mt-8 rounded-2xl border border-white/10 bg-white/5 p-6 text-center">
+      <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 ring-1 ring-white/10">
+        <svg class="h-6 w-6 text-slate-300" viewBox="0 0 24 24" fill="none">
+          <path d="M21 21l-4.3-4.3m1.8-5.2a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="text-sm text-slate-200">No products match your filters.</p>
+      <button class="mt-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm hover:bg-white/10" @click="resetAll">
+        Clear filters
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          search: "",
+          stockFilter: "all", // all | in | out
+          activeCategory: "All",
+          sortKey: "priceAsc",
+          products: [
+            {
+              id: 1,
+              name: "Wireless Headphones",
+              price: 79.99,
+              category: "Electronics",
+              inStock: true,
+              rating: 4,
+              imageUrl: "https://images.unsplash.com/photo-1518441902117-f0a8a56b3d3f?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+              id: 2,
+              name: "Smart Watch",
+              price: 129.5,
+              category: "Electronics",
+              inStock: false,
+              rating: 5,
+              imageUrl: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+              id: 3,
+              name: "Cotton Hoodie",
+              price: 34.0,
+              category: "Clothing",
+              inStock: true,
+              rating: 4,
+              imageUrl: "https://images.unsplash.com/photo-1520975958225-01a4b8f15725?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+              id: 4,
+              name: "Minimalist T-Shirt",
+              price: 18.99,
+              category: "Clothing",
+              inStock: false,
+              rating: 3,
+              imageUrl: "https://images.unsplash.com/photo-1520975693411-6a2f35fdd07e?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+              id: 5,
+              name: "The Pragmatic Programmer",
+              price: 42.75,
+              category: "Books",
+              inStock: true,
+              rating: 5,
+              imageUrl: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+              id: 6,
+              name: "Notebook (Hardcover)",
+              price: 11.5,
+              category: "Books",
+              inStock: true,
+              rating: 4,
+              imageUrl: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+              id: 7,
+              name: "Organic Coffee Beans",
+              price: 16.25,
+              category: "Food",
+              inStock: true,
+              rating: 5,
+              imageUrl: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+              id: 8,
+              name: "Dark Chocolate Bar",
+              price: 4.5,
+              category: "Food",
+              inStock: false,
+              rating: 4,
+              imageUrl: "https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=1200&q=80"
+            }
+          ]
+        };
+      },
+
+      computed: {
+        categories() {
+          // fixed categories per requirement
+          return ["Electronics", "Clothing", "Books", "Food"];
+        },
+
+        stockFilterLabel() {
+          return this.stockFilter === "all" ? "All"
+            : this.stockFilter === "in" ? "In stock"
+            : "Out of stock";
+        },
+
+        activeCategoryLabel() {
+          return this.activeCategory;
+        },
+
+        sortLabel() {
+          const map = {
+            priceAsc: "Price ↑",
+            priceDesc: "Price ↓",
+            nameAsc: "Name A–Z",
+            ratingDesc: "Rating ↓"
+          };
+          return map[this.sortKey] || this.sortKey;
+        },
+
+        filteredAndSorted() {
+          const q = this.search.toLowerCase();
+
+          let list = this.products.filter(p => {
+            // search
+            const matchesSearch =
+              !q ||
+              p.name.toLowerCase().includes(q) ||
+              p.category.toLowerCase().includes(q);
+
+            // stock
+            const matchesStock =
+              this.stockFilter === "all" ||
+              (this.stockFilter === "in" && p.inStock) ||
+              (this.stockFilter === "out" && !p.inStock);
+
+            // category
+            const matchesCategory =
+              this.activeCategory === "All" || p.category === this.activeCategory;
+
+            return matchesSearch && matchesStock && matchesCategory;
+          });
+
+          // sort
+          list.sort((a, b) => {
+            switch (this.sortKey) {
+              case "priceAsc":
+                return a.price - b.price;
+              case "priceDesc":
+                return b.price - a.price;
+              case "nameAsc":
+                return a.name.localeCompare(b.name);
+              case "ratingDesc":
+                return b.rating - a.rating;
+              default:
+                return 0;
+            }
+          });
+
+          return list;
+        }
+      },
+
+      methods: {
+        toggleStock(id) {
+          const p = this.products.find(x => x.id === id);
+          if (!p) return;
+          p.inStock = !p.inStock;
+        },
+
+        deleteProduct(id) {
+          this.products = this.products.filter(p => p.id !== id);
+        },
+
+        resetAll() {
+          this.search = "";
+          this.stockFilter = "all";
+          this.activeCategory = "All";
+          this.sortKey = "priceAsc";
+        },
+
+        onImgError(e) {
+          // fallback image (local SVG)
+          e.target.src =
+            "data:image/svg+xml;charset=UTF-8," +
+            encodeURIComponent(`
+              <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600">
+                <defs>
+                  <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#0f172a"/>
+                    <stop offset="1" stop-color="#1f2937"/>
+                  </linearGradient>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#g)"/>
+                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
+                  fill="#94a3b8" font-family="Arial" font-size="42">
+                  Image unavailable
+                </text>
+              </svg>
+            `);
+        }
+      }
+    }).mount("#app");
+  </script>
+</body>
+</html>

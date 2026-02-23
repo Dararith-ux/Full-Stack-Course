@@ -3,33 +3,13 @@
     <!-- Header -->
     <div class="flex justify-between items-center mb-8">
       <h1 class="text-4xl font-bold text-gray-800">Blog Posts</h1>
-
-      <div class="flex items-center gap-3">
-        <span v-if="auth.isLoggedIn" class="text-sm text-gray-600">
-          Logged in as {{ auth.userName }}
-        </span>
-
-        <button
-          v-if="!auth.isLoggedIn"
-          @click="login"
-          class="px-6 py-3 bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-600 transition">
-          Login
-        </button>
-
-        <button
-          v-else
-          @click="logout"
-          class="px-6 py-3 bg-gray-700 text-white font-semibold rounded-lg hover:bg-gray-800 transition">
-          Logout
-        </button>
-
-        <button 
-          v-if="auth.isLoggedIn"
-          @click="ui.openCreateModal()"
-          class="px-6 py-3 bg-emerald-500 text-white font-semibold rounded-lg hover:bg-emerald-600 transition">
-          + New Post
-        </button>
-      </div>
+      
+      <button 
+        v-if="auth.isLoggedIn"
+        @click="ui.openCreateModal()"
+        class="px-6 py-3 bg-emerald-500 text-white font-semibold rounded-lg hover:bg-emerald-600 transition">
+        + New Post
+      </button>
     </div>
     
     <!-- Filters -->
@@ -258,15 +238,6 @@ export default {
     }
   },
   methods: {
-    login() {
-      this.auth.login('user@example.com', 'demo-password')
-    },
-
-    logout() {
-      this.auth.logout()
-      this.ui.closeCreateModal()
-    },
-
     createPost() {
       this.posts.createPost(this.newPost)
       this.newPost = { title: '', content: '', isDraft: false }
