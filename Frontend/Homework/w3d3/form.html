@@ -131,7 +131,13 @@
             id="phonenumber"
             type="number"
             placeholder="Your phone number"
+            v-model="phoneNumber"
+            @input="validatePhoneNumber"
+            @blur="emptyError('phoneNumber')"
+
           />
+            <p v-if="error.phoneNumber" class="text-sm text-red-500 mt-1">
+                    {{ error.phoneNumber }}
         </div>
 
         <div>
@@ -146,7 +152,12 @@
             id="bio"
             class="mt-1 w-full px-4 py-2 rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-2 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
             placeholder="Your bio"
+            v-model="bio"
+            @input="validateBio"
+            @blur="emptyError('bio')"
           ></textarea>
+          <p class="text-gray-300 text-sm">{{bio.length}}/500</p>
+          <p v-if="error.bio" class="text-sm text-red-500 mt-1">{{error.bio}}</p>
         </div>
 
         <div>
@@ -162,6 +173,7 @@
             name="visibility"
             value="public"
             class="mr-2"
+            v-model="visibility"
           />
           <label for="public" class="text-sm text-gray-700 dark:text-gray-300"
             >Public</label
@@ -172,6 +184,7 @@
             name="visibility"
             value="private"
             class="ml-4 mr-2"
+            v-model="visibility"
           />
           <label for="private" class="text-sm text-gray-700 dark:text-gray-300"
             >Private</label
@@ -190,6 +203,7 @@
             name="subscription"
             id="subscription"
             class="mr-2"
+            
           />
         </div>
         <div>
@@ -231,11 +245,18 @@
               password: "",
               confirmPassword: "",
               age: "",
+              phoneNumber: "",
+              bio: "",
             },
           };
         },
         computed: {
           // computed properties can be added here if needed
+          boxClasses() {
+            return {
+              "focus:border-red-500": Object.values(this.error).some((err) => err !== ""),
+            };
+          },
         },
         methods: {
           // form submission handling can be added here if needed
@@ -301,7 +322,25 @@
               this.error.age = "";
             }
           },
+          validatePhoneNumber() {
+            const formatPhoneNumber = /^\d{10}$/;
+            let correctFormat = formatPhoneNumber.test(this.phoneNumber);
+            if (!correctFormat) {
+              this.error.phoneNumber =
+                "Phone number must be 10 digits long.";
+            } else {
+              this.error.phoneNumber = "";
+            }
+          },
 
+
+          validateBio () {
+            if(this.bio.length > 500){
+                this.error.bio = "Bio cannot exceed 500 characters."
+            }else {
+                this.error.bio = ""
+            }
+          },
           emptyError(field) {
             if (this[field] === "") {
               this.error[field] = `${field.charAt(0).toUpperCase() + field.slice(1)} cannot be empty.`;
