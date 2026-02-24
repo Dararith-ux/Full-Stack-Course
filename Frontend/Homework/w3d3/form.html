@@ -29,7 +29,11 @@
             type="text"
             placeholder="Your name"
             v-model="username"
+            @input="liveValidateUsername"
+            @blur="emptyError('username')"
           />
+        <p v-if="error.username" class="text-sm text-red-500 mt-1">
+                {{ error.username }}
         </div>
 
         <div>
@@ -45,7 +49,12 @@
             id="email"
             type="email"
             placeholder="Your email"
+            v-model="email"
+            @input="liveValidateEmail"
+            @blur="emptyError('email')"
           />
+            <p v-if="error.email" class="text-sm text-red-500 mt-1">
+                    {{ error.email }}
         </div>
         <div>
           <label
@@ -60,7 +69,12 @@
             id="password"
             type="password"
             placeholder="Your password"
+            v-model="password"
+            @input="liveValidatePassword"
+            @blur="emptyError('password')"
           />
+            <p v-if="error.password" class="text-sm text-red-500 mt-1">
+                    {{ error.password }}
         </div>
         <div>
           <label
@@ -75,7 +89,12 @@
             id="confirm-password"
             type="password"
             placeholder="Confirm Password"
+            v-model="confirmPassword"
+            @input="matchConfirmPassword"
+            @blur="emptyError('confirmPassword')"
           />
+            <p v-if="error.confirmPassword" class="text-sm text-red-500 mt-1">
+                    {{ error.confirmPassword }}
         </div>
 
         <div>
@@ -91,7 +110,12 @@
             id="age"
             type="number"
             placeholder="Your age"
+            v-model="age"
+            @input="validateAge"
+            @blur="emptyError('age')"
           />
+            <p v-if="error.age" class="text-sm text-red-500 mt-1">
+                    {{ error.age }}
         </div>
 
         <div>
@@ -132,29 +156,50 @@
           >
             Profile Visibility
           </label>
-            <input type="radio" id="public" name="visibility" value="public" class="mr-2">
-            <label for="public" class="text-sm text-gray-700 dark:text-gray-300">Public</label>
-            <input type="radio" id="private" name="visibility" value="private" class="ml-4 mr-2">
-            <label for="private" class="text-sm text-gray-700 dark:text-gray-300">Private</label>
+          <input
+            type="radio"
+            id="public"
+            name="visibility"
+            value="public"
+            class="mr-2"
+          />
+          <label for="public" class="text-sm text-gray-700 dark:text-gray-300"
+            >Public</label
+          >
+          <input
+            type="radio"
+            id="private"
+            name="visibility"
+            value="private"
+            class="ml-4 mr-2"
+          />
+          <label for="private" class="text-sm text-gray-700 dark:text-gray-300"
+            >Private</label
+          >
         </div>
 
         <div>
-            <label
-                class="block text-sm font-medium text-gray-900 dark:text-white"
-                for="subscription"
-            >
-                Newsletter Subscription
-            </label>
-            <input type="checkbox" name="subscription" id="subscription" class="mr-2">
+          <label
+            class="block text-sm font-medium text-gray-900 dark:text-white"
+            for="subscription"
+          >
+            Newsletter Subscription
+          </label>
+          <input
+            type="checkbox"
+            name="subscription"
+            id="subscription"
+            class="mr-2"
+          />
         </div>
         <div>
-            <label
-                class="block text-sm font-medium text-gray-900 dark:text-white"
-                for="terms"
-            >
-                Terms and Conditions
-            </label>
-            <input type="checkbox" name="terms" id="terms" class="mr-2">
+          <label
+            class="block text-sm font-medium text-gray-900 dark:text-white"
+            for="terms"
+          >
+            Terms and Conditions
+          </label>
+          <input type="checkbox" name="terms" id="terms" class="mr-2" />
         </div>
 
         <button
@@ -166,29 +211,105 @@
       </form>
     </main>
 
-
-
     <script>
-        const app = Vue.createApp({
-            data() {
-                return {
-                    username: "ah chkae",
-                    email: "",
-                    password: "",
-                    confirmPassword: "",
-                    age: null,
-                    phoneNumber: null,
-                    bio: "",
-                    visibility: "public",
-                    subscription: false,
-                    terms: false
-                };
+      const app = Vue.createApp({
+        data() {
+          return {
+            username: "",
+            email: "",
+            password: "",
+            confirmPassword: "",
+            age: null,
+            phoneNumber: null,
+            bio: "",
+            visibility: "public",
+            subscription: false,
+            terms: false,
+            error: {
+              username: "",
+              email: "",
+              password: "",
+              confirmPassword: "",
+              age: "",
             },
-            methods: {
-                // form submission handling can be added here if needed
+          };
+        },
+        computed: {
+          // computed properties can be added here if needed
+        },
+        methods: {
+          // form submission handling can be added here if needed
+          liveValidateUsername() {
+            let inputUsername = this.username;
+            const formatUsername = /^[a-zA-Z0-9_]+$/;
+            let correctFormat = formatUsername.test(inputUsername);
+            if (!correctFormat) {
+              this.error.username =
+                "Username can only contain letters, numbers, and underscores.";
             }
-        });
-        app.mount("main");
+            if (inputUsername.length < 3) {
+              this.error.username =
+                "Username must be at least 3 characters long.";
+            }
+            if (inputUsername.length > 20) {
+              this.error.username =
+                "Username cannot be longer than 20 characters.";
+            }
+            if (
+              correctFormat &&
+              inputUsername.length >= 3 &&
+              inputUsername.length <= 20
+            ) {
+              this.error.username = "";
+            }
+          },
+          liveValidateEmail(){
+            let inputEmail = this.email;
+            const formatEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            let correctFormat = formatEmail.test(inputEmail);
+            if (!correctFormat) {
+              this.error.email = "Please enter a valid email address.";
+            } else {
+              this.error.email = "";
+            }
+          },
+          liveValidatePassword() {
+            let inputPassword = this.password;
+            const formatPassword =
+              /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+            let correctFormat = formatPassword.test(inputPassword);
+            if (!correctFormat) {
+              this.error.password =
+                "Password must be at least 8 characters long and include uppercase letters, lowercase letters, numbers, and special characters.";
+            } else {
+              this.error.password = "";
+            }
+          },
+          matchConfirmPassword() {
+            if (this.password !== this.confirmPassword) {
+              this.error.confirmPassword = "Passwords do not match.";
+            } else {
+              this.error.confirmPassword = "";
+            }
+          },
+          validateAge() {
+            if (this.age < 13) {
+              this.error.age = "You must be at least 13 years old.";
+            } else if (this.age > 120) {
+              this.error.age = "Please enter a valid age.";
+            } else {
+              this.error.age = "";
+            }
+          },
+
+          emptyError(field) {
+            if (this[field] === "") {
+              this.error[field] = `${field.charAt(0).toUpperCase() + field.slice(1)} cannot be empty.`;
+            } 
+          },
+        },
+      });
+      app.mount("main");
     </script>
   </body>
 </html>
