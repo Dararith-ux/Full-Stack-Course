@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Vue 3 (CDN) -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  </head>
+  <body class="bg-gray-900">
+    <main>
+      <form
+        action="#"
+        class="mx-auto max-w-xl space-y-4 rounded-lg border border-gray-300 bg-gray-100 p-6 dark:border-gray-600 dark:bg-gray-800"
+      >
+        <div>
+          <label
+            class="block text-sm font-medium text-gray-900 dark:text-white"
+            for="name"
+          >
+            Username
+          </label>
+
+          <input
+            class="mt-1 w-full px-4 py-2 rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-2 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+            id="name"
+            type="text"
+            placeholder="Your name"
+            v-model="username"
+          />
+        </div>
+
+        <div>
+          <label
+            class="block text-sm font-medium text-gray-900 dark:text-white"
+            for="email"
+          >
+            Email
+          </label>
+
+          <input
+            class="mt-1 w-full px-4 py-2 rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-2 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+            id="email"
+            type="email"
+            placeholder="Your email"
+          />
+        </div>
+        <div>
+          <label
+            class="block text-sm font-medium text-gray-900 dark:text-white"
+            for="password"
+          >
+            Password
+          </label>
+
+          <input
+            class="mt-1 w-full px-4 py-2 rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-2 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+            id="password"
+            type="password"
+            placeholder="Your password"
+          />
+        </div>
+        <div>
+          <label
+            class="block text-sm font-medium text-gray-900 dark:text-white"
+            for="confirm-password"
+          >
+            Confirm Password
+          </label>
+
+          <input
+            class="mt-1 w-full px-4 py-2 rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-2 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+            id="confirm-password"
+            type="password"
+            placeholder="Confirm Password"
+          />
+        </div>
+
+        <div>
+          <label
+            class="block text-sm font-medium text-gray-900 dark:text-white"
+            for="age"
+          >
+            Age
+          </label>
+
+          <input
+            class="mt-1 w-full px-4 py-2 rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-2 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+            id="age"
+            type="number"
+            placeholder="Your age"
+          />
+        </div>
+
+        <div>
+          <label
+            class="block text-sm font-medium text-gray-900 dark:text-white"
+            for="phonenumber"
+          >
+            Phone Number
+          </label>
+
+          <input
+            class="mt-1 w-full px-4 py-2 rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-2 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+            id="phonenumber"
+            type="number"
+            placeholder="Your phone number"
+          />
+        </div>
+
+        <div>
+          <label
+            class="block text-sm font-medium text-gray-900 dark:text-white"
+            for="bio"
+          >
+            Bio
+          </label>
+          <textarea
+            name="bio"
+            id="bio"
+            class="mt-1 w-full px-4 py-2 rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-2 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+            placeholder="Your bio"
+          ></textarea>
+        </div>
+
+        <div>
+          <label
+            class="block text-sm font-medium text-gray-900 dark:text-white"
+            for="visibility"
+          >
+            Profile Visibility
+          </label>
+            <input type="radio" id="public" name="visibility" value="public" class="mr-2">
+            <label for="public" class="text-sm text-gray-700 dark:text-gray-300">Public</label>
+            <input type="radio" id="private" name="visibility" value="private" class="ml-4 mr-2">
+            <label for="private" class="text-sm text-gray-700 dark:text-gray-300">Private</label>
+        </div>
+
+        <div>
+            <label
+                class="block text-sm font-medium text-gray-900 dark:text-white"
+                for="subscription"
+            >
+                Newsletter Subscription
+            </label>
+            <input type="checkbox" name="subscription" id="subscription" class="mr-2">
+        </div>
+        <div>
+            <label
+                class="block text-sm font-medium text-gray-900 dark:text-white"
+                for="terms"
+            >
+                Terms and Conditions
+            </label>
+            <input type="checkbox" name="terms" id="terms" class="mr-2">
+        </div>
+
+        <button
+          class="block w-full rounded-lg border border-indigo-600 bg-indigo-600 px-12 py-3 text-sm font-medium text-white transition-colors hover:bg-transparent hover:text-indigo-600 dark:hover:bg-indigo-700 dark:hover:text-white"
+          type="submit"
+        >
+          Send Message
+        </button>
+      </form>
+    </main>
+
+
+
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    username: "ah chkae",
+                    email: "",
+                    password: "",
+                    confirmPassword: "",
+                    age: null,
+                    phoneNumber: null,
+                    bio: "",
+                    visibility: "public",
+                    subscription: false,
+                    terms: false
+                };
+            },
+            methods: {
+                // form submission handling can be added here if needed
+            }
+        });
+        app.mount("main");
+    </script>
+  </body>
+</html>
