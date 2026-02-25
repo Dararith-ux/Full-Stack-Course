@@ -24,7 +24,8 @@
           </label>
 
           <input
-            class="mt-1 w-full px-4 py-2 rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-2 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+            class="mt-1 w-full px-4 py-2 rounded-lg focus:border-none focus:outline-2 dark:bg-gray-900 dark:text-white"
+            :class="error.username ? 'focus:outline-red-500' : 'focus:outline-green-500'"
             id="name"
             type="text"
             placeholder="Your name"
@@ -32,8 +33,9 @@
             @input="liveValidateUsername"
             @blur="emptyError('username')"
           />
-        <p v-if="error.username" class="text-sm text-red-500 mt-1">
-                {{ error.username }}
+          <p v-if="error.username" class="text-sm text-red-500 mt-1">
+            {{ error.username }}
+          </p>
         </div>
 
         <div>
@@ -45,7 +47,8 @@
           </label>
 
           <input
-            class="mt-1 w-full px-4 py-2 rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-2 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+            class="mt-1 w-full px-4 py-2 rounded-lg focus:border-none focus:outline-2 dark:bg-gray-900 dark:text-white"
+            :class="error.email ? 'focus:outline-red-500' : 'focus:outline-green-500'"
             id="email"
             type="email"
             placeholder="Your email"
@@ -53,8 +56,9 @@
             @input="liveValidateEmail"
             @blur="emptyError('email')"
           />
-            <p v-if="error.email" class="text-sm text-red-500 mt-1">
-                    {{ error.email }}
+          <p v-if="error.email" class="text-sm text-red-500 mt-1">
+            {{ error.email }}
+          </p>
         </div>
         <div>
           <label
@@ -65,7 +69,8 @@
           </label>
 
           <input
-            class="mt-1 w-full px-4 py-2 rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-2 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+            class="mt-1 w-full px-4 py-2 rounded-lg focus:border-none focus:outline-2 dark:bg-gray-900 dark:text-white"
+            :class="error.password ? 'focus:outline-red-500' : 'focus:outline-green-500'"
             id="password"
             type="password"
             placeholder="Your password"
@@ -73,8 +78,9 @@
             @input="liveValidatePassword"
             @blur="emptyError('password')"
           />
-            <p v-if="error.password" class="text-sm text-red-500 mt-1">
-                    {{ error.password }}
+          <p v-if="error.password" class="text-sm text-red-500 mt-1">
+            {{ error.password }}
+          </p>
         </div>
         <div>
           <label
@@ -85,7 +91,8 @@
           </label>
 
           <input
-            class="mt-1 w-full px-4 py-2 rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-2 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+            class="mt-1 w-full px-4 py-2 rounded-lg focus:border-none focus:outline-2 dark:bg-gray-900 dark:text-white"
+            :class="error.confirmPassword ? 'focus:outline-red-500' : 'focus:outline-green-500'"
             id="confirm-password"
             type="password"
             placeholder="Confirm Password"
@@ -93,8 +100,9 @@
             @input="matchConfirmPassword"
             @blur="emptyError('confirmPassword')"
           />
-            <p v-if="error.confirmPassword" class="text-sm text-red-500 mt-1">
-                    {{ error.confirmPassword }}
+          <p v-if="error.confirmPassword" class="text-sm text-red-500 mt-1">
+            {{ error.confirmPassword }}
+          </p>
         </div>
 
         <div>
@@ -106,16 +114,19 @@
           </label>
 
           <input
-            class="mt-1 w-full px-4 py-2 rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-2 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+            class="mt-1 w-full px-4 py-2 rounded-lg focus:border-none focus:outline-2 dark:bg-gray-900 dark:text-white"
+            :class="error.age ? 'focus:outline-red-500' : 'focus:outline-green-500'"
             id="age"
-            type="number"
+            type="text"
             placeholder="Your age"
             v-model="age"
             @input="validateAge"
             @blur="emptyError('age')"
+            @wheel.prevent
           />
-            <p v-if="error.age" class="text-sm text-red-500 mt-1">
-                    {{ error.age }}
+          <p v-if="error.age" class="text-sm text-red-500 mt-1">
+            {{ error.age }}
+          </p>
         </div>
 
         <div>
@@ -127,17 +138,18 @@
           </label>
 
           <input
-            class="mt-1 w-full px-4 py-2 rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-2 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
-            id="phonenumber"
-            type="number"
+            class="mt-1 w-full px-4 py-2 rounded-lg focus:border-none focus:outline-2 dark:bg-gray-900 dark:text-white"
+            :class="error.phoneNumber ? 'focus:outline-red-500' : 'focus:outline-green-500'"
+            id="phoneNumber"
+            type="text"
             placeholder="Your phone number"
             v-model="phoneNumber"
             @input="validatePhoneNumber"
             @blur="emptyError('phoneNumber')"
-
           />
-            <p v-if="error.phoneNumber" class="text-sm text-red-500 mt-1">
-                    {{ error.phoneNumber }}
+          <p v-if="error.phoneNumber" class="text-sm text-red-500 mt-1">
+            {{ error.phoneNumber }}
+          </p>
         </div>
 
         <div>
@@ -157,7 +169,9 @@
             @blur="emptyError('bio')"
           ></textarea>
           <p class="text-gray-300 text-sm">{{bio.length}}/500</p>
-          <p v-if="error.bio" class="text-sm text-red-500 mt-1">{{error.bio}}</p>
+          <p v-if="error.bio" class="text-sm text-red-500 mt-1">
+            {{error.bio}}
+          </p>
         </div>
 
         <div>
@@ -203,7 +217,6 @@
             name="subscription"
             id="subscription"
             class="mr-2"
-            
           />
         </div>
         <div>
@@ -252,11 +265,6 @@
         },
         computed: {
           // computed properties can be added here if needed
-          boxClasses() {
-            return {
-              "focus:border-red-500": Object.values(this.error).some((err) => err !== ""),
-            };
-          },
         },
         methods: {
           // form submission handling can be added here if needed
@@ -284,7 +292,7 @@
               this.error.username = "";
             }
           },
-          liveValidateEmail(){
+          liveValidateEmail() {
             let inputEmail = this.email;
             const formatEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             let correctFormat = formatEmail.test(inputEmail);
@@ -316,7 +324,7 @@
           validateAge() {
             if (this.age < 13) {
               this.error.age = "You must be at least 13 years old.";
-            } else if (this.age > 120) {
+            } else if (this.age > 120 || isNaN(this.age)) {
               this.error.age = "Please enter a valid age.";
             } else {
               this.error.age = "";
@@ -326,25 +334,24 @@
             const formatPhoneNumber = /^\d{10}$/;
             let correctFormat = formatPhoneNumber.test(this.phoneNumber);
             if (!correctFormat) {
-              this.error.phoneNumber =
-                "Phone number must be 10 digits long.";
+              this.error.phoneNumber = "Phone number must be valid and 10 digits long.";
             } else {
               this.error.phoneNumber = "";
             }
           },
 
-
-          validateBio () {
-            if(this.bio.length > 500){
-                this.error.bio = "Bio cannot exceed 500 characters."
-            }else {
-                this.error.bio = ""
+          validateBio() {
+            if (this.bio.length > 500) {
+              this.error.bio = "Bio cannot exceed 500 characters.";
+            } else {
+              this.error.bio = "";
             }
           },
           emptyError(field) {
             if (this[field] === "") {
-              this.error[field] = `${field.charAt(0).toUpperCase() + field.slice(1)} cannot be empty.`;
-            } 
+              this.error[field] =
+                `${field.charAt(0).toUpperCase() + field.slice(1)} cannot be empty.`;
+            }
           },
         },
       });
