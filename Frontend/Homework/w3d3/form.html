@@ -10,11 +10,19 @@
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
   </head>
   <body class="bg-gray-900">
-    <main>
+    <main class="mx-auto max-w-6xl p-4 lg:p-6">
+      <div class="grid items-start gap-6 lg:grid-cols-2">
       <form
         action="#"
-        class="mx-auto max-w-xl space-y-4 rounded-lg border border-gray-300 bg-gray-100 p-6 dark:border-gray-600 dark:bg-gray-800"
+        @submit.prevent="submitForm"
+        class="space-y-4 rounded-lg border border-gray-300 bg-gray-100 p-6 dark:border-gray-600 dark:bg-gray-800"
       >
+        <div
+          v-if="showSuccessNotification"
+          class="rounded-lg border border-green-400 bg-green-100 px-4 py-3 text-sm text-green-800"
+        >
+          Form submitted successfully.
+        </div>
         <div>
           <label
             class="block text-sm font-medium text-gray-900 dark:text-white"
@@ -415,15 +423,43 @@
           />
         </div>
 
-        <button
-          class="block w-full rounded-lg border border-indigo-600 bg-indigo-600 px-12 py-3 text-sm font-medium text-white transition-colors hover:bg-transparent hover:text-indigo-600 dark:hover:bg-indigo-700 dark:hover:text-white"
-          :class="isSubmitDisabled ? 'opacity-50 cursor-not-allowed' : ''"
-          type="submit"
-          :disabled="isSubmitDisabled"
-        >
-          Submit
-        </button>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <button
+            class="block w-full rounded-lg border border-gray-500 bg-gray-700 px-12 py-3 text-sm font-medium text-white transition-colors hover:bg-gray-600"
+            type="button"
+            @click="resetForm"
+          >
+            Reset
+          </button>
+          <button
+            class="block w-full rounded-lg border border-indigo-600 bg-indigo-600 px-12 py-3 text-sm font-medium text-white transition-colors hover:bg-transparent hover:text-indigo-600 dark:hover:bg-indigo-700 dark:hover:text-white"
+            :class="isSubmitDisabled ? 'opacity-50 cursor-not-allowed' : ''"
+            type="submit"
+            :disabled="isSubmitDisabled"
+          >
+            Submit
+          </button>
+        </div>
       </form>
+      <aside class="rounded-lg border border-gray-700 bg-gray-800 p-6 text-gray-100">
+        <h2 class="mb-4 text-xl font-semibold">Form Preview</h2>
+        <div class="space-y-3 text-sm">
+          <p><span class="font-semibold">Username:</span> {{ username || "Not completed" }}</p>
+          <p><span class="font-semibold">Email:</span> {{ email || "Not completed" }}</p>
+          <p><span class="font-semibold">Password:</span> {{ password ? "Completed" : "Not completed" }}</p>
+          <p><span class="font-semibold">Confirm Password:</span> {{ confirmPassword ? "Completed" : "Not completed" }}</p>
+          <p><span class="font-semibold">Age:</span> {{ age || "Not completed" }}</p>
+          <p><span class="font-semibold">Phone Number:</span> {{ phoneNumber || "Not completed" }}</p>
+          <p><span class="font-semibold">Country:</span> {{ country || "Not completed" }}</p>
+          <p><span class="font-semibold">Gender:</span> {{ gender || "Not completed" }}</p>
+          <p><span class="font-semibold">Interests:</span> {{ interests.length ? interests.join(", ") : "Not completed" }}</p>
+          <p><span class="font-semibold">Bio:</span> {{ bio && bio.trim() ? bio : "Not completed" }}</p>
+          <p><span class="font-semibold">Visibility:</span> {{ visibility || "Not completed" }}</p>
+          <p><span class="font-semibold">Newsletter:</span> {{ subscription ? "Subscribed" : "Not subscribed" }}</p>
+          <p><span class="font-semibold">Terms:</span> {{ terms ? "Accepted" : "Not accepted" }}</p>
+        </div>
+      </aside>
+      </div>
     </main>
 
     <script>
@@ -443,6 +479,7 @@
             visibility: "",
             subscription: false,
             terms: false,
+            showSuccessNotification: false,
             error: {
               username: "",
               email: "",
@@ -484,7 +521,6 @@
           },
         },
         methods: {
-          // form submission handling can be added here if needed
           liveValidateUsername() {
             let inputUsername = this.username;
             const formatUsername = /^[a-zA-Z0-9_]+$/;
@@ -590,6 +626,54 @@
               this.error[field] =
                 `${field.charAt(0).toUpperCase() + field.slice(1)} cannot be empty.`;
             }
+          },
+          submitForm() {
+            this.liveValidateUsername();
+            this.liveValidateEmail();
+            this.liveValidatePassword();
+            this.matchConfirmPassword();
+            this.validateAge();
+            this.validatePhoneNumber();
+            this.validateCountry();
+            this.validateGender();
+            this.validateInterests();
+            this.validateBio();
+
+            if (this.isSubmitDisabled) return;
+            this.showSuccessNotification = true;
+            this.resetForm(true);
+            setTimeout(() => {
+              this.showSuccessNotification = false;
+            }, 3000);
+          },
+          resetForm(keepSuccessNotification = false) {
+            this.username = "";
+            this.email = "";
+            this.password = "";
+            this.confirmPassword = "";
+            this.age = null;
+            this.phoneNumber = null;
+            this.country = "";
+            this.gender = "";
+            this.interests = [];
+            this.bio = "";
+            this.visibility = "";
+            this.subscription = false;
+            this.terms = false;
+            this.showSuccessNotification = keepSuccessNotification;
+
+            this.error = {
+              username: "",
+              email: "",
+              password: "",
+              confirmPassword: "",
+              age: "",
+              phoneNumber: "",
+              country: "",
+              gender: "",
+              interests: "",
+              bio: "",
+            };
           },
         },
       });
