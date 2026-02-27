@@ -167,17 +167,20 @@
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                d="M6 18L18 6M6 6l12 12" 
+                d="M6 18L18 6M6 6l12 12"
               ></path>
             </svg>
           </button>
-          <div v-if="addedProducts.length==0" class="mt-4 text-center text-gray-600">
+          <div
+            v-if="cartItems.length == 0"
+            class="mt-4 text-center text-gray-600"
+          >
             Your cart is empty.
           </div>
           <div class="mt-4 space-y-6">
             <ul class="max-h-[50vh] space-y-4 overflow-y-auto pr-2">
               <li
-                v-for="(item, index) in addedProducts"
+                v-for="(item, index) in cartItems"
                 :key="item.name"
                 class="flex items-center gap-4"
               >
@@ -207,7 +210,8 @@
                     <input
                       type="number"
                       min="1"
-                      v-model.number="item.qty"
+                      :value="item.qty"
+                      @input="updateQty(item.name, $event.target.value)"
                       :id="`line-qty-${index}`"
                       class="h-8 w-12 rounded-sm border-gray-200 bg-gray-50 p-0 text-center text-xs text-gray-600 [-moz-appearance:_textfield] focus:outline-hidden [&amp;::-webkit-inner-spin-button]:m-0 [&amp;::-webkit-inner-spin-button]:appearance-none [&amp;::-webkit-outer-spin-button]:m-0 [&amp;::-webkit-outer-spin-button]:appearance-none"
                     />
@@ -215,7 +219,7 @@
 
                   <button
                     class="text-gray-600 transition hover:text-red-600"
-                    @click="removeFromCart(index)"
+                    @click="removeFromCart(item.name)"
                   >
                     <span class="sr-only">Remove item</span>
 
@@ -245,7 +249,14 @@
               >
                 View my cart ({{ cartCount }})
               </a>
-
+              <a
+                v-if="cartItems.length > 0"
+                @click.prevent="clearCart()"
+                href="#"
+                class="block rounded-sm bg-red-700 px-5 py-3 text-sm text-gray-100 transition hover:bg-gray-600"
+              >
+                Clear Cart
+              </a>
               <a
                 href="#"
                 class="block rounded-sm bg-gray-700 px-5 py-3 text-sm text-gray-100 transition hover:bg-gray-600"
@@ -255,6 +266,272 @@
             </div>
           </div>
         </div>
+      </div>
+      <div>
+        <bettercanvas-portal
+          data-wxt-shadow-root=""
+          style="
+            overflow: visible;
+            position: relative;
+            width: 0px;
+            height: 0px;
+            display: block;
+          "
+        ></bettercanvas-portal>
+        <section>
+          <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-4 bg-gray-200 rounded-xl shadow-xl border-1 border-gray-300">
+            <div class="mx-auto max-w-3xl">
+              <header class="text-center">
+                <h1 class="text-xl font-bold text-gray-900 sm:text-3xl">
+                  Your Cart
+                </h1>
+              </header>
+
+              <div class="mt-8">
+                <ul class="space-y-4">
+                  <li class="flex items-center gap-4">
+                    <img
+                      src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&amp;fit=crop&amp;q=80&amp;w=1160"
+                      alt=""
+                      class="size-16 rounded-sm object-cover"
+                    />
+
+                    <div>
+                      <h3 class="text-sm text-gray-900">Basic Tee 6-Pack</h3>
+
+                      <dl class="mt-0.5 space-y-px text-[10px] text-gray-600">
+                        <div>
+                          <dt class="inline">Size:</dt>
+                          <dd class="inline">XXS</dd>
+                        </div>
+
+                        <div>
+                          <dt class="inline">Color:</dt>
+                          <dd class="inline">White</dd>
+                        </div>
+                      </dl>
+                    </div>
+
+                    <div class="flex flex-1 items-center justify-end gap-2">
+                      <form>
+                        <label for="Line1Qty" class="sr-only"> Quantity </label>
+
+                        <input
+                          type="number"
+                          min="1"
+                          value="1"
+                          id="Line1Qty"
+                          class="h-8 w-12 rounded-sm border-gray-200 bg-gray-50 p-0 text-center text-xs text-gray-600 [-moz-appearance:_textfield] focus:outline-hidden [&amp;::-webkit-inner-spin-button]:m-0 [&amp;::-webkit-inner-spin-button]:appearance-none [&amp;::-webkit-outer-spin-button]:m-0 [&amp;::-webkit-outer-spin-button]:appearance-none"
+                        />
+                      </form>
+
+                      <button
+                        class="text-gray-600 transition hover:text-red-600"
+                      >
+                        <span class="sr-only">Remove item</span>
+
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke-width="1.5"
+                          stroke="currentColor"
+                          class="size-4"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"
+                          ></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </li>
+
+                  <li class="flex items-center gap-4">
+                    <img
+                      src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&amp;fit=crop&amp;q=80&amp;w=1160"
+                      alt=""
+                      class="size-16 rounded-sm object-cover"
+                    />
+
+                    <div>
+                      <h3 class="text-sm text-gray-900">Basic Tee 6-Pack</h3>
+
+                      <dl class="mt-0.5 space-y-px text-[10px] text-gray-600">
+                        <div>
+                          <dt class="inline">Size:</dt>
+                          <dd class="inline">XXS</dd>
+                        </div>
+
+                        <div>
+                          <dt class="inline">Color:</dt>
+                          <dd class="inline">White</dd>
+                        </div>
+                      </dl>
+                    </div>
+
+                    <div class="flex flex-1 items-center justify-end gap-2">
+                      <form>
+                        <label for="Line2Qty" class="sr-only"> Quantity </label>
+
+                        <input
+                          type="number"
+                          min="1"
+                          value="1"
+                          id="Line2Qty"
+                          class="h-8 w-12 rounded-sm border-gray-200 bg-gray-50 p-0 text-center text-xs text-gray-600 [-moz-appearance:_textfield] focus:outline-hidden [&amp;::-webkit-inner-spin-button]:m-0 [&amp;::-webkit-inner-spin-button]:appearance-none [&amp;::-webkit-outer-spin-button]:m-0 [&amp;::-webkit-outer-spin-button]:appearance-none"
+                        />
+                      </form>
+
+                      <button
+                        class="text-gray-600 transition hover:text-red-600"
+                      >
+                        <span class="sr-only">Remove item</span>
+
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke-width="1.5"
+                          stroke="currentColor"
+                          class="size-4"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"
+                          ></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </li>
+
+                  <li class="flex items-center gap-4">
+                    <img
+                      src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&amp;fit=crop&amp;q=80&amp;w=1160"
+                      alt=""
+                      class="size-16 rounded-sm object-cover"
+                    />
+
+                    <div>
+                      <h3 class="text-sm text-gray-900">Basic Tee 6-Pack</h3>
+
+                      <dl class="mt-0.5 space-y-px text-[10px] text-gray-600">
+                        <div>
+                          <dt class="inline">Size:</dt>
+                          <dd class="inline">XXS</dd>
+                        </div>
+
+                        <div>
+                          <dt class="inline">Color:</dt>
+                          <dd class="inline">White</dd>
+                        </div>
+                      </dl>
+                    </div>
+
+                    <div class="flex flex-1 items-center justify-end gap-2">
+                      <form>
+                        <label for="Line3Qty" class="sr-only"> Quantity </label>
+
+                        <input
+                          type="number"
+                          min="1"
+                          value="1"
+                          id="Line3Qty"
+                          class="h-8 w-12 rounded-sm border-gray-200 bg-gray-50 p-0 text-center text-xs text-gray-600 [-moz-appearance:_textfield] focus:outline-hidden [&amp;::-webkit-inner-spin-button]:m-0 [&amp;::-webkit-inner-spin-button]:appearance-none [&amp;::-webkit-outer-spin-button]:m-0 [&amp;::-webkit-outer-spin-button]:appearance-none"
+                        />
+                      </form>
+
+                      <button
+                        class="text-gray-600 transition hover:text-red-600"
+                      >
+                        <span class="sr-only">Remove item</span>
+
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke-width="1.5"
+                          stroke="currentColor"
+                          class="size-4"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"
+                          ></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </li>
+                </ul>
+
+                <div
+                  class="mt-8 flex justify-end border-t border-gray-100 pt-8"
+                >
+                  <div class="w-screen max-w-lg space-y-4">
+                    <dl class="space-y-0.5 text-sm text-gray-700">
+                      <div class="flex justify-between">
+                        <dt>Subtotal</dt>
+                        <dd>£250</dd>
+                      </div>
+
+                      <div class="flex justify-between">
+                        <dt>VAT</dt>
+                        <dd>£25</dd>
+                      </div>
+
+                      <div class="flex justify-between">
+                        <dt>Discount</dt>
+                        <dd>-£20</dd>
+                      </div>
+
+                      <div class="flex justify-between font-semibold">
+                        <dt>Total</dt>
+                        <dd>£200</dd>
+                      </div>
+                    </dl>
+
+                    <div class="flex justify-end">
+                      <span
+                        class="inline-flex items-center justify-center rounded-full bg-indigo-100 px-2.5 py-0.5 text-indigo-700"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke-width="1.5"
+                          stroke="currentColor"
+                          class="-ms-1 me-1.5 size-4"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 010 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 010-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375z"
+                          ></path>
+                        </svg>
+
+                        <p class="text-xs whitespace-nowrap">
+                          2 Discounts Applied
+                        </p>
+                      </span>
+                    </div>
+
+                    <div class="flex justify-end">
+                      <a
+                        href="#"
+                        class="block rounded-sm bg-gray-700 px-5 py-3 text-sm text-gray-100 transition hover:bg-gray-600"
+                      >
+                        Checkout
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
       <div
         class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
@@ -365,11 +642,66 @@
           };
         },
         computed: {
+          cartItems() {
+            return Object.values(
+              this.addedProducts.reduce((itemsByName, product) => {
+                const key = product.name;
+                const qty = Number(product.qty) || 0;
+                const price = Number(product.price) || 0;
+
+                if (!itemsByName[key]) {
+                  itemsByName[key] = {
+                    ...product,
+                    price,
+                    qty: 0,
+                  };
+                }
+
+                itemsByName[key].qty += qty;
+                return itemsByName;
+              }, {}),
+            );
+          },
+          itemCount() {
+            return this.cartItems.reduce((total, item) => total + item.qty, 0);
+          },
           cartCount() {
-            return this.addedProducts.reduce(
-              (total, item) => total + (Number(item.qty) || 0),
+            return this.itemCount;
+          },
+          subtotal() {
+            return this.cartItems.reduce(
+              (sum, item) => sum + item.price * item.qty,
               0,
             );
+          },
+          tax() {
+            return this.subtotal * 0.1;
+          },
+          shipping() {
+            return this.subtotal > 100 ? 0 : 10;
+          },
+          discount() {
+            if (this.subtotal > 500) return this.subtotal * 0.1;
+            if (this.subtotal > 200) return this.subtotal * 0.05;
+            return 0;
+          },
+          grandTotal() {
+            return this.subtotal + this.tax + this.shipping - this.discount;
+          },
+          averageItemPrice() {
+            return this.itemCount > 0 ? this.subtotal / this.itemCount : 0;
+          },
+          mostExpensiveItem() {
+            if (this.cartItems.length === 0) return null;
+
+            return this.cartItems.reduce((mostExpensive, item) =>
+              item.price > mostExpensive.price ? item : mostExpensive,
+            );
+          },
+          cartValue() {
+            if (this.subtotal < 100) return "low";
+            if (this.subtotal <= 300) return "medium";
+            return "high";
           },
         },
         methods: {
@@ -386,8 +718,19 @@
 
             this.showCart = true;
           },
-          removeFromCart(index) {
-            this.addedProducts.splice(index, 1);
+          removeFromCart(name) {
+            this.addedProducts = this.addedProducts.filter(
+              (item) => item.name !== name,
+            );
+          },
+          updateQty(name, qty) {
+            const nextQty = Math.max(1, Number(qty) || 1);
+            this.addedProducts = this.addedProducts.map((item) =>
+              item.name === name ? { ...item, qty: nextQty } : item,
+            );
+          },
+          clearCart() {
+            this.addedProducts = [];
           },
         },
       }).mount("#app");
