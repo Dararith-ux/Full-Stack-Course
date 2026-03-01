@@ -9,7 +9,7 @@
     <!-- Vue 3 (CDN) -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
   </head>
-  <body id="app" s class="dark:bg-gray-900">
+  <body id="app" class="dark:bg-gray-900">
     <bettercanvas-portal
       data-wxt-shadow-root=""
       style="
@@ -104,7 +104,7 @@
                 class="block rounded-md bg-teal-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-teal-700 dark:hover:bg-teal-500 cursor-pointer"
                 @click="showCart = !showCart"
               >
-                Cart
+                Cart ({{ itemCount }})
               </button>
             </div>
 
@@ -180,11 +180,11 @@
               </header>
 
               <div class="mt-8">
-                <div v-if="addedProducts.length===0" class="text-center">
+                <div v-if="cartItems.length === 0" class="text-center">
                   <p>Your cart is empty</p>
                 </div>
                 <ul class="space-y-4">
-                  <li v-for="item in addedProducts" :key="item.name" class="flex items-center gap-4">
+                  <li v-for="item in cartItems" :key="item.id" class="flex items-center gap-4">
                     <img
                       :src="item.image"
                       :alt="item.name"
@@ -199,26 +199,30 @@
                           <dt class="inline">Price:</dt>
                           <dd class="inline">${{ formatCurrency(item.price) }}</dd>
                         </div>
+                        <div>
+                          <dt class="inline">Line total:</dt>
+                          <dd class="inline">${{ formatCurrency(item.price * item.qty) }}</dd>
+                        </div>
                       </dl>
                     </div>
 
                     <div class="flex flex-1 items-center justify-end gap-2">
                       <form>
-                        <label for="Line1Qty" class="sr-only"> Quantity </label>
+                        <label :for="`LineQty-${item.id}`" class="sr-only"> Quantity </label>
                         <input
                           type="number"
                           min="1"
-                          value="1"
                           v-model.number="item.qty"
-                          @input="updateQty(item.name, item.qty)"
-                          id="Line1Qty"
+                          :max="item.stock"
+                          @input="updateQuantity(item.id, item.qty)"
+                          :id="`LineQty-${item.id}`"
                           class="h-8 w-12 rounded-sm border-gray-200 bg-gray-50 p-0 text-center text-xs text-gray-600 [-moz-appearance:_textfield] focus:outline-hidden [&amp;::-webkit-inner-spin-button]:m-0 [&amp;::-webkit-inner-spin-button]:appearance-none [&amp;::-webkit-outer-spin-button]:m-0 [&amp;::-webkit-outer-spin-button]:appearance-none"
                         />
                       </form>
 
                       <button
                         class="text-gray-600 transition hover:text-red-600"
-                        @click="removeFromCart(item.name)"
+                        @click="removeFromCart(item.id)"
                       >
                         <span class="sr-only">Remove item</span>
 
@@ -243,7 +247,7 @@
 
                 <div
                   class="mt-8 flex justify-end border-t border-gray-100 pt-8"
-                  v-if="addedProducts.length > 0"
+                  v-if="cartItems.length > 0"
                 >
                   <div class="w-screen max-w-lg space-y-4">
                     <dl class="space-y-0.5 text-sm text-gray-700">
@@ -271,6 +275,26 @@
                         <dt>Total</dt>
                         <dd>${{ formatCurrency(grandTotal) }}</dd>
                       </div>
+
+                      <div class="flex justify-between">
+                        <dt>Item count</dt>
+                        <dd>{{ itemCount }}</dd>
+                      </div>
+
+                      <div class="flex justify-between">
+                        <dt>Average item price</dt>
+                        <dd>${{ formatCurrency(averageItemPrice) }}</dd>
+                      </div>
+
+                      <div class="flex justify-between">
+                        <dt>Most expensive item</dt>
+                        <dd>{{ mostExpensiveItem ? mostExpensiveItem.name : "N/A" }}</dd>
+                      </div>
+
+                      <div class="flex justify-between">
+                        <dt>Cart value</dt>
+                        <dd class="capitalize">{{ cartValue }}</dd>
+                      </div>
                     </dl>
 
                     <div class="flex justify-end">
@@ -293,18 +317,27 @@
                         </svg>
 
                         <p class="text-xs whitespace-nowrap">
-                          2 Discounts Applied
+                          {{ discount > 0 ? "Discount Applied" : "No discount yet" }}
                         </p>
                       </span>
                     </div>
 
                     <div class="flex justify-end">
-                      <a
-                        href="#"
+                      <button
+                        @click="checkout"
                         class="block rounded-sm bg-gray-700 px-5 py-3 text-sm text-gray-100 transition hover:bg-gray-600"
                       >
                         Checkout
-                      </a>
+                      </button>
+                    </div>
+
+                    <div class="flex justify-end">
+                      <button
+                        @click="clearCart"
+                        class="block rounded-sm border border-gray-400 px-5 py-3 text-sm text-gray-700 transition hover:bg-gray-100"
+                      >
+                        Clear Cart
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -318,7 +351,7 @@
       >
         <div
           v-for="product in products"
-          :key="product.name"
+          :key="product.id"
           class="product-card"
         >
           <bettercanvas-portal
@@ -370,14 +403,29 @@
                 {{product.name}}
               </h3>
 
-              <p class="mt-1.5 text-sm text-gray-700">${{product.price}}</p>
+              <p class="mt-1.5 text-sm text-gray-700">${{ formatCurrency(product.price) }}</p>
+              <p class="mt-1 text-xs text-gray-600">Stock left: {{ remainingStock(product.id) }}</p>
+              <p
+                v-if="isLowStock(product.id)"
+                class="mt-1 text-xs font-semibold text-amber-600"
+              >
+                Low stock
+              </p>
+              <p
+                v-if="isOutOfStock(product.id)"
+                class="mt-1 text-xs font-semibold text-red-600"
+              >
+                Out of stock
+              </p>
 
               <form class="mt-4">
                 <button
-                  class="block w-full rounded-sm bg-yellow-400 p-4 text-sm font-medium transition hover:scale-105 cursor-pointer"
+                  class="block w-full rounded-sm p-4 text-sm font-medium transition cursor-pointer"
+                  :class="isOutOfStock(product.id) ? 'bg-gray-300 cursor-not-allowed' : 'bg-yellow-400 hover:scale-105'"
+                  :disabled="isOutOfStock(product.id)"
                   @click.prevent="addToCart(product)"
                 >
-                  Add to Cart
+                  {{ isOutOfStock(product.id) ? "Out of Stock" : "Add to Cart" }}
                 </button>
               </form>
             </div>
@@ -393,25 +441,33 @@
           return {
             products: [
               {
+                id: 1,
                 name: "Robot Toy",
                 price: 14.99,
+                stock: 8,
                 image:
                   "https://images.unsplash.com/photo-1599481238640-4c1288750d7a?auto=format&amp;fit=crop&amp;q=80&amp;w=1160",
               },
               {
+                id: 2,
                 name: "Doll",
                 price: 9.99,
+                stock: 4,
                 image:
                   "https://shoenami.com.ph/cdn/shop/files/THEMONSTERS-IFOUNDYOUVinylFaceDoll5.jpg?v=1729692799&width=2048",
               },
               {
+                id: 3,
                 name: "Puzzle Game",
                 price: 19.99,
+                stock: 12,
                 image: "https://m.media-amazon.com/images/I/71oLIqj59GL.jpg",
               },
               {
+                id: 4,
                 name: "Board Game",
                 price: 29.99,
+                stock: 0,
                 image:
                   "https://m.media-amazon.com/images/I/81r6AGb+1rL._AC_UF894,1000_QL80_.jpg",
               },
@@ -422,24 +478,10 @@
         },
         computed: {
           cartItems() {
-            return Object.values(
-              this.addedProducts.reduce((itemsByName, product) => {
-                const key = product.name;
-                const qty = Number(product.qty) || 0;
-                const price = Number(product.price) || 0;
-
-                if (!itemsByName[key]) {
-                  itemsByName[key] = {
-                    ...product,
-                    price,
-                    qty: 0,
-                  };
-                }
-
-                itemsByName[key].qty += qty;
-                return itemsByName;
-              }, {}),
-            );
+            return this.addedProducts.map((item) => ({
+              ...item,
+              qty: Math.max(1, Math.min(Number(item.qty) || 1, Number(item.stock) || 1)),
+            }));
           },
           itemCount() {
             return this.cartItems.reduce((total, item) => total + item.qty, 0);
@@ -486,8 +528,10 @@
         methods: {
           addToCart(product) {
             const existingItem = this.addedProducts.find(
-              (item) => item.name === product.name,
+              (item) => item.id === product.id,
             );
+            const remaining = this.remainingStock(product.id);
+            if (remaining <= 0) return;
 
             if (existingItem) {
               existingItem.qty += 1;
@@ -495,19 +539,54 @@
               this.addedProducts.push({ ...product, qty: 1 });
             }
           },
-          removeFromCart(name) {
+          removeFromCart(itemId) {
             this.addedProducts = this.addedProducts.filter(
-              (item) => item.name !== name,
+              (item) => item.id !== itemId,
             );
           },
-          updateQty(name, qty) {
-            const nextQty = Math.max(1, Number(qty) || 1);
+          updateQuantity(itemId, quantity) {
+            const item = this.addedProducts.find((cartItem) => cartItem.id === itemId);
+            if (!item) return;
+            const maxQty = Number(item.stock) || 1;
+            const nextQty = Math.max(1, Math.min(Number(quantity) || 1, maxQty));
             this.addedProducts = this.addedProducts.map((item) =>
-              item.name === name ? { ...item, qty: nextQty } : item,
+              item.id === itemId ? { ...item, qty: nextQty } : item,
             );
           },
           clearCart() {
             this.addedProducts = [];
+          },
+          checkout() {
+            if (this.cartItems.length === 0) {
+              alert("Your cart is empty.");
+              return;
+            }
+            const summary = [
+              "Order Summary",
+              `Items: ${this.itemCount}`,
+              `Subtotal: $${this.formatCurrency(this.subtotal)}`,
+              `Tax: $${this.formatCurrency(this.tax)}`,
+              `Shipping: $${this.formatCurrency(this.shipping)}`,
+              `Discount: -$${this.formatCurrency(this.discount)}`,
+              `Grand Total: $${this.formatCurrency(this.grandTotal)}`,
+            ].join("\n");
+            alert(summary);
+            this.clearCart();
+            this.showCart = false;
+          },
+          remainingStock(productId) {
+            const product = this.products.find((p) => p.id === productId);
+            const cartItem = this.addedProducts.find((item) => item.id === productId);
+            const inCart = cartItem ? Number(cartItem.qty) || 0 : 0;
+            const baseStock = product ? Number(product.stock) || 0 : 0;
+            return Math.max(0, baseStock - inCart);
+          },
+          isOutOfStock(productId) {
+            return this.remainingStock(productId) === 0;
+          },
+          isLowStock(productId) {
+            const remaining = this.remainingStock(productId);
+            return remaining > 0 && remaining < 5;
           },
           formatCurrency(value) {
             return Number(value || 0).toFixed(2);
