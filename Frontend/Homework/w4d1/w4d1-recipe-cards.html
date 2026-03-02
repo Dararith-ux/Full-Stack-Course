@@ -9,8 +9,9 @@
     <!-- Vue 3 (CDN) -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
   </head>
-  <body class="dark:bg-gray-800 flex justify-center items-center" id="app">
-    <div class="h-screen w-full grid grid-cols-3 lg:grid-cols-6 gap-6 p-6">
+  <body class="dark:bg-gray-800 flex flex-col justify-center items-center" id="app">
+    <h1 class="py-8 text-3xl font-bold text-gray-800 dark:text-white">My Recipe</h1>
+    <div class="h-screen w-full grid grid-cols-2 lg:grid-cols-4 2xl:grid-cols-5 gap-6 px-24">
       <recipe-card
         v-for="recipe in recipes"
         :key="recipe.id"
@@ -27,7 +28,8 @@
             {
               id: 1,
               title: "Pasta Carbonara",
-              image: "https://www.simplyrecipes.com/thmb/0UeN5LhKq-ze3BcZJ7_Yp803T24=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Simply-Pasta-Carbonara-LEAD-1-c477cc25c7294cd9a3fc51ece176481f.jpg",
+              image:
+                "https://www.simplyrecipes.com/thmb/0UeN5LhKq-ze3BcZJ7_Yp803T24=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Simply-Pasta-Carbonara-LEAD-1-c477cc25c7294cd9a3fc51ece176481f.jpg",
               prepTime: 25,
               difficulty: "Easy",
               servings: 4,
@@ -228,7 +230,8 @@
         },
         image: {
           type: String,
-          default: "https://media.istockphoto.com/id/1147544807/vector/thumbnail-image-vector-graphic.jpg?s=612x612&w=0&k=20&c=rnCKVbdxqkjlcs3xH87-9gocETqpspHFXu5dIGB4wuM=",
+          default:
+            "https://media.istockphoto.com/id/1147544807/vector/thumbnail-image-vector-graphic.jpg?s=612x612&w=0&k=20&c=rnCKVbdxqkjlcs3xH87-9gocETqpspHFXu5dIGB4wuM=",
           required: true,
         },
         prepTime: {
@@ -263,10 +266,10 @@
   <div
     class="bg-white dark:bg-gray-800 rounded-2xl shadow-md overflow-hidden 
            hover:shadow-xl hover:-translate-y-1 transition duration-300
-           h-[440px] flex flex-col"
+           h-[540px] flex flex-col"
   >
     <!-- Image -->
-    <div class="relative h-52 overflow-hidden">
+    <div class="relative h-64 overflow-hidden">
       <img
         :src="image"
         :alt="title"
