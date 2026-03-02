@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=, initial-scale=1.0" />
+    <title>Document</title>
+
+    <!-- Tailwind (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Vue 3 (CDN) -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  </head>
+  <body id="app">
+    <h1 class="text-2xl font-bold mb-4">{{ message }}</h1>
+    <p class="mb-4">Parent received clicks: {{ parentClickCount }}</p>
+    <custom-button
+      label="Click Me"
+      color="primary"
+      size="medium"
+      @click="handleButtonClick"
+    ></custom-button>
+  </body>
+  <script>
+    const { createApp } = Vue;
+
+    const app = createApp({
+      data() {
+        return {
+          message: "Hello Vue!",
+          parentClickCount: 0,
+        };
+      },
+      methods: {
+        handleButtonClick() {
+          this.parentClickCount++;
+        },
+      },
+    });
+
+    app.component("custom-button", {
+      props: {
+        label: {
+          type: String,
+          required: true,
+        },
+        color: {
+          type: String,
+          default: "primary",
+          validator: (value) => ["primary", "secondary", "danger"].includes(value),
+        },
+        size: {
+          type: String,
+          default: "medium",
+          validator: (value) => ["small", "medium", "large"].includes(value),
+        },
+      },
+      data() {
+        return {
+          clickCount: 0,
+        };
+      },
+      computed: {
+        colorClass() {
+          const colors = {
+            primary: "bg-blue-600 hover:bg-blue-700",
+            secondary: "bg-gray-600 hover:bg-gray-700",
+            danger: "bg-red-600 hover:bg-red-700",
+          };
+          return colors[this.color];
+        },
+        sizeClass() {
+          const sizes = {
+            small: "text-sm px-3 py-1.5",
+            medium: "text-base px-4 py-2",
+            large: "text-lg px-5 py-3",
+          };
+          return sizes[this.size];
+        },
+      },
+      methods: {
+        onClick(event) {
+          this.clickCount++;
+          this.$emit("click", event);
+        },
+      },
+      template: `
+        <div class="inline-block">
+          <button
+            type="button"
+            :class="['text-white rounded transition-colors', colorClass, sizeClass]"
+            @click="onClick"
+          >
+            {{ label }}
+          </button>
+          <p class="mt-2 text-sm text-gray-700">Clicked {{ clickCount }} times</p>
+        </div>
+      `,
+    });
+
+    app.mount("#app");
+  </script>
+</html>
