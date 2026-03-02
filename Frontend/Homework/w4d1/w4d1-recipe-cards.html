@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipe XDDDD</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Vue 3 (CDN) -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  </head>
+  <body class="dark:bg-gray-800 flex justify-center items-center" id="app">
+    <div class="h-screen w-full grid grid-cols-3 lg:grid-cols-6 gap-6 p-6">
+      <recipe-card
+        v-for="recipe in recipes"
+        :key="recipe.id"
+        v-bind="recipe"
+      ></recipe-card>
+    </div>
+  </body>
+  <script>
+    const { createApp } = Vue;
+    const app = createApp({
+      data() {
+        return {
+          recipes: [
+            {
+              id: 1,
+              title: "Pasta Carbonara",
+              image: "https://www.simplyrecipes.com/thmb/0UeN5LhKq-ze3BcZJ7_Yp803T24=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Simply-Pasta-Carbonara-LEAD-1-c477cc25c7294cd9a3fc51ece176481f.jpg",
+              prepTime: 25,
+              difficulty: "Easy",
+              servings: 4,
+              rating: 5,
+              ingredients: [
+                "pasta",
+                "eggs",
+                "bacon",
+                "parmesan",
+                "black pepper",
+              ],
+              isVegetarian: false,
+            },
+            {
+              id: 2,
+              title: "Chicken Stir Fry",
+              image:
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBGNryecdKohSfYNHIiPrGzMsh_agee_v8tA&s",
+              prepTime: 20,
+              difficulty: "Easy",
+              servings: 3,
+              rating: 4,
+              ingredients: [
+                "chicken breast",
+                "soy sauce",
+                "garlic",
+                "bell peppers",
+                "broccoli",
+              ],
+              isVegetarian: false,
+            },
+            {
+              id: 3,
+              title: "Vegetable Fried Rice",
+              image:
+                "https://veryveganish.com/wp-content/uploads/2024/06/Featured-Vegetable-Fried-Rice-no-egg-oil-free-1.jpg",
+              prepTime: 30,
+              difficulty: "Medium",
+              servings: 4,
+              rating: 5,
+              ingredients: [
+                "rice",
+                "carrots",
+                "peas",
+                "soy sauce",
+                "green onions",
+              ],
+              isVegetarian: true,
+            },
+            {
+              id: 4,
+              title: "Beef Tacos",
+              image:
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1nHG02s92DPIjxyRlhseB3Tg9Q7xSdBpyCQ&s",
+              prepTime: 35,
+              difficulty: "Medium",
+              servings: 4,
+              rating: 4,
+              ingredients: [
+                "ground beef",
+                "taco shells",
+                "lettuce",
+                "cheddar cheese",
+                "salsa",
+              ],
+              isVegetarian: false,
+            },
+            {
+              id: 5,
+              title: "Margherita Pizza",
+              image:
+                "https://cdn.loveandlemons.com/wp-content/uploads/opengraph/2023/07/margherita-pizza-recipe.jpg",
+              prepTime: 40,
+              difficulty: "Medium",
+              servings: 2,
+              rating: 5,
+              ingredients: [
+                "pizza dough",
+                "tomato sauce",
+                "mozzarella",
+                "basil",
+                "olive oil",
+              ],
+              isVegetarian: true,
+            },
+            {
+              id: 6,
+              title: "Grilled Salmon",
+              image:
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHeUIB4icnTJRdDgFPSc5ZmZ4gmTsX9Xi-HQ&s",
+              prepTime: 25,
+              difficulty: "Easy",
+              servings: 2,
+              rating: 4,
+              ingredients: [
+                "salmon fillet",
+                "lemon",
+                "garlic",
+                "olive oil",
+                "salt",
+              ],
+              isVegetarian: false,
+            },
+            {
+              id: 7,
+              title: "Classic Pancakes",
+              image:
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmygKZWHZPftbSL6GdL44V43wlvSSWaU8Ivg&s",
+              prepTime: 15,
+              difficulty: "Easy",
+              servings: 4,
+              rating: 5,
+              ingredients: ["flour", "milk", "eggs", "sugar", "baking powder"],
+              isVegetarian: true,
+            },
+            {
+              id: 8,
+              title: "Shrimp Alfredo",
+              image:
+                "https://www.tasteofhome.com/wp-content/uploads/2018/01/Shrimp-Alfredo_EXPS_FT24_30092_JR_0208_1.jpg",
+              prepTime: 30,
+              difficulty: "Medium",
+              servings: 3,
+              rating: 4,
+              ingredients: [
+                "shrimp",
+                "fettuccine",
+                "cream",
+                "parmesan",
+                "garlic",
+              ],
+              isVegetarian: false,
+            },
+            {
+              id: 9,
+              title: "Caesar Salad",
+              image:
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1yMsL3-aDiWbwhBk0ID96W0lhYDNB19Mk-g&s",
+              prepTime: 15,
+              difficulty: "Easy",
+              servings: 2,
+              rating: 4,
+              ingredients: [
+                "romaine lettuce",
+                "croutons",
+                "parmesan",
+                "caesar dressing",
+                "black pepper",
+              ],
+              isVegetarian: true,
+            },
+            {
+              id: 10,
+              title: "Spicy Ramen",
+              image:
+                "https://dinnerthendessert.com/wp-content/uploads/2023/08/Spicy-Ramen-10.jpg",
+              prepTime: 20,
+              difficulty: "Medium",
+              servings: 1,
+              rating: 5,
+              ingredients: [
+                "ramen noodles",
+                "chili paste",
+                "soy sauce",
+                "egg",
+                "green onions",
+              ],
+              isVegetarian: false,
+            },
+            {
+              id: 11,
+              title: "Chocolate Brownies",
+              image:
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVYMLPCXOeSQwLdcmldOILUS9j-y8-LJFpWg&s",
+              prepTime: 45,
+              difficulty: "Medium",
+              servings: 6,
+              rating: 5,
+              ingredients: [
+                "dark chocolate",
+                "butter",
+                "sugar",
+                "eggs",
+                "flour",
+              ],
+              isVegetarian: true,
+            },
+          ],
+        };
+      },
+    });
+
+    app.component("recipe-card", {
+      props: {
+        title: {
+          type: String,
+          required: true,
+        },
+        image: {
+          type: String,
+          default: "https://media.istockphoto.com/id/1147544807/vector/thumbnail-image-vector-graphic.jpg?s=612x612&w=0&k=20&c=rnCKVbdxqkjlcs3xH87-9gocETqpspHFXu5dIGB4wuM=",
+          required: true,
+        },
+        prepTime: {
+          type: Number,
+          required: true,
+        },
+        difficulty: {
+          type: String,
+          required: true,
+          validator: (value) => ["Easy", "Medium", "Difficult"].includes(value),
+        },
+        servings: {
+          type: Number,
+          required: true,
+        },
+        rating: {
+          type: Number,
+          default: 5,
+          required: true,
+        },
+        ingredients: {
+          type: Array,
+          required: true,
+        },
+        isVegetarians: {
+          type: Boolean,
+          default: false,
+        },
+      },
+      template: `
+            <div class="w-full max-w-sm">
+  <div
+    class="bg-white dark:bg-gray-800 rounded-2xl shadow-md overflow-hidden 
+           hover:shadow-xl hover:-translate-y-1 transition duration-300
+           h-[440px] flex flex-col"
+  >
+    <!-- Image -->
+    <div class="relative h-52 overflow-hidden">
+      <img
+        :src="image"
+        :alt="title"
+        class="w-full h-full object-cover hover:scale-110 transition duration-500"
+      />
+
+      <!-- Difficulty badge on image -->
+      <span
+        class="absolute top-3 left-3 text-white text-xs font-semibold px-3 py-1 rounded-full shadow"
+        :class="difficulty === 'Easy'
+          ? 'bg-green-600'
+          : difficulty === 'Medium'
+          ? 'bg-yellow-600'
+          : 'bg-red-600'"
+      >
+        {{ difficulty }}
+      </span>
+    </div>
+
+    <!-- Content -->
+    <div class="flex flex-col flex-1 p-5">
+      <!-- Title -->
+      <h1 class="font-extrabold text-xl text-gray-900 dark:text-white leading-tight">
+        {{ title }}
+      </h1>
+
+      <!-- Meta row -->
+      <div class="mt-3 flex flex-wrap items-center gap-2 text-sm">
+        <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full font-semibold">
+          {{ stars }}
+        </span>
+
+        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-semibold">
+          ⏱ {{ prepTime }} min
+        </span>
+
+        <span class="bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-100 px-3 py-1 rounded-full font-semibold">
+          🍽 {{ servings }} servings
+        </span>
+
+        <span
+          class="px-3 py-1 rounded-full font-semibold"
+          :class="isVegetarians
+            ? 'bg-green-100 text-green-800'
+            : 'bg-red-100 text-red-800'"
+        >
+          {{ isVegetarians ? "Vegetarian" : "Non-Vegetarian" }}
+        </span>
+      </div>
+
+      <!-- Ingredients -->
+      <div class="mt-4">
+        <p class="text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">
+          Ingredients
+        </p>
+
+        <div class="max-h-24 overflow-y-auto pr-1">
+          <ul class="flex flex-wrap gap-2">
+            <li
+              v-for="(ingredient, index) in ingredients"
+              :key="index"
+              class="bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-200
+                     px-3 py-1 rounded-full text-xs font-medium"
+            >
+              {{ ingredient }}
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Spacer -->
+      <div class="flex-1"></div>
+
+      <!-- Button -->
+      <button
+        class="mt-4 w-full rounded-xl py-2.5 font-semibold
+               bg-gray-900 text-white hover:bg-gray-700
+               dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200
+               transition"
+      >
+        View Recipe
+      </button>
+    </div>
+  </div>
+</div>
+
+        `,
+      computed: {
+        stars() {
+          return "⭐".repeat(this.rating) + "☆".repeat(5 - this.rating);
+        },
+      },
+    });
+    app.mount("#app");
+  </script>
+</html>
