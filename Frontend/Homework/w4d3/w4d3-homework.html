@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Vue 3 (CDN) -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  </head>
+  <body id="app" class="w-full flex">
+    <div
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-8 items-stretch"
+    >
+      <card-component>
+        <template #header>
+          <p>Dararith</p>
+          <p>Frontend Developer</p>
+        </template>
+        <list-component :items="profile">
+          <template #item="{ item }">
+            <span>{{ item }}</span>
+          </template>
+        </list-component>
+        <template #footer>
+          <p>All right are reserved</p>
+        </template>
+      </card-component>
+
+      <card-component>
+        <template #header>
+          <h1>Iphone 17 Pro Max</h1>
+        </template>
+        <list-component :items="specs">
+          <template #item="{item}">
+            <span>{{item}}</span>
+          </template>
+        </list-component>
+        <template #footer>
+          <p>All right are reserved</p>
+        </template>
+      </card-component>
+    </div>
+
+    <script>
+      const { createApp } = Vue;
+
+      const app = createApp({
+        data() {
+          return {
+            profile: [
+              "Football",
+              "Gym",
+              "Listening to music",
+              "Playing game",
+              "Traveling",
+            ],
+            specs: ["1T GB", "32 RAM", "Titanium", "Type-C cable"],
+          };
+        },
+      });
+
+      app.component("card-component", {
+        template: `
+            <div class="rounded-lg shadow-lg overflow-hidden bg-white h-full flex flex-col">
+      <!-- Header slot with colored background -->
+      <div class="bg-blue-500 text-white p-4 text-center">
+        <slot name="header"></slot>
+      </div>
+      
+      <!-- Default body slot -->
+      <div class="p-6 flex-1">
+        <slot></slot>
+      </div>
+      
+      <!-- Footer slot -->
+      <div class="bg-gray-100 p-4">
+        <slot name="footer"></slot>
+      </div>
+    </div>
+            `,
+      });
+      app.component("list-component", {
+        props: {
+          items: {
+            type: Array,
+            default: () => [],
+          },
+        },
+        template: `
+  <ul class="list-disc list-inside">
+    <li v-for="(item, index) in items" :key="index">
+      <slot name="item" :item="item"></slot>
+    </li>
+  </ul>
+`,
+      });
+
+      app.mount("#app");
+    </script>
+  </body>
+</html>
