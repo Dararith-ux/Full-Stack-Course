@@ -118,6 +118,26 @@ app.post("/api/debug-body", (req, res) => {
   res.json({ body: req.body, headers: req.headers });
 });
 
+// Error Handler
+// 404 handler (must be after all routes)
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    error: 'Route not found',
+    path: req.path
+  });
+});
+
+// Global error handler
+app.use((err, req, res, next) => {
+  console.error('Error:', err);
+  
+  res.status(err.status || 500).json({
+    success: false,
+    error: err.message || 'Internal Server Error'
+  });
+});
+
 
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
