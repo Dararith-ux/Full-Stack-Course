@@ -48,6 +48,7 @@ app.get('/api/products', (req, res) => {
     result = result.filter(p => p.stock > 0);
   }
   
+  
   // Sort (e.g., sort=price or sort=-price for descending)
   if (req.query.sort) {
     const sortField = req.query.sort.replace('-', '');
