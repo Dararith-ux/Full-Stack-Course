@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Vue 3 (CDN) -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  </head>
+  <body id="app" class="bg-gray-900">
+    <div class="container mx-auto p-6">
+      <h1 class="text-3xl font-bold mb-6 text-white">📊 My Dashboard</h1>
+
+      <!-- First Row: Profile and Clock -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <user-profile></user-profile>
+        <!-- <clock-component></clock-component> -->
+      </div>
+
+      <!-- Second Row: Notes (full width) -->
+      <!-- <div class="mb-6">
+        <notes-component></notes-component>
+      </div> -->
+
+      <!-- Third Row: Stats and Timer -->
+      <!-- <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <statistics-component></statistics-component>
+        <activity-timer></activity-timer>
+      </div> -->
+    </div>
+
+    <script>
+      const { createApp } = Vue;
+
+      const app = createApp({
+        data() {
+          return {};
+        },
+      });
+      app.component("user-profile", {
+        data() {
+          return {
+            user: null,
+            isLoading: true,
+            error: null,
+          };
+        },
+        created() {
+          setTimeout(() => {
+            try {
+              this.user = {
+                name: "Dararith",
+                email: "pisethdararith9@gmail.com",
+                avatar: "👤",
+              };
+              this.isLoading = false;
+            } catch (err) {
+              this.error = "Failed to load user profile";
+              this.isLoading = false;
+            }
+          }, 1500);
+        },
+        template: `
+          <div class="flex flex-col bg-gray-200 max-w-md rounded-xl shadow-xl">
+            <div v-if="isLoading==true">Loading....</div>
+            <div class="text-center font-xl py-3 ">
+              <p>User Profile</p>
+            </div>
+            <div class="flex flex-row justify-center items-center gap-3">
+              <div class="text-2xl">   <p>{{user.avatar}}</p></div>
+              <div class="flex flex-col font-xl gap-3">
+                <p>Username: {{user.name}}</p>
+                <p>Email: {{user.email}}</p>
+              </div>
+            </div>
+          </div>
+                `,
+      });
+      app.mount("#app");
+    </script>
+  </body>
+</html>
