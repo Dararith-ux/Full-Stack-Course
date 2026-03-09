@@ -15,13 +15,13 @@
       <!-- First Row: Profile and Clock -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <user-profile></user-profile>
-        <!-- <clock-component></clock-component> -->
+        <clock-component></clock-component>
       </div>
 
       <!-- Second Row: Notes (full width) -->
-      <!-- <div class="mb-6">
+      <div class="mb-6">
         <notes-component></notes-component>
-      </div> -->
+      </div>
 
       <!-- Third Row: Stats and Timer -->
       <!-- <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -62,21 +62,146 @@
           }, 1500);
         },
         template: `
-          <div class="flex flex-col bg-gray-200 max-w-md rounded-xl shadow-xl">
-            <div v-if="isLoading==true">Loading....</div>
-            <div class="text-center font-xl py-3 ">
-              <p>User Profile</p>
-            </div>
-            <div class="flex flex-row justify-center items-center gap-3">
-              <div class="text-2xl">   <p>{{user.avatar}}</p></div>
-              <div class="flex flex-col font-xl gap-3">
-                <p>Username: {{user.name}}</p>
-                <p>Email: {{user.email}}</p>
-              </div>
-            </div>
+    <div class="flex flex-col bg-gray-200 max-w-md rounded-xl shadow-xl p-4">
+      
+      <div v-if="isLoading">Loading...</div>
+
+      <div v-else-if="error">{{error}}</div>
+
+      <div v-else>
+        <div class="text-center text-xl py-3">
+          <p>User Profile</p>
+        </div>
+
+        <div class="flex flex-row justify-center items-center gap-3">
+          <div class="text-2xl">
+            <p>{{user.avatar}}</p>
           </div>
-                `,
+
+          <div class="flex flex-col gap-2">
+            <p>Username: {{user.name}}</p>
+            <p>Email: {{user.email}}</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  `,
       });
+      app.component("clock-component", {
+        template: `
+    <div class="flex flex-col bg-gray-200 max-w-md rounded-xl shadow-xl p-4">
+      <div class="text-center text-xl py-3">
+        <p>Clock</p>
+      </div>
+      <div class="text-center text-2xl">
+        <p>{{currentTime}}</p>
+        <p>{{currentDate}}</p>
+      </div>
+    </div>
+        `,
+        data() {
+          return {
+            currentTime: "",
+            currentDate: "",
+            clockInterval: null,
+          };
+        },
+        mounted() {
+          this.updateClock();
+          this.clockInterval = setInterval(this.updateClock, 1000);
+        },
+        unmounted() {
+          if (this.clockInterval) {
+            clearInterval(this.clockInterval);
+          }
+        },
+        methods: {
+          updateClock() {
+            const now = new Date();
+            this.currentTime = now.toLocaleTimeString();
+            this.currentDate = now.toLocaleDateString("en-US", {
+              weekday: "long",
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            });
+          },
+        },
+      });
+      app.component("notes-component", {
+        template: `
+    <div class="flex flex-col bg-gray-200 max-w-md rounded-xl shadow-xl p-4">
+      
+      <div class="text-center text-xl py-3">
+        <p>Notes</p>
+      </div>
+
+      <div class="mb-3">
+        <textarea
+          v-model="notes"
+          class="w-full p-2 border rounded"
+          rows="4"
+          placeholder="Write your notes here..."
+        ></textarea>
+
+        <button
+          class="mt-2 px-4 py-2 bg-blue-500 text-white rounded disabled:opacity-50"
+          @click="saveNotes"
+          :disabled="isSaving"
+        >
+          {{ isSaving ? 'Saving...' : 'Save Notes' }}
+        </button>
+
+        <p class="text-sm text-gray-500 mt-1">
+          Last saved: {{ lastSaved || 'Never' }}
+        </p>
+      </div>
+
+      <div v-if="notes" class="bg-white p-3 rounded shadow">
+        <p class="whitespace-pre-line">{{ notes }}</p>
+      </div>
+
+    </div>
+  `,
+
+        data() {
+          return {
+            notes: "",
+            isSaving: false,
+            lastSaved: null,
+          };
+        },
+
+        created() {
+          const savedNote = localStorage.getItem("dashboard-notes");
+          const savedTime = localStorage.getItem("dashboard-notes-time");
+
+          if (savedNote) {
+            this.notes = savedNote;
+          }
+
+          if (savedTime) {
+            this.lastSaved = savedTime;
+          }
+        },
+
+        methods: {
+          saveNotes() {
+            this.isSaving = true;
+
+            setTimeout(() => {
+              localStorage.setItem("dashboard-notes", this.notes);
+
+              this.lastSaved = new Date().toLocaleTimeString();
+              localStorage.setItem("dashboard-notes-time", this.lastSaved);
+
+              this.isSaving = false;
+            }, 1000);
+          },
+        },
+      });
+
       app.mount("#app");
     </script>
   </body>
