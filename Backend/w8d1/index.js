@@ -85,10 +85,6 @@ app.put("/api/users/:id", async (req, res) => {
     res.status(500).json({ message: "Failed to update user", error: error.message });
   }
 });
-
-
-
-
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
