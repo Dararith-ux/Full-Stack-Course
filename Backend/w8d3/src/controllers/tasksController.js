@@ -4,16 +4,33 @@ import Task from "../models/Task.js";
 export const createTask = async (req, res) => {
     const task = new Task(req.body);
     const createdTask = await task.save();
-    res.status(201).json(createdTask);
+    if(createdTask){
+        res.status(201).json({
+            success: true,
+            data: createdTask,
+        })
+    }else{
+        res.status(400).json({
+            success: false,
+            message: "Failed to create task"
+        });
+    }
 }
 
 // get all tasks
 export const getAllTasks = async (req, res) => {
     const tasks = await Task.find({});
-    res.status(200).json({
-        success: true,
-        data: tasks,
-    });
+    if(tasks){
+        res.status(200).json({
+            success: true,
+            data: tasks,
+        });
+    }else{
+        res.status(404).json({
+            success: false,
+            message: "Tasks not found"
+        });
+    }
 }
 
 // get a single task
