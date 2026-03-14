@@ -35,4 +35,27 @@ const taskSchema = new mongoose.Schema({
     }
 }, {
     timestamps: true,
+    
 })
+
+taskSchema.pre('save', function (next){
+    if(this.isModified('status')){
+        if(this.status === 'completed' && !this.completedAt){
+            this.completedAt = new Date();
+        } else if(this.status !== 'completed'){
+            this.completedAt = null;
+        }
+    }
+    next();
+})
+
+taskSchema.virtual('isOverdue').get(function() {
+    if(this.status === 'completed' || !this.dueDate) return false;
+    return new Date() > this.dueDate;
+});
+
+taskSchema.set('toJSON', { virtuals: true });
+taskSchema.set('toObject', { virtuals: true });
+
+const Task = mongoose.model('Task', taskSchema);
+export default Task;
