@@ -13,6 +13,7 @@
       class="max-w-4xl mx-auto p-6 space-y-4 bg-gray-100 min-h-screen"
     >
       <stats-dashboard :recipes="recipes"></stats-dashboard>
+      <filter-bar v-model="filters"></filter-bar>
       <button
         @click="showAddRecipeForm=!showAddRecipeForm"
         class="w-full py-2 text-center bg-blue-500 text-white rounded-lg shadow-md hover:bg-blue-600 cursor-pointer"
@@ -24,8 +25,11 @@
         @save-recipe="addRecipe"
         @cancel="showAddRecipeForm = false"
       ></add-recipe-form>
+      <div v-if="filteredRecipes.length === 0" class="text-center text-gray-600 mt-6">
+        No recipes found. Try adjusting your filters or add a new recipe!
+      </div>
       <recipe-card
-        v-for="recipe in recipes"
+        v-for="recipe in filteredRecipes"
         :key="recipe.id"
         :recipe="recipe"
         @toggle-favorite="toggleFavorite"
@@ -59,6 +63,21 @@
             showAddRecipeForm: false,
           };
         },
+        computed: {
+          filteredRecipes() {
+            return this.recipes.filter((recipe) => {
+              const withinTime =
+                recipe.cookingTime <= this.filters.maxCookingTime;
+              const difficultyMatch =
+                this.filters.difficulty === "All" ||
+                recipe.difficulty === this.filters.difficulty;
+              const favoriteMatch =
+                !this.filters.favoriteOnly || recipe.favorite;
+
+              return withinTime && difficultyMatch && favoriteMatch;
+            });
+          },
+        },
         created(){
             const savedRecipes = localStorage.getItem("recipes");
             if (savedRecipes) {
@@ -91,7 +110,6 @@
               (eachRecipe) => eachRecipe.id !== recipeId,
             );
           },
-          filteredRecipes() {},
         },
       });
 
@@ -159,6 +177,80 @@
             </div>
           </div>
               `,
+      });
+
+      app.component("filter-bar", {
+        props: {
+          modelValue: {
+            type: Object,
+            required: true,
+          },
+        },
+        emits: ["update:modelValue"],
+        methods: {
+          updateField(field, value) {
+            this.$emit("update:modelValue", {
+              ...this.modelValue,
+              [field]: value,
+            });
+          },
+          resetFilters() {
+            this.$emit("update:modelValue", {
+              maxCookingTime: 60,
+              difficulty: "All",
+              favoriteOnly: false,
+            });
+          },
+        },
+        template: `
+          <div class="bg-white rounded-lg shadow-md p-4 mb-2 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-semibold">🔎 Filters</h3>
+              <button
+                @click="resetFilters"
+                class="text-sm text-blue-600 hover:text-blue-800"
+              >
+                Reset
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <label class="block">
+                <span class="block text-sm text-gray-700 mb-1">Max Cooking Time</span>
+                <input
+                  type="number"
+                  min="1"
+                  :value="modelValue.maxCookingTime"
+                  @input="updateField('maxCookingTime', Number($event.target.value) || 1)"
+                  class="w-full border rounded-lg p-2"
+                />
+              </label>
+
+              <label class="block">
+                <span class="block text-sm text-gray-700 mb-1">Difficulty</span>
+                <select
+                  :value="modelValue.difficulty"
+                  @change="updateField('difficulty', $event.target.value)"
+                  class="w-full border rounded-lg p-2"
+                >
+                  <option value="All">All</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </label>
+
+              <label class="flex items-center gap-2 mt-7">
+                <input
+                  type="checkbox"
+                  :checked="modelValue.favoriteOnly"
+                  @change="updateField('favoriteOnly', $event.target.checked)"
+                />
+                <span class="text-sm text-gray-700">Favorites Only</span>
+              </label>
+            </div>
+          </div>
+        `,
       });
 
       app.component("add-recipe-form", {
