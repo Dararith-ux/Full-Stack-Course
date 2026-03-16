@@ -3,42 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>W4D4 Dashboard Homework</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- Vue 3 (CDN) -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
   </head>
-  <body id="app" class="bg-gray-900">
-    <div class="container mx-auto p-6">
-      <h1 class="text-3xl font-bold mb-6 text-white">📊 My Dashboard</h1>
+  <body class="min-h-screen bg-slate-900 text-slate-100">
+    <div id="app" class="container mx-auto max-w-6xl p-4 md:p-6">
+      <h1 class="mb-6 text-3xl font-bold">📊 My Dashboard</h1>
 
-      <!-- First Row: Profile and Clock -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div class="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2">
         <user-profile></user-profile>
         <clock-component></clock-component>
       </div>
 
-      <!-- Second Row: Notes (full width) -->
       <div class="mb-6">
         <notes-component></notes-component>
       </div>
 
-      <!-- Third Row: Stats and Timer -->
-      <!-- <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <statistics-component></statistics-component>
         <activity-timer></activity-timer>
-      </div> -->
+      </div>
     </div>
 
     <script>
       const { createApp } = Vue;
 
-      const app = createApp({
-        data() {
-          return {};
-        },
-      });
-      app.component("user-profile", {
+      const UserProfile = {
         data() {
           return {
             user: null,
@@ -47,59 +38,57 @@
           };
         },
         created() {
-          setTimeout(() => {
-            try {
+          this.fetchUser();
+        },
+        methods: {
+          fetchUser() {
+            this.isLoading = true;
+            this.error = null;
+
+            setTimeout(() => {
+              if (Math.random() < 0.15) {
+                this.error = "Failed to load user data. Please try again.";
+                this.isLoading = false;
+                return;
+              }
+
               this.user = {
                 name: "Dararith",
                 email: "pisethdararith9@gmail.com",
-                avatar: "👤",
+                avatar: "🧑‍💻",
               };
               this.isLoading = false;
-            } catch (err) {
-              this.error = "Failed to load user profile";
-              this.isLoading = false;
-            }
-          }, 1500);
+            }, 1500);
+          },
         },
         template: `
-    <div class="flex flex-col bg-gray-200 max-w-md rounded-xl shadow-xl p-4">
-      
-      <div v-if="isLoading">Loading...</div>
+          <section class="rounded-xl border border-slate-700 bg-slate-800 p-5 shadow-lg">
+            <h2 class="mb-4 text-xl font-semibold">👤 User Profile</h2>
 
-      <div v-else-if="error">{{error}}</div>
+            <div v-if="isLoading" class="flex items-center gap-3 text-slate-300">
+              <div class="h-5 w-5 animate-spin rounded-full border-2 border-slate-400 border-t-transparent"></div>
+              <span>Loading profile...</span>
+            </div>
 
-      <div v-else>
-        <div class="text-center text-xl py-3">
-          <p>User Profile</p>
-        </div>
+            <div v-else-if="error" class="space-y-3">
+              <p class="text-red-300">⚠️ {{ error }}</p>
+              <button @click="fetchUser" class="rounded bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-400">
+                Retry
+              </button>
+            </div>
 
-        <div class="flex flex-row justify-center items-center gap-3">
-          <div class="text-2xl">
-            <p>{{user.avatar}}</p>
-          </div>
-
-          <div class="flex flex-col gap-2">
-            <p>Username: {{user.name}}</p>
-            <p>Email: {{user.email}}</p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  `,
-      });
-      app.component("clock-component", {
-        template: `
-    <div class="flex flex-col bg-gray-200 max-w-md rounded-xl shadow-xl p-4">
-      <div class="text-center text-xl py-3">
-        <p>Clock</p>
-      </div>
-      <div class="text-center text-2xl">
-        <p>{{currentTime}}</p>
-        <p>{{currentDate}}</p>
-      </div>
-    </div>
+            <div v-else class="flex items-center gap-4 rounded-lg bg-slate-700/40 p-4">
+              <span class="text-4xl">{{ user.avatar }}</span>
+              <div>
+                <p class="font-semibold">{{ user.name }}</p>
+                <p class="text-slate-300">{{ user.email }}</p>
+              </div>
+            </div>
+          </section>
         `,
+      };
+
+      const ClockComponent = {
         data() {
           return {
             currentTime: "",
@@ -109,7 +98,9 @@
         },
         mounted() {
           this.updateClock();
-          this.clockInterval = setInterval(this.updateClock, 1000);
+          this.clockInterval = setInterval(() => {
+            this.updateClock();
+          }, 1000);
         },
         unmounted() {
           if (this.clockInterval) {
@@ -119,7 +110,9 @@
         methods: {
           updateClock() {
             const now = new Date();
-            this.currentTime = now.toLocaleTimeString();
+            this.currentTime = now.toLocaleTimeString("en-US", {
+              hour12: false,
+            });
             this.currentDate = now.toLocaleDateString("en-US", {
               weekday: "long",
               year: "numeric",
@@ -128,79 +121,239 @@
             });
           },
         },
-      });
-      app.component("notes-component", {
         template: `
-    <div class="flex flex-col bg-gray-200 max-w-md rounded-xl shadow-xl p-4">
-      
-      <div class="text-center text-xl py-3">
-        <p>Notes</p>
-      </div>
+          <section class="rounded-xl border border-slate-700 bg-slate-800 p-5 shadow-lg">
+            <h2 class="mb-4 text-xl font-semibold">🕐 Current Time</h2>
+            <p class="text-4xl font-bold tracking-wider">{{ currentTime }}</p>
+            <p class="mt-2 text-slate-300">{{ currentDate }}</p>
+            <p class="mt-3 text-sm text-emerald-300">🟢 Live update every second</p>
+          </section>
+        `,
+      };
 
-      <div class="mb-3">
-        <textarea
-          v-model="notes"
-          class="w-full p-2 border rounded"
-          rows="4"
-          placeholder="Write your notes here..."
-        ></textarea>
-
-        <button
-          class="mt-2 px-4 py-2 bg-blue-500 text-white rounded disabled:opacity-50"
-          @click="saveNotes"
-          :disabled="isSaving"
-        >
-          {{ isSaving ? 'Saving...' : 'Save Notes' }}
-        </button>
-
-        <p class="text-sm text-gray-500 mt-1">
-          Last saved: {{ lastSaved || 'Never' }}
-        </p>
-      </div>
-
-      <div v-if="notes" class="bg-white p-3 rounded shadow">
-        <p class="whitespace-pre-line">{{ notes }}</p>
-      </div>
-
-    </div>
-  `,
-
+      const NotesComponent = {
         data() {
           return {
             notes: "",
             isSaving: false,
             lastSaved: null,
+            saveTimeout: null,
+            lastAutoSavedNotes: "",
           };
         },
-
         created() {
-          const savedNote = localStorage.getItem("dashboard-notes");
+          const savedNotes = localStorage.getItem("dashboard-notes");
           const savedTime = localStorage.getItem("dashboard-notes-time");
 
-          if (savedNote) {
-            this.notes = savedNote;
+          if (savedNotes !== null) {
+            this.notes = savedNotes;
+            this.lastAutoSavedNotes = savedNotes;
           }
 
           if (savedTime) {
             this.lastSaved = savedTime;
           }
         },
+        updated() {
+          if (this.notes === this.lastAutoSavedNotes) {
+            return;
+          }
 
-        methods: {
-          saveNotes() {
+          if (this.saveTimeout) {
+            clearTimeout(this.saveTimeout);
+          }
+
+          if (!this.isSaving) {
             this.isSaving = true;
+          }
 
-            setTimeout(() => {
-              localStorage.setItem("dashboard-notes", this.notes);
+          this.saveTimeout = setTimeout(() => {
+            localStorage.setItem("dashboard-notes", this.notes);
 
-              this.lastSaved = new Date().toLocaleTimeString();
-              localStorage.setItem("dashboard-notes-time", this.lastSaved);
+            const savedAt = new Date().toLocaleTimeString("en-US", {
+              hour12: false,
+            });
 
-              this.isSaving = false;
-            }, 1000);
+            this.lastSaved = savedAt;
+            localStorage.setItem("dashboard-notes-time", savedAt);
+
+            this.lastAutoSavedNotes = this.notes;
+            this.isSaving = false;
+            this.saveTimeout = null;
+          }, 2000);
+        },
+        unmounted() {
+          if (this.saveTimeout) {
+            clearTimeout(this.saveTimeout);
+          }
+        },
+        template: `
+          <section class="rounded-xl border border-slate-700 bg-slate-800 p-5 shadow-lg">
+            <h2 class="mb-4 text-xl font-semibold">📝 Notes (Auto-saves)</h2>
+            <textarea
+              v-model="notes"
+              rows="7"
+              placeholder="Type your notes here..."
+              class="w-full rounded-lg border border-slate-600 bg-slate-900 p-3 text-slate-100 placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
+            ></textarea>
+
+            <div class="mt-3 text-sm">
+              <p v-if="isSaving" class="text-amber-300">💾 Saving...</p>
+              <p v-else-if="lastSaved" class="text-emerald-300">✅ Last saved at {{ lastSaved }}</p>
+              <p v-else class="text-slate-400">No saved notes yet</p>
+            </div>
+          </section>
+        `,
+      };
+
+      const ActivityTimer = {
+        data() {
+          return {
+            secondsOnPage: 0,
+            timerInterval: null,
+            isPaused: false,
+          };
+        },
+        computed: {
+          formattedTime() {
+            const minutes = Math.floor(this.secondsOnPage / 60);
+            const seconds = this.secondsOnPage % 60;
+            return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
           },
         },
-      });
+        mounted() {
+          this.startTimer();
+        },
+        unmounted() {
+          this.stopTimer();
+        },
+        methods: {
+          startTimer() {
+            if (this.timerInterval) {
+              return;
+            }
+
+            this.timerInterval = setInterval(() => {
+              if (!this.isPaused) {
+                this.secondsOnPage += 1;
+              }
+            }, 1000);
+          },
+          stopTimer() {
+            if (this.timerInterval) {
+              clearInterval(this.timerInterval);
+              this.timerInterval = null;
+            }
+          },
+          pauseTimer() {
+            this.isPaused = true;
+          },
+          resumeTimer() {
+            this.isPaused = false;
+          },
+        },
+        template: `
+          <section class="rounded-xl border border-slate-700 bg-slate-800 p-5 shadow-lg">
+            <h2 class="mb-4 text-xl font-semibold">⏱️ Activity Timer</h2>
+            <p class="text-slate-300">You've been here for:</p>
+            <p class="mt-1 text-4xl font-bold">{{ formattedTime }}</p>
+
+            <div class="mt-4 flex gap-3">
+              <button
+                @click="pauseTimer"
+                :disabled="isPaused"
+                class="rounded bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-900 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                Pause
+              </button>
+              <button
+                @click="resumeTimer"
+                :disabled="!isPaused"
+                class="rounded bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-900 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                Resume
+              </button>
+            </div>
+          </section>
+        `,
+      };
+
+      const StatisticsComponent = {
+        data() {
+          return {
+            stats: null,
+            isLoadingStats: false,
+            error: null,
+          };
+        },
+        mounted() {
+          this.loadStats();
+        },
+        methods: {
+          loadStats() {
+            this.isLoadingStats = true;
+            this.error = null;
+
+            setTimeout(() => {
+              if (Math.random() < 0.1) {
+                this.error = "Could not load statistics. Please refresh.";
+                this.isLoadingStats = false;
+                return;
+              }
+
+              this.stats = {
+                views: Math.floor(Math.random() * 10000) + 500,
+                likes: Math.floor(Math.random() * 1000) + 25,
+                comments: Math.floor(Math.random() * 500) + 10,
+              };
+
+              this.isLoadingStats = false;
+            }, 1000);
+          },
+          refreshStats() {
+            this.loadStats();
+          },
+          formatNumber(value) {
+            return value.toLocaleString("en-US");
+          },
+        },
+        template: `
+          <section class="rounded-xl border border-slate-700 bg-slate-800 p-5 shadow-lg">
+            <div class="mb-4 flex items-center justify-between">
+              <h2 class="text-xl font-semibold">📈 Statistics</h2>
+              <button
+                @click="refreshStats"
+                :disabled="isLoadingStats"
+                class="rounded bg-indigo-500 px-3 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {{ isLoadingStats ? 'Loading...' : 'Refresh 🔄' }}
+              </button>
+            </div>
+
+            <div v-if="isLoadingStats" class="space-y-2">
+              <div class="h-4 w-2/3 animate-pulse rounded bg-slate-600"></div>
+              <div class="h-4 w-1/2 animate-pulse rounded bg-slate-600"></div>
+              <div class="h-4 w-3/5 animate-pulse rounded bg-slate-600"></div>
+            </div>
+
+            <p v-else-if="error" class="text-red-300">⚠️ {{ error }}</p>
+
+            <div v-else class="space-y-2 text-lg">
+              <p>👁️ Views: {{ formatNumber(stats.views) }}</p>
+              <p>❤️ Likes: {{ formatNumber(stats.likes) }}</p>
+              <p>💬 Comments: {{ formatNumber(stats.comments) }}</p>
+            </div>
+          </section>
+        `,
+      };
+
+      const app = createApp({});
+
+      app.component("user-profile", UserProfile);
+      app.component("clock-component", ClockComponent);
+      app.component("notes-component", NotesComponent);
+      app.component("activity-timer", ActivityTimer);
+      app.component("statistics-component", StatisticsComponent);
 
       app.mount("#app");
     </script>
