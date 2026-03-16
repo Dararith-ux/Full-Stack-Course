@@ -8,8 +8,22 @@
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
   </head>
   <body>
-    <div id="app" class="max-w-4xl mx-auto p-6 space-y-4 bg-gray-100 min-h-screen">
+    <div
+      id="app"
+      class="max-w-4xl mx-auto p-6 space-y-4 bg-gray-100 min-h-screen"
+    >
       <stats-dashboard :recipes="recipes"></stats-dashboard>
+      <button
+        @click="showAddRecipeForm=!showAddRecipeForm"
+        class="w-full py-2 text-center bg-blue-500 text-white rounded-lg shadow-md hover:bg-blue-600 cursor-pointer"
+      >
+        Add new recipe
+      </button>
+      <add-recipe-form
+        v-if="showAddRecipeForm"
+        @save-recipe="addRecipe"
+        @cancel="showAddRecipeForm = false"
+      ></add-recipe-form>
       <recipe-card
         v-for="recipe in recipes"
         :key="recipe.id"
@@ -42,18 +56,40 @@
               difficulty: "All",
               favoriteOnly: false,
             },
+            showAddRecipeForm: false,
           };
         },
+        created(){
+            const savedRecipes = localStorage.getItem("recipes");
+            if (savedRecipes) {
+              this.recipes = JSON.parse(savedRecipes);
+            }
+        },
+        watch: {
+          recipes: {
+            handler(newRecipe) {
+              localStorage.setItem("recipes", JSON.stringify(newRecipe));
+            },
+            deep: true,
+          },
+        },
         methods: {
-          addRecipe() {},
+          addRecipe(newRecipe) {
+            this.recipes = [newRecipe, ...this.recipes];
+            this.showAddRecipeForm = false;
+          },
           toggleFavorite(recipeId) {
-            const recipe = this.recipes.find((eachRecipe) => eachRecipe.id === recipeId);
+            const recipe = this.recipes.find(
+              (eachRecipe) => eachRecipe.id === recipeId,
+            );
             if (recipe) {
               recipe.favorite = !recipe.favorite;
             }
           },
           deleteRecipe(recipeId) {
-            this.recipes = this.recipes.filter((eachRecipe) => eachRecipe.id !== recipeId);
+            this.recipes = this.recipes.filter(
+              (eachRecipe) => eachRecipe.id !== recipeId,
+            );
           },
           filteredRecipes() {},
         },
@@ -98,31 +134,234 @@
           },
         },
         template: `
-        <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
-      <h2 class="text-2xl font-bold mb-4">📊 Recipe Statistics</h2>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="text-center">
-          <div class="text-3xl font-bold text-blue-600">{{ totalRecipes }}</div>
-          <div class="text-gray-600">Total Recipes</div>
-        </div>
-        <div class="text-center">
-          <div class="text-3xl font-bold text-yellow-600">{{ totalFavorites }}</div>
-          <div class="text-gray-600">Favorites</div>
-        </div>
-        <div class="text-center">
-          <div class="text-3xl font-bold text-green-600">{{ averageCookingTime }}m</div>
-          <div class="text-gray-600">Avg Time</div>
-        </div>
-        <div class="text-center">
-          <div class="text-sm text-gray-600">
-            Easy: {{ recipesByDifficulty.Easy }} |
-            Med: {{ recipesByDifficulty.Medium }} |
-            Hard: {{ recipesByDifficulty.Hard }}
+              <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+            <h2 class="text-2xl font-bold mb-4">📊 Recipe Statistics</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div class="text-center">
+                <div class="text-3xl font-bold text-blue-600">{{ totalRecipes }}</div>
+                <div class="text-gray-600">Total Recipes</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold text-yellow-600">{{ totalFavorites }}</div>
+                <div class="text-gray-600">Favorites</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold text-green-600">{{ averageCookingTime }}m</div>
+                <div class="text-gray-600">Avg Time</div>
+              </div>
+              <div class="text-center">
+                <div class="text-sm text-gray-600">
+                  Easy: {{ recipesByDifficulty.Easy }} |
+                  Med: {{ recipesByDifficulty.Medium }} |
+                  Hard: {{ recipesByDifficulty.Hard }}
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-    </div>
-        `,
+              `,
+      });
+
+      app.component("add-recipe-form", {
+        data() {
+          return {
+            recipe: {
+              title: "",
+              emoji: "",
+              ingredients: "",
+              instructions: "",
+              cookingTime: 1,
+              difficulty: "Easy",
+              favorite: false,
+            },
+            errors: {},
+          };
+        },
+        template: `
+              <div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+      bg-white shadow-xl rounded-xl p-8 w-full max-w-lg z-50">
+            <h2 class="text-2xl font-semibold text-purple-700 mb-6 text-center">
+              🍽 Add New Recipe
+            </h2>
+
+            <form @submit.prevent="submitForm" class="space-y-4">
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Title</label>
+                <input
+
+                  type="text"
+                  v-model.trim="recipe.title"
+                  class="w-full mt-1 border rounded-lg p-2 focus:ring-2 focus:ring-purple-400 focus:border-none"
+                />
+                <p v-if="errors.title" class="text-sm text-red-600 mt-1">{{ errors.title }}</p>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Emoji</label>
+                <input
+                  type="text"
+                  v-model.trim="recipe.emoji"
+                  class="w-full mt-1 border rounded-lg p-2 focus:ring-2 focus:ring-purple-400 focus:border-none"
+                />
+                <p v-if="errors.emoji" class="text-sm text-red-600 mt-1">{{ errors.emoji }}</p>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700">
+                  Ingredients (comma separated)
+                </label>
+                <input
+                  type="text"
+                  v-model.trim="recipe.ingredients"
+                  class="w-full mt-1 border rounded-lg p-2 focus:border-none focus:ring-2 focus:ring-purple-400"
+                />
+                <p v-if="errors.ingredients" class="text-sm text-red-600 mt-1">{{ errors.ingredients }}</p>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700"
+                  >Instructions</label
+                >
+                <textarea
+                  v-model.trim="recipe.instructions"
+                  rows="3"
+                  class="w-full mt-1 border rounded-lg p-2 focus:ring-2 focus:ring-purple-400 focus:border-none"
+                ></textarea>
+                <p v-if="errors.instructions" class="text-sm text-red-600 mt-1">{{ errors.instructions }}</p>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700">
+                  Cooking Time (minutes)
+                </label>
+                <input
+                  type="number"
+                  v-model.number="recipe.cookingTime"
+                  min="1"
+                  class="w-full mt-1 border rounded-lg p-2 focus:ring-2 focus:ring-purple-400 focus:border-none"
+                />
+                <p v-if="errors.cookingTime" class="text-sm text-red-600 mt-1">{{ errors.cookingTime }}</p>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700"
+                  >Difficulty</label
+                >
+                <select
+                  v-model="recipe.difficulty"
+                  class="w-full mt-1 border rounded-lg p-2 focus:ring-2 focus:ring-purple-400 focus:border-none"
+                >
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Favorite</label
+                >
+                <div class="flex gap-4">
+                  <label class="flex items-center gap-2">
+                    <input type="radio" :value="true" v-model="recipe.favorite" />
+                    Yes
+                  </label>
+                  <label class="flex items-center gap-2">
+                    <input type="radio" :value="false" v-model="recipe.favorite" />
+                    No
+                  </label>
+                </div>
+              </div>
+
+              <div class="flex gap-3 pt-2">
+                <button
+                  type="button"
+                  @click="$emit('cancel')"
+                  class="w-1/2 bg-gray-200 text-gray-800 py-2 rounded-lg hover:bg-gray-300 transition"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  class="w-1/2 bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition"
+                >
+                  Add Recipe
+                </button>
+              </div>
+            </form>
+          </div>
+              `,
+        computed: {
+          resetForm() {
+            this.recipe = {
+              title: "",
+              emoji: "",
+              ingredients: "",
+              instructions: "",
+              cookingTime: 1,
+              difficulty: "Easy",
+              favorite: false,
+            };
+            this.errors = {};
+          },
+        },
+        methods: {
+          validateForm() {
+            this.errors = {};
+            if (!this.recipe.title.trim()) {
+              this.errors.title = "Title is required";
+            }
+
+            if (!this.recipe.emoji.trim()) {
+              this.errors.emoji = "Emoji is required";
+            }
+
+            const ingredients = this.recipe.ingredients
+              .split(",")
+              .map((item) => item.trim())
+              .filter(Boolean);
+            if (ingredients.length === 0) {
+              this.errors.ingredients = "At least one ingredient required";
+            }
+
+            if (!this.recipe.instructions.trim()) {
+              this.errors.instructions = "Instructions are required";
+            }
+
+            if (
+              !Number.isFinite(this.recipe.cookingTime) ||
+              this.recipe.cookingTime < 1
+            ) {
+              this.errors.cookingTime = "Cooking time must be positive";
+            }
+
+            return Object.keys(this.errors).length === 0;
+          },
+          submitForm() {
+            if (!this.validateForm()) {
+              return;
+            }
+
+            const ingredients = this.recipe.ingredients
+              .split(",")
+              .map((item) => item.trim())
+              .filter(Boolean);
+
+            const newRecipe = {
+              id: Date.now(),
+              title: this.recipe.title.trim(),
+              emoji: this.recipe.emoji.trim(),
+              ingredients,
+              instructions: this.recipe.instructions.trim(),
+              cookingTime: this.recipe.cookingTime,
+              difficulty: this.recipe.difficulty,
+              favorite: this.recipe.favorite,
+            };
+
+            this.$emit("save-recipe", newRecipe);
+            this.resetForm();
+          },
+        },
       });
 
       app.component("recipe-card", {
@@ -162,54 +401,54 @@
           },
         },
         template: `<div class="bg-white rounded-lg shadow-md p-6 hover:shadow-xl transition-shadow"
-         :class="recipe.favorite ? 'ring-2 ring-yellow-400' : ''">
-      <div class="flex items-start justify-between mb-4">
-        <div class="flex items-center gap-3">
-          <div class="text-4xl">{{ recipe.emoji }}</div>
-          <div>
-            <h3 class="text-xl font-bold">{{ recipe.title }}</h3>
-            <span class="text-sm px-2 py-1 rounded" :class="difficultyColor">
-              {{ recipe.difficulty }}
-            </span>
+               :class="recipe.favorite ? 'ring-2 ring-yellow-400' : ''">
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <div class="text-4xl">{{ recipe.emoji }}</div>
+                <div>
+                  <h3 class="text-xl font-bold">{{ recipe.title }}</h3>
+                  <span class="text-sm px-2 py-1 rounded" :class="difficultyColor">
+                    {{ recipe.difficulty }}
+                  </span>
+                </div>
+              </div>
+              <button
+                @click="toggleFavorite"
+                class="text-2xl hover:scale-110 transition-transform">
+                {{ recipe.favorite ? '⭐' : '☆' }}
+              </button>
+            </div>
+
+            <div class="text-gray-600 mb-3">
+              ⏱️ {{ recipe.cookingTime }} minutes
+            </div>
+
+            <button
+              @click="showDetails = !showDetails"
+              class="text-blue-600 hover:text-blue-800 text-sm font-medium mb-2">
+              {{ showDetails ? 'Hide' : 'Show' }} Details
+            </button>
+
+            <div v-show="showDetails" class="mt-3 p-3 bg-gray-50 rounded text-sm">
+              <div class="mb-2">
+                <strong>Ingredients:</strong>
+                <ul class="list-disc list-inside ml-2">
+                  <li v-for="ing in recipe.ingredients" :key="ing">{{ ing }}</li>
+                </ul>
+              </div>
+              <div>
+                <strong>Instructions:</strong>
+                <p class="mt-1">{{ recipe.instructions }}</p>
+              </div>
+            </div>
+
+            <button
+              @click="deleteRecipe"
+              class="mt-4 w-full py-2 bg-red-500 text-white rounded hover:bg-red-600">
+              Delete Recipe
+            </button>
           </div>
-        </div>
-        <button 
-          @click="toggleFavorite"
-          class="text-2xl hover:scale-110 transition-transform">
-          {{ recipe.favorite ? '⭐' : '☆' }}
-        </button>
-      </div>
-      
-      <div class="text-gray-600 mb-3">
-        ⏱️ {{ recipe.cookingTime }} minutes
-      </div>
-      
-      <button 
-        @click="showDetails = !showDetails"
-        class="text-blue-600 hover:text-blue-800 text-sm font-medium mb-2">
-        {{ showDetails ? 'Hide' : 'Show' }} Details
-      </button>
-      
-      <div v-show="showDetails" class="mt-3 p-3 bg-gray-50 rounded text-sm">
-        <div class="mb-2">
-          <strong>Ingredients:</strong>
-          <ul class="list-disc list-inside ml-2">
-            <li v-for="ing in recipe.ingredients" :key="ing">{{ ing }}</li>
-          </ul>
-        </div>
-        <div>
-          <strong>Instructions:</strong>
-          <p class="mt-1">{{ recipe.instructions }}</p>
-        </div>
-      </div>
-      
-      <button 
-        @click="deleteRecipe"
-        class="mt-4 w-full py-2 bg-red-500 text-white rounded hover:bg-red-600">
-        Delete Recipe
-      </button>
-    </div>
-        `,
+              `,
       });
 
       app.mount("#app");
