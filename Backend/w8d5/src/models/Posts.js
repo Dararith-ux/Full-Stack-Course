@@ -1,14 +1,26 @@
 import mongoose from "mongoose";
 const postSchema = new mongoose.Schema({
-    author:{
-        type: Object,
-        required:true,
+    author: {
+        type: mongoose.Types.ObjectId,
+        required: true,
+        ref: "User",
     },
-    content:{
-        type:String,
-        required:true,
-        trim:true,
+    content: {
+        type: String,
+        required: true,
+        trim: true,
     },
-})
-const Post = mongoose.model("Post",postSchema);
+    texts: {
+        type: String,
+        required: true,
+    }
+},
+    {
+        timestamps: true,
+        toJSON: { virtuals: true },
+        toObject: {
+            virtuals: true
+        }
+    })
+const Post = mongoose.model("Post", postSchema);
 export default Post;
