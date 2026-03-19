@@ -1,33 +1,36 @@
 import { faker } from '@faker-js/faker';
+import 'dotenv/config'
 import mongoose from 'mongoose';
-import connectDB from '../configs/database.js';
-import User from '../models/Users.js';
+import connectDB from '../configs/database.js'
 
-async function createUser() {
-    const users = Array.from({ length: 100 }).map(() => ({
+await connectDB();
+import userModel from '../models/Users.js'
+import postModel from '../models/Posts.js'
+
+const NUMBER_OF_USERS = 100
+const NUMBER_OF_POSTS = 500
+
+const userIDs = []
+for (let i = 0; i < NUMBER_OF_USERS; i++) {
+    const user = new userModel({
         firstName: faker.person.firstName(),
         lastName: faker.person.lastName(),
-        gender: faker.person.gender(),
-        age: faker.number.int({ min: 18, max: 60 }),
+        userName: faker.internet.username(),
         dateOfBirth: faker.date.birthdate(),
-    }));
-
-    // Save user to database
-    await User.insertMany(users);
-    console.log('Inserted users to database');
+        age: faker.number.int({ min: 18, max: 100 })
+    })
+    await user.save()
+    userIDs.push(user._id)
+    console.log(`User ${user.userName} with _id: ${user._id} generated!`);
 }
-
-async function runSeed() {
-    try {
-        await connectDB();
-        await createUser();
-    } catch (error) {
-        console.error('Failed to seed users:', error);
-        process.exitCode = 1;
-    } finally {
-        await mongoose.connection.close();
-        console.log('Database connection closed');
-    }
+for (let i = 0; i < NUMBER_OF_POSTS; i++) {
+    const post = new postModel({
+        content: faker.lorem.sentence(5),
+        texts: faker.lorem.paragraph(2),
+        author: new mongoose.Types.ObjectId(
+            faker.helpers.arrayElement(userIDs)
+        )
+    })
+    await post.save()
+    console.log(`${post.length} created`);
 }
-
-runSeed();
