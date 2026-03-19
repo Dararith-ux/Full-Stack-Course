@@ -4,35 +4,48 @@ import asyncHandler from "express-async-handler";
 // get all users
 export const getAllUsers = asyncHandler(async (req, res) => {
     const query = {}
-    const sortBy = req.query.sort ? req.query.sort.split(' ').joint(' ') : '-createdAt'
-    console.log(sortBy);
+
+    const sortBy = req.query.sort
+        ? req.query.sort.split(' ').join(' ')
+        : '-createdAt'
+
+    console.log(sortBy)
+
     const minAge = parseInt(req.query.minAge)
     const maxAge = parseInt(req.query.maxAge)
+
     if (minAge || maxAge) {
         query.age = {}
-        if (minAge) { query.age.$gte = Number(minAge) }
-        if (maxAge) { query.age.$lte = Number(maxAge) }
+        if (minAge) query.age.$gte = Number(minAge)
+        if (maxAge) query.age.$lte = Number(maxAge)
     }
-    console.log(query);
+
+    console.log(query)
+
     const limit = parseInt(req.query.limit) || 10
     const page = parseInt(req.query.page) || 1
     const skip = (page - 1) * limit
+
     const total = await UserModel.countDocuments(query)
-    const users = (await UserModel.find(query).limit(limit).skip(skip)).toSorted(sortBy)
+
+    const users = await UserModel.find(query)
+        .sort(sortBy)
+        .limit(limit)
+        .skip(skip)
+
     res.json({
         success: true,
         data: users,
         meta: {
             currentPage: page,
             totalItems: total,
-            totalPages: page,
+            totalPages: Math.ceil(total / limit),
             itemsPerPage: limit,
             hasNextPage: page < Math.ceil(total / limit),
             hasPrevPage: page > 1
         }
     })
-}
-)
+})
 
 // get a single user
 export const getUserById = asyncHandler(async (req, res) => {
