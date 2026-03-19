@@ -1,57 +1,63 @@
-import User from "../models/Users.js";
-
-export const createUser = async (req, res) => {
-    const user = new User(req.body);
-    const createdUser = await user.save();
-    if(createdUser){
-        res.status(201).json({
-            success: true,
-            data: createdUser,
-        })
-    }else{
-        res.status(400).json({
-            success: false,
-            message: "Failed to create user"
-        });
-    }
-}
+import UserModel from "../models/Users.js";
+import asyncHandler from "express-async-handler";
 
 // get all users
-export const getAllUsers = async (req, res) => {
-    const users = await User.find({});
-    if(users){
-        res.status(200).json({
-            success: true,
-            data: users,
-        });
-    }else{
-        res.status(404).json({
-            success: false,
-            message: "Users not found"
-        });
+export const getAllUsers = asyncHandler(async (req, res) => {
+    const query = {}
+    const sortBy = req.query.sort ? req.query.sort.split(' ').joint(' ') : '-createdAt'
+    console.log(sortBy);
+    const minAge = parseInt(req.query.minAge)
+    const maxAge = parseInt(req.query.maxAge)
+    if (minAge || maxAge) {
+        query.age = {}
+        if (minAge) { query.age.$gte = Number(minAge) }
+        if (maxAge) { query.age.$lte = Number(maxAge) }
     }
+    console.log(query);
+    const limit = parseInt(req.query.limit) || 10
+    const page = parseInt(req.query.page) || 1
+    const skip = (page - 1) * limit
+    const total = await UserModel.countDocuments(query)
+    const users = (await UserModel.find(query).limit(limit).skip(skip)).toSorted(sortBy)
+    res.json({
+        success: true,
+        data: users,
+        meta: {
+            currentPage: page,
+            totalItems: total,
+            totalPages: page,
+            itemsPerPage: limit,
+            hasNextPage: page < Math.ceil(total / limit),
+            hasPrevPage: page > 1
+        }
+    })
 }
+)
 
 // get a single user
-export const getUserById = async (req, res) => {
-    const user = await User.findById(req.params.id)
-    if (user) {
-        res.status(201).json({
-            success: true,
-            data: user,
-        })
-    } else {
-        res.status(404).json({
-            success: false,
-            message: "User not found",
-        });
-    }
-}
+export const getUserById = asyncHandler(async (req, res) => {
+    const user = await UserModel.findById(req.params.id)
+    return res.json(user)
+})
+
+// create User 
+
+export const createUser = asyncHandler(async (req, res) => {
+    const { firstName, lastName, dateOfBirth, username, age } = req.body
+    const user = new UserModel({
+        firstName, lastName, dateOfBirth, username, age
+    })
+    await user.save()
+    res.status(201).json({
+        success: true,
+        data: user,
+        message: "user saved to database"
+    })
+})
 
 // update User
-
-export const updateUserById = async (req, res) => {
-    const user = await User.findByIdAndUpdate(
+export const updateUserById = asyncHandler(async (req, res) => {
+    const user = await UserModel.findByIdAndUpdate(
         req.params.id,
         req.body,
         { new: true, runValidator: true }
@@ -68,10 +74,10 @@ export const updateUserById = async (req, res) => {
         });
     }
 }
-
+)
 // delete user
-export const deleteUserById = async (req, res) => {
-    const user = await User.findByIdAndDelete(req.params.id);
+export const deleteUserById = asyncHandler(async (req, res) => {
+    const user = await UserModel.findByIdAndDelete(req.params.id);
     if (user) {
         res.status(201).json({
             success: true,
@@ -83,4 +89,4 @@ export const deleteUserById = async (req, res) => {
             message: "User not found",
         });
     }
-}   
+})
