@@ -1,7 +1,8 @@
 import Post from "../models/Posts.js";
+import asyncHandler from "express-async-handler";
 //create
 
-export const createPost = async (req, res) => {
+export const createPost = asyncHandler(async (req, res) => {
     const post = new Post(req.body);
     const createdPost = await post.save();
     if(createdPost){
@@ -15,11 +16,11 @@ export const createPost = async (req, res) => {
             message: "Failed to create post"
         });
     }
-}
+})
 
 // get all posts
-export const getAllPosts = async (req, res) => {
-    const posts = await Post.find({});
+export const getAllPosts = asyncHandler(async (req, res) => {
+    const posts = await Post.find().populate("author");;
     if(posts){
         res.status(200).json({
             success: true,
@@ -31,10 +32,10 @@ export const getAllPosts = async (req, res) => {
             message: "Posts not found"
         });
     }
-}
+})
 
 // get a single post
-export const getPostById = async (req, res) => {
+export const getPostById = asyncHandler(async (req, res) => {
     const post = await Post.findById(req.params.id)
     if (post) {
         res.status(201).json({
@@ -47,11 +48,11 @@ export const getPostById = async (req, res) => {
             message: "Post not found",
         });
     }
-}
+})
 
 // update Post
 
-export const updatePostById = async (req, res) => {
+export const updatePostById = asyncHandler(async (req, res) => {
     const post = await Post.findByIdAndUpdate(
         req.params.id,
         req.body,
@@ -69,10 +70,10 @@ export const updatePostById = async (req, res) => {
         });
     }
 }
-
+)
 // delete Post
 
-export const deletePostById = async (req, res) => {
+export const deletePostById = asyncHandler(async (req, res) => {
     const post = await Post.findByIdAndDelete(req.params.id);
     if (post) {
         res.status(201).json({
@@ -85,6 +86,4 @@ export const deletePostById = async (req, res) => {
             message: "Post not found",
         });
     }
-}
-
-// get all posts by a user
+})
