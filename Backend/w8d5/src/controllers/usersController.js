@@ -7,7 +7,7 @@ export const getAllUsers = asyncHandler(async (req, res) => {
 
     const sortBy = req.query.sort
         ? req.query.sort.split(' ').join(' ')
-        : '-createdAt'
+        : 'createdAt'
 
     console.log(sortBy)
 
