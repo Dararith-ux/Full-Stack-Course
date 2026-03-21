@@ -1,9 +1,7 @@
 <template>
   <div class="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center">
-
     <!-- About Me Only -->
     <section class="w-full max-w-6xl px-6 grid md:grid-cols-2 gap-10 items-center">
-
       <!-- Image / Avatar -->
       <div class="flex justify-center">
         <div class="w-64 h-64 rounded-3xl bg-gradient-to-br from-indigo-400/30 to-purple-400/30 backdrop-blur-lg border border-white/20 shadow-xl flex items-center justify-center text-4xl font-bold text-white">
@@ -14,19 +12,38 @@
       <!-- About Text -->
       <div>
         <h2 class="text-4xl font-bold text-gray-900 dark:text-white">
-          About Me
+          My Story
         </h2>
 
         <p class="mt-6 text-lg text-gray-600 dark:text-gray-300">
-          I'm a passionate developer who enjoys building modern, clean, and
-          user-friendly web applications. I focus on creating smooth user
-          experiences with beautiful UI and efficient performance.
+          From a young age, I've been captivated by the magic of technology. My journey into the world of development began with a simple "Hello, World!" and has since evolved into a deep passion for building modern, clean, and user-friendly web applications. I thrive on the challenge of creating smooth user experiences with beautiful UI and efficient performance.
         </p>
 
         <p class="mt-4 text-gray-600 dark:text-gray-300">
-          I love working with Vue, Tailwind CSS, and exploring new
-          technologies to improve my skills and bring ideas to life.
+          I believe that the best products are born from a combination of elegant design and robust engineering. I love working with technologies like Vue.js and Tailwind CSS to bring ideas to life. I'm a lifelong learner, constantly exploring new tools and techniques to push the boundaries of what's possible on the web.
         </p>
+
+        <div class="mt-8">
+          <!-- Skills -->
+          <div>
+            <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Skills</h3>
+            <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <div v-for="(skill, index) in skills" :key="index" class="flex items-center gap-2">
+                <span class="text-2xl">{{ skill.icon }}</span>
+                <span class="text-gray-700 dark:text-gray-300">{{ skill.name }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div class="mt-8">
+            <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Education</h3>
+            <div class="mt-4">
+              <p class="text-lg text-gray-700 dark:text-gray-300 font-semibold">{{ education.degree }}</p>
+              <p class="text-md text-gray-600 dark:text-gray-400">{{ education.institution }}, {{ education.duration }}</p>
+            </div>
+          </div>
+        </div>
 
         <div class="mt-6 flex gap-4">
           <button class="px-6 py-3 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700">
@@ -37,13 +54,31 @@
           </button>
         </div>
       </div>
-
     </section>
-
   </div>
 </template>
 
-<script setup>
+<script>
+export default {
+  name: 'AboutmeView',
+  data() {
+    return {
+      skills: [
+        { name: 'Vue.js', icon: '💻' },
+        { name: 'Tailwind CSS', icon: '🎨' },
+        { name: 'Firebase', icon: '🔥' },
+        { name: 'Nuxt.js', icon: '🚀' },
+        { name: 'JavaScript', icon: '🌐' },
+        { name: 'SQL', icon: '💾' }
+      ],
+      education: {
+        degree: 'Full Stack Web Development',
+        institution: 'TFDevs BootCamp',
+        duration: '2026 Jan - Apr'
+      }
+    };
+  }
+}
 </script>
 
 <style scoped>

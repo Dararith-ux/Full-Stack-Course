@@ -8,8 +8,7 @@ import Footer from './views/Footer.vue';
 <template>
   <div>
     <NavView  class="fixed top-0 left-0 w-full z-50 border-b border-gray-200 dark:border-gray-600"/>
-    <HomeView />
-    <AboutmeView />
+    <router-view class="pt-16"/>
     <Footer />
   </div>
 

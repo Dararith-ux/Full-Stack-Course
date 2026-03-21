@@ -9,16 +9,17 @@
                         <nav aria-label="Global" class="hidden md:block">
                             <ul class="flex items-center gap-6 text-sm">
                                 <li>
-                                    <a class="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
-                                        href="#">
+                                    <router-link to="/"
+                                        class="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75">
+
                                         Home
-                                    </a>
+                                    </router-link>
                                 </li>
                                 <li>
-                                    <a class="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
-                                        href="#">
+                                    <router-link to="/about"
+                                        class="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75">
                                         About
-                                    </a>
+                                    </router-link>
                                 </li>
 
                                 <li>
