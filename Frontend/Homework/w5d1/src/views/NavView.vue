@@ -10,48 +10,49 @@
                             <ul class="flex items-center gap-6 text-sm">
                                 <li>
                                     <router-link to="/"
-                                        class="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75">
-
+                                        class="rounded-md px-3 py-2 text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
+                                        exact-active-class="bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-white">
                                         Home
                                     </router-link>
                                 </li>
                                 <li>
                                     <router-link to="/about"
-                                        class="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75">
+                                        class="rounded-md px-3 py-2 text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
+                                        active-class="bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-white">
                                         About
                                     </router-link>
                                 </li>
 
                                 <li>
-                                    <a class="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
+                                    <a class="rounded-md px-3 py-2 text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
                                         href="#">
                                         Careers
                                     </a>
                                 </li>
 
                                 <li>
-                                    <a class="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
+                                    <a class="rounded-md px-3 py-2 text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
                                         href="#">
                                         History
                                     </a>
                                 </li>
 
                                 <li>
-                                    <a class="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
+                                    <a class="rounded-md px-3 py-2 text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
                                         href="#">
                                         Services
                                     </a>
                                 </li>
 
                                 <li>
-                                    <a class="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
+                                    <a class="rounded-md px-3 py-2 text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
                                         href="#">
                                         Projects
                                     </a>
                                 </li>
 
                                 <li>
-                                    <a class="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
+                                    <a class="rounded-md px-3 py-2 text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
                                         href="#">
                                         Blog
                                     </a>
@@ -64,7 +65,7 @@
                                 class="overflow-hidden rounded-full border border-gray-300 shadow-inner dark:border-gray-600">
                                 <span class="sr-only">Toggle dashboard menu</span>
 
-                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&amp;fit=crop&amp;q=80&amp;w=1160"
+                                <img src="../assets/img/pfp.png"
                                     alt="" class="size-10 object-cover">
                             </button>
 

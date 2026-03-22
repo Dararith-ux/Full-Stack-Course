@@ -8,43 +8,32 @@
                 <!-- Text -->
                 <div>
                     <h1 class="text-5xl font-bold text-gray-900 dark:text-white leading-tight">
-                        Build Smarter,
-                        <span class="text-indigo-600">Launch Faster</span>
+                        Hiii there,
+                        <span class="text-indigo-600">My name is Dararith</span>
                     </h1>
 
                     <p class="mt-6 text-lg text-gray-600 dark:text-gray-300">
-                        Create beautiful and modern web apps with ease. Designed for speed,
-                        performance, and a smooth user experience.
+                        I am passionate about leadership, collaboration, and using innovation to
+                        address real-world challenges. Through teamwork, cultural exchange, and community engagement, I
+                        strive to apply my skills to initiatives that support sustainable development and create
+                        meaningful, lasting
+                        impact.
                     </p>
 
                     <div class="mt-8 flex gap-4">
-                        <button
-                            class="px-6 py-3 rounded-lg bg-indigo-600 text-white font-medium shadow hover:bg-indigo-700">
-                            Get Started
-                        </button>
-                        <button
-                            class="px-6 py-3 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">
-                            Learn More
-                        </button>
+                        <Button text="Learn More" />
+                        <Button text="Get Started" :theme="'bg-gray-200 text-gray-800 font-medium shadow hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600'" />
                     </div>
                 </div>
 
                 <!-- Glass Card Visual -->
-                <div class="flex justify-center">
+                <div class="flex justify-center hover:scale-105 transition-transform duration-300">
                     <div class="w-full max-w-md p-8 rounded-3xl
                       bg-white/30 dark:bg-white/10
                       backdrop-blur-xl
                       border border-white/20
                       shadow-xl">
-                        <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Dashboard Preview</h2>
-
-                        <div class="mt-6 space-y-4">
-                            <div class="h-4 bg-white/40 rounded"></div>
-                            <div class="h-4 bg-white/30 rounded w-5/6"></div>
-                            <div class="h-4 bg-white/20 rounded w-2/3"></div>
-                        </div>
-
-                        <div class="mt-6 h-32 rounded-xl bg-gradient-to-r from-indigo-400/40 to-purple-400/40"></div>
+                      <img src="../assets/img/pfp.png" alt="pfp" class="rounded-xl">
                     </div>
                 </div>
 
@@ -76,7 +65,12 @@
     </div>
 </template>
 <script>
+import Button from '../components/Button.vue'
+
 export default {
     name: 'HomeView',
+    components: {
+        Button
+    }
 }
 </script>
