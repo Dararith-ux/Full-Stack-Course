@@ -1,0 +1,9 @@
+import express from 'express'
+const router = express.Router();
+import tasksRouter from './tasksRouter.js'
+import usersRouter from './usersRouter.js'
+import postsRouter from './postsRouter.js'
+router.use('/tasks', tasksRouter);
+router.use('/users', usersRouter);
+router.use('/posts', postsRouter);
+export default router;
