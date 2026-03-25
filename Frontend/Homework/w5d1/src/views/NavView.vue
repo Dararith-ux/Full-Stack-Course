@@ -24,10 +24,11 @@
                                 </li>
 
                                 <li>
-                                    <a class="rounded-md px-3 py-2 text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
-                                        href="#">
-                                        Careers
-                                    </a>
+                                    <router-link to="/projects"
+                                        class="rounded-md px-3 py-2 text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
+                                        active-class="bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-white">
+                                        Projects
+                                    </router-link>
                                 </li>
 
                                 <li>
@@ -125,6 +126,8 @@
     </div>
 </template>
 <script>
+import router from '@/router';
+
 export default {
     name: 'NavView',
     data() {
