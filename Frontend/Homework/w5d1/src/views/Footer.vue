@@ -12,15 +12,13 @@
                 </div>
 
                 <!-- Links -->
-                <div class="flex gap-6 text-sm">
-                    <a href="#" class="text-gray-700 dark:text-gray-200 hover:text-indigo-500">Home</a>
-                    <a href="#" class="text-gray-700 dark:text-gray-200 hover:text-indigo-500">Projects</a>
-                    <a href="#" class="text-gray-700 dark:text-gray-200 hover:text-indigo-500">Contact</a>
+                <div v-for="(page,index) in pages" :key="index" class="flex gap-2 text-sm">
+                    <router-link :to="page.path" class="text-gray-700 dark:text-gray-200 hover:text-indigo-500">{{ page.name }}</router-link>
                 </div>
 
                 <!-- Social -->
                 <div class="flex gap-4">
-                    <a href="#" class="text-gray-600 dark:text-gray-200 hover:text-indigo-500">GitHub</a>
+                    <a href="https://github.com/Dararith-ux" target="_blank" class="text-gray-600 dark:text-gray-200 hover:text-indigo-500">GitHub</a>
                     <a href="#" class="text-gray-600 dark:text-gray-200 hover:text-indigo-500">LinkedIn</a>
                 </div>
 
@@ -35,5 +33,28 @@
 <script>
 export default {
     name: 'Footer',
+    data(){
+        return{
+            pages:[
+                {
+                    name: "Home",
+                    path: "/"
+                },
+                {
+                    name: "About",
+                    path: "/about"
+                },
+                {
+                    name: "Projects",
+                    path: "/projects"
+                },
+                {
+                    name: "Contact",
+                    path: "/contact"
+                }
+            
+            ]
+        }
+    }
 }
 </script>
