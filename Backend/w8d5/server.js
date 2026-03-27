@@ -37,6 +37,16 @@ app.post('/upload', upload.single('file'), (req, res) => {
   });
 });
 
+app.post('/upload-multiple', upload.array('files', 3), (req, res) => {
+  console.log(req.files);
+  console.log(req.body);
+
+  res.json({
+    message: 'Files uploaded successfully',
+    files: req.files
+  });
+});
+
 // Routes
 app.use('/api', apiRouter);
 
