@@ -8,56 +8,14 @@
                     <div class="md:flex md:items-center md:gap-12 ">
                         <nav aria-label="Global" class="hidden md:block">
                             <ul class="flex items-center gap-6 text-sm">
-                                <li>
-                                    <router-link to="/"
+                                <li v-for="(page,index) in pages" :key="index">
+                                    <router-link :to="page.path"
                                         class="rounded-md px-3 py-2 text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
                                         exact-active-class="bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-white">
-                                        Home
+                                        {{ page.name }}
                                     </router-link>
                                 </li>
-                                <li>
-                                    <router-link to="/about"
-                                        class="rounded-md px-3 py-2 text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
-                                        active-class="bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-white">
-                                        About
-                                    </router-link>
-                                </li>
-
-                                <li>
-                                    <router-link to="/projects"
-                                        class="rounded-md px-3 py-2 text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
-                                        active-class="bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-white">
-                                        Projects
-                                    </router-link>
-                                </li>
-
-                                <li>
-                                    <a class="rounded-md px-3 py-2 text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
-                                        href="#">
-                                        History
-                                    </a>
-                                </li>
-
-                                <li>
-                                    <a class="rounded-md px-3 py-2 text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
-                                        href="#">
-                                        Services
-                                    </a>
-                                </li>
-
-                                <li>
-                                    <a class="rounded-md px-3 py-2 text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
-                                        href="#">
-                                        Projects
-                                    </a>
-                                </li>
-
-                                <li>
-                                    <a class="rounded-md px-3 py-2 text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
-                                        href="#">
-                                        Blog
-                                    </a>
-                                </li>
+                               
                             </ul>
                         </nav>
 
@@ -133,6 +91,25 @@ export default {
     data() {
         return {
             showMenu: false,
+            pages:[
+                {
+                    name: "Home",
+                    path: "/"
+                },
+                {
+                    name: "About",
+                    path: "/about"
+                },
+                {
+                    name: "Projects",
+                    path: "/projects"
+                },
+                {
+                    name: "Contact",
+                    path: "/contact"
+                }
+            
+            ]
         }
     },
 }
