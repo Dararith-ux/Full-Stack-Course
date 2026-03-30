@@ -23,3 +23,10 @@ export const multipleFilesUpload = asyncHandler(async (req, res) => {
         files: req.files
     });
 }) ;
+
+export const uploadAny = asyncHandler(async (req, res) => {
+    res.json({
+        message: 'Files uploaded successfully',
+        files: req.files
+    });
+});
