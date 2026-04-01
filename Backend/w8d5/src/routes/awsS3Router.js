@@ -2,7 +2,7 @@ import multer from 'multer';
 import multerS3 from 'multer-s3';
 import path from 'path';
 import { S3Client } from '@aws-sdk/client-s3';
-import { uploadToS3 } from '../controllers/awsS3Controller.js';
+import { uploadToS3, s3Multiple } from '../controllers/awsS3Controller.js';
 import express from 'express';
 
 const awsS3Router = express.Router();
@@ -39,5 +39,6 @@ const uploadS3 = multer({
 });
 
 awsS3Router.post('/upload-s3', uploadS3.single('image'), uploadToS3);
+awsS3Router.post('/s3-multiple',uploadS3.array('images', 5), s3Multiple);
 
 export default awsS3Router;

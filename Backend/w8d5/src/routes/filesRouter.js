@@ -13,7 +13,7 @@ const storage = multer.diskStorage({
         cb(null, file.fieldname + '-' + uniqueSuffix + path.extname(file.originalname));
     },
     limits: {
-    fileSize: 5 * 1024 * 1024  // 5MB limit
+    fileSize: 10 * 1024 * 1024  // 5MB limit
   }
 });
 
