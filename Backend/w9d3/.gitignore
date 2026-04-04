@@ -1,0 +1,16 @@
+node_modules
+dist
+build
+.env
+.DS_Store
+*.log
+*.tmp
+coverage
+.idea
+.vscode
+*.bak
+*.swp
+package-lock.json
+yarn.lock
+package.json
+uploads/
