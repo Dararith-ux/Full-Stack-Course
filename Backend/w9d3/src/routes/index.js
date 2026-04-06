@@ -15,4 +15,5 @@ router.use('/posts', postsRouter);
 router.use('/files', filesRouter);
 router.use('/register', registerRouter);
 router.use('/login', loginRouter);
+router.use('/refresh', loginRouter);
 export default router;

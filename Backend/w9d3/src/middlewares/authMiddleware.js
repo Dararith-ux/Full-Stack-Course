@@ -21,8 +21,16 @@ export const protect = asyncHandler(async (req, res, next) => {
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const userId = decoded.sub || decoded.id;
 
-    const user = await AuthUser.findById(decoded.id).select('-password');
+    if (!userId) {
+      return res.status(401).json({
+        success: false,
+        message: 'Not authorized, invalid token payload'
+      });
+    }
+
+    const user = await AuthUser.findById(userId).select('-password -refreshToken');
 
     if (!user) {
       return res.status(401).json({

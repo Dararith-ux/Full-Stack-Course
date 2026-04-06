@@ -4,6 +4,7 @@ import apiRouter from './src/routes/index.js';
 import { notFoundHandler, errorHandler } from './src/middlewares/errorMiddleware.js';
 import multer from 'multer';
 import path from 'path';
+import cookieParser from 'cookie-parser';
 
 const app = express();
 
@@ -12,6 +13,7 @@ connectDB();
 
 // Middleware
 app.use(express.json());
+app.use(cookieParser());
 
 
 // Routes
