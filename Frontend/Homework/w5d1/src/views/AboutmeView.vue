@@ -29,10 +29,10 @@
             <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Skills</h3>
             <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-4">
               <div v-for="(skill, index) in skills" :key="index" class="flex items-center gap-2">
-                <span class="text-2xl">{{ skill.icon }}</span>
+                <img :src="`https://cdn.jsdelivr.net/npm/programming-languages-logos/src/${skill.icon}`" alt="Skill Icon" class="size-8">
                 <span class="text-gray-700 dark:text-gray-300">{{ skill.name }}</span>
               </div>
-            </div>
+            </div>    
           </div>
 
           <!-- Education -->
@@ -49,8 +49,8 @@
           <button class="px-6 py-3 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700">
             Contact Me
           </button>
-          <button class="px-6 py-3 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">
-            My Projects
+          <button  class="px-6 py-3 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">
+            <router-link to="/projects"> My Projects</router-link>
           </button>
         </div>
       </div>
@@ -64,12 +64,12 @@ export default {
   data() {
     return {
       skills: [
-        { name: 'Vue.js', icon: '💻' },
-        { name: 'Tailwind CSS', icon: '🎨' },
-        { name: 'Firebase', icon: '🔥' },
-        { name: 'Nuxt.js', icon: '🚀' },
-        { name: 'JavaScript', icon: '🌐' },
-        { name: 'SQL', icon: '💾' }
+        { name: 'Vue.js', icon: 'vue/vue.png' },
+        { name: 'Tailwind CSS', icon: 'tailwind/tailwind.png' },
+        { name: 'HTML5', icon: 'html/html.png' },
+        { name: 'React.js', icon: 'react/react.png' },
+        { name: 'JavaScript', icon: 'javascript/javascript.png' },
+        { name: 'MongoDB', icon: 'mongodb/mongodb.png' }
       ],
       education: {
         degree: 'Full Stack Web Development',

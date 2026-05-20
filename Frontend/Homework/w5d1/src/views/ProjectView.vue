@@ -1,5 +1,4 @@
 <template>
-    <div>
         <div
             class="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-900 dark:to-gray-800 flex items-center flex-col">
             <div class="text-4xl font-bold text-gray-900 dark:text-white py-8">
@@ -11,7 +10,6 @@
                 </div>
             </div>
         </div>
-    </div>
 </template>
 <script>
 import Card from '../components/Card.vue'
