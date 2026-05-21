@@ -9,7 +9,7 @@
     >
       <div class="p-6 pb-0">
         <router-link
-          to="/users"
+          to="/user"
           class="inline-flex items-center gap-2 text-teal-500 hover:text-teal-600 font-medium transition"
         >
           ← Back to Users
@@ -120,5 +120,8 @@ export default {
       user: users.find((u) => u.id === parseInt(this.$route.params.id)), // temporary static user
     };
   },
+  methods:{
+    
+  }
 };
 </script>

@@ -1,5 +1,5 @@
 <template>
-    <div class="bg-white rounded-2xl shadow-md w-72 overflow-hidden">
+    <div class="bg-white rounded-2xl shadow-md w-72 overflow-hidden cursor-pointer hover:shadow-lg transition-shadow" @click="$emit('click')">
         <div class="h-20 bg-gradient-to-r from-teal-400 to-cyan-500"></div>
 
         <div class="px-5 pb-5">
