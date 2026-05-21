@@ -6,7 +6,7 @@
             <div class="flex items-end justify-between -mt-8 mb-3">
                 <div
                     class="w-14 h-14 rounded-full bg-teal-500 border-4 border-white flex items-center justify-center text-white font-bold text-lg">
-                    {{ user.username.charAt(0).toUpperCase() }}
+                    {{ user.avatar }}
                 </div>
 
                 <button

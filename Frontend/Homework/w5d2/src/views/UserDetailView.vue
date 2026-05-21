@@ -2,18 +2,18 @@
 
 <template>
   <div
-    class="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-900 dark:to-gray-800 py-10 px-6"
+    class="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-900 dark:to-gray-800 pt-20 pb-10 px-6 "
   >
     <div
-      class="max-w-4xl mx-auto bg-white dark:bg-gray-900 rounded-3xl shadow-xl overflow-hidden"
+      class="max-w-4xl border border-gray-200 dark:border-gray-700 mx-auto bg-white dark:bg-gray-900 rounded-3xl shadow-xl overflow-hidden"
     >
-      <div class="p-6 pb-0">
-        <router-link
-          to="/user"
-          class="inline-flex items-center gap-2 text-teal-500 hover:text-teal-600 font-medium transition"
+      <div class="p-4 pb-4">
+        <button
+          class="inline-flex items-center gap-2 text-teal-500 hover:text-teal-600 font-medium transition cursor-pointer"
+          @click="backToUsers"
         >
           ← Back to Users
-        </router-link>
+        </button>
       </div>
       <!-- Cover -->
       <div class="h-44 bg-gradient-to-r from-teal-400 to-cyan-500"></div>
@@ -121,7 +121,9 @@ export default {
     };
   },
   methods:{
-    
+    backToUsers(){
+        this.$router.push('/user');
+    }
   }
 };
 </script>

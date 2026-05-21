@@ -3,7 +3,7 @@
         <div class="flex flex-col items-center justify-center py-4 px-20">
             <h1 class="text-gray-200 text-3xl font-semibold">User View</h1>
             <div class="grid grid-cols-5 md:grid-cols-4 gap-6 pt-6">
-                <UserCard v-for="user in users" :key="user.id" :user="user" @click="viewUserDetail(user.id)" />
+                <UserCard v-for="user in filteredUsers()" :key="user.id" :user="user" />
             </div>
         </div>
     </div>
@@ -21,10 +21,32 @@ export default {
             users: users
         };
     },
+    computed:{
+        searchQuery() {
+            return this.$route.query.search || '';
+        },
+        roleFilter() {
+            return this.$route.query.role || 'all';
+        },
+        sortBy (){
+            return this.$route.query.sort || 'name';
+        }
+    },
     methods:
     {
-        viewUserDetail(userId) {
-            this.$router.push(`/user/${userId}`);
+        filteredUsers(){
+            let result = [...this.users];
+            if(this.searchQuery){
+                result = result.filter(user => user.name.toLowerCase().includes(this.searchQuery.toLowerCase()));
+            }
+            if(this.roleFilter !== 'all'){
+                result = result.filter(user => user.role === this.roleFilter);
+            }
+            if(this.sortBy === 'name'){
+                result.sort((a,b) => a.name.localeCompare(b.name));
+            }
+            result.sort((a,b) => a.followers - b.followers);
+            return result;
         }
     }
 };
