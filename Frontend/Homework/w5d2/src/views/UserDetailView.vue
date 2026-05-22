@@ -121,7 +121,7 @@ export default {
 
   data() {
     return {
-      user: users.find((u) => u.id === Number(this.$route.params.id)),
+      user: users.find((u) => u.username === this.$route.params.username),
     };
   },
 
