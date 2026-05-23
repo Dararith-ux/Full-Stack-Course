@@ -60,7 +60,7 @@
 
 <script>
 export default {
-  name: 'AboutmeView',
+  name: 'AboutView',
   data() {
     return {
       skills: [

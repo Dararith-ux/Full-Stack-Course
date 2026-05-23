@@ -6,7 +6,7 @@
 </template>
 <script>
 export default {
-    name: 'Button',
+    name: 'DynamicButton',
     props: {
         text: {
             type: String,

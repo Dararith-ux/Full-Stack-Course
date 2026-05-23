@@ -72,7 +72,7 @@
 </template>
 <script>
     export default {
-        name: "Contact",
+        name: "ContactView",
         data(){
             return{
                 formdata:{

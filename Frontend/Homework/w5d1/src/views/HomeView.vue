@@ -21,7 +21,7 @@
                     </p>
 
                     <div class="mt-8 flex gap-4">
-                        <Button text="Learn More" />
+                        <DynamicButton text="Learn More" />
                         <Button text="Get Started" :theme="'bg-gray-200 text-gray-800 font-medium shadow hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600'" />
                     </div>
                 </div>
@@ -65,12 +65,12 @@
     </div>
 </template>
 <script>
-import Button from '../components/Button.vue'
+import DynamicButton from '../components/Button.vue'
 
 export default {
     name: 'HomeView',
     components: {
-        Button
+        DynamicButton
     }
 }
 </script>
