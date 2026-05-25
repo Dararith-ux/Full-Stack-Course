@@ -49,7 +49,7 @@
                                         Team settings
                                     </a>
 
-                                    <form method="POST" action="#">
+                                    <form @submit.prevent="handleLogout">
                                         <button type="submit"
                                             class="flex w-full items-center gap-2 rounded-lg px-4 py-2 text-sm text-red-700 hover:bg-red-50 dark:text-red-500 dark:hover:bg-red-600/10"
                                             role="menuitem">
@@ -99,6 +99,13 @@ export default {
                 }
             ]
         }
+    },
+    methods: {
+        handleLogout() {
+            localStorage.removeItem('currentUser')
+            this.showMenu = false
+            this.$router.push('/login')
+        },
     },
 }
 </script>

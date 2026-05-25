@@ -4,27 +4,26 @@
     <!-- Sidebar -->
     <aside class="w-64 bg-gray-800 text-white">
       <div class="p-6">
-        <h2 class="text-2xl font-bold mb-8">Dashboard</h2>
         <nav class="space-y-2">
-          <router-link 
-            to="/dashboard/overview"
-            class="block px-4 py-2 rounded hover:bg-gray-700 transition">
-            📊 Overview
+          <router-link to="/dashboard/" class="block px-4 py-2 rounded hover:bg-gray-700 transition">
+            Dashboard
           </router-link>
-          <router-link 
-            to="/dashboard/users"
-            class="block px-4 py-2 rounded hover:bg-gray-700 transition">
-            👥 Users
+          <router-link to="/dashboard/courses" class="block px-4 py-2 rounded hover:bg-gray-700 transition">
+            Courses
           </router-link>
-                <router-link 
-                  to="/dashboard/settings"
-                  class="block px-4 py-2 rounded hover:bg-gray-700 transition">
-                  ⚙️ Settings
-                </router-link>
+          <router-link to="/dashboard/teachers" class="block px-4 py-2 rounded hover:bg-gray-700 transition">
+            Teachers
+          </router-link>
+          <router-link to="/dashboard/analytics" class="block px-4 py-2 rounded hover:bg-gray-700 transition">
+            Analytics
+          </router-link>
+          <router-link to="/dashboard/profile" class="block px-4 py-2 rounded hover:bg-gray-700 transition">
+            Profile
+          </router-link>
         </nav>
       </div>
     </aside>
-    
+
     <!-- Main Content Area -->
     <main class="flex-1 overflow-y-auto">
       <div class="p-8">
