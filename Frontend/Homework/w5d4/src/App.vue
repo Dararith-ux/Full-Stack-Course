@@ -1,11 +1,26 @@
-<script setup></script>
+<script>
+import NavBar from './components/NavBar.vue'
+import { useCartStore } from './stores/cart'
+import { useUserStore } from './stores/user'
+
+export default {
+  name: 'App',
+  components: {
+    NavBar
+  },
+  mounted() {
+    const cartStore = useCartStore()
+    const userStore = useUserStore()
+
+    cartStore.loadFromLocalStorage()
+    userStore.loadUserData()
+  }
+}
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <div>
+    <NavBar />
+    <router-view />
+  </div>
 </template>
-
-<style scoped></style>
