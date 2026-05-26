@@ -1,38 +1,89 @@
-# w5d1
+# Week 5 Day 3 - E-Learning Platform Dashboard
 
-This template should help get you started developing with Vue 3 in Vite.
+Vue 3 + Vue Router homework project for building a protected e-learning dashboard with nested routes, role-based access control, and component navigation guards.
 
-## Recommended IDE Setup
+## Project Overview
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+This app simulates a small learning management system with three user roles:
 
-## Recommended Browser Setup
+- `student`
+- `instructor`
+- `admin`
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+After login, users are redirected into a nested dashboard layout where the sidebar menu changes based on role permissions.
 
-## Customize configuration
+## Features Implemented
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+- Mock authentication with role selection on login
+- Auth state stored in `localStorage`
+- Protected dashboard routes with global `beforeEach` guard
+- Redirect back to intended route after login
+- Nested dashboard routes using a shared layout
+- Role-based route access for student, instructor, and admin pages
+- Dynamic page titles from route meta
+- Course list and dynamic course detail route
+- Student enrollment stored in `localStorage`
+- `beforeRouteUpdate` on course detail pages
+- `beforeRouteLeave` unsaved changes warning on profile page
+- Unauthorized page and 404 page
+- Tailwind-based responsive dashboard UI
 
-## Project Setup
+## Routes
 
-```sh
+- `/login`
+- `/unauthorized`
+- `/dashboard/home`
+- `/dashboard/courses`
+- `/dashboard/courses/:id`
+- `/dashboard/my-learning` - student only
+- `/dashboard/teach` - instructor/admin only
+- `/dashboard/analytics` - instructor/admin only
+- `/dashboard/users` - admin only
+- `/dashboard/profile`
+
+## Test Credentials
+
+The project uses mock login, so any valid email/password combination works as long as:
+
+- email is valid
+- password is at least 6 characters
+- a role is selected
+
+Recommended demo accounts:
+
+- Student: `student@elearn.test` / `password123`
+- Instructor: `instructor@elearn.test` / `password123`
+- Admin: `admin@elearn.test` / `password123`
+
+## How to Run
+
+```bash
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
+For a production build:
 
-```sh
+```bash
 npm run build
 ```
+
+## How to Test the Homework Requirements
+
+1. Log in as `student` and verify:
+   - dashboard, courses, my learning, and profile are accessible
+   - teach, analytics, and users are blocked
+2. Log in as `instructor` and verify:
+   - teach and analytics are accessible
+   - my learning and users are blocked
+3. Log in as `admin` and verify:
+   - all dashboard sections are accessible except student-only my learning
+   - users page is accessible
+4. Open a course detail page and switch between course IDs to exercise `beforeRouteUpdate`
+5. Edit the profile form and navigate away before saving to test the unsaved changes warning
+
+## Notes
+
+- Authentication is mock-only and does not use a backend.
+- Enrollment data and profile changes persist in `localStorage`.
+- This project is focused on the routing, guard, and layout requirements from the assignment.

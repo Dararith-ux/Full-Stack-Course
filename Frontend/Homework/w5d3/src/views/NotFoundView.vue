@@ -1,32 +1,21 @@
 <template>
-    <div class="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center px-6">
-        <div class="w-full max-w-2xl rounded-3xl bg-white/30 dark:bg-white/10 backdrop-blur-xl border border-white/20 shadow-xl p-10 text-center">
-            <p class="text-sm font-semibold uppercase tracking-[0.3em] text-indigo-600">404 Error</p>
-            <h1 class="mt-4 text-5xl font-bold text-gray-900 dark:text-white">Page not found</h1>
-            <p class="mt-6 text-lg text-gray-600 dark:text-gray-300">
-                The page you are looking for does not exist or may have been moved.
-            </p>
-
-            <div class="mt-8 flex justify-center gap-4">
-                <router-link
-                    to="/"
-                    class="px-6 py-3 rounded-lg bg-indigo-600 text-white font-medium shadow hover:bg-indigo-700"
-                >
-                    Back Home
-                </router-link>
-                <router-link
-                    to="/dashboard"
-                    class="px-6 py-3 rounded-lg bg-gray-200 text-gray-800 font-medium shadow hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
-                >
-                    Dashboard
-                </router-link>
-            </div>
-        </div>
+  <div class="flex min-h-screen items-center justify-center bg-slate-950 px-6 text-white">
+    <div class="w-full max-w-xl rounded-[2rem] border border-slate-800 bg-slate-900 p-10 text-center shadow-2xl">
+      <p class="text-sm uppercase tracking-[0.3em] text-cyan-300">404</p>
+      <h1 class="mt-4 text-4xl font-semibold">Page not found</h1>
+      <p class="mt-5 text-base leading-7 text-slate-400">
+        The route you requested does not exist in this homework project.
+      </p>
+      <RouterLink
+        to="/dashboard"
+        class="mt-8 inline-flex rounded-2xl bg-cyan-400 px-6 py-3 font-medium text-slate-950 transition hover:bg-cyan-300"
+      >
+        Return to Dashboard
+      </RouterLink>
     </div>
+  </div>
 </template>
 
-<script>
-export default {
-    name: 'NotFoundView',
-}
+<script setup>
+import { RouterLink } from 'vue-router'
 </script>
