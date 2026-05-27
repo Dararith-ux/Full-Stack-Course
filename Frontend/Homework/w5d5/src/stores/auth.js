@@ -1,5 +1,4 @@
 import { defineStore } from "pinia";
-import { P } from "vue-router/dist/useApi-D6ckOsFy";
 import { useUserStore } from "./user";
 export const useAuthStore = defineStore("auth", {
     state: () => ({
@@ -16,7 +15,7 @@ export const useAuthStore = defineStore("auth", {
             const user = {
                 id: Date.now(),
                 name: userData.name,
-                username: userData.username.toLowerCase(),
+                username: userData.username.toLowerCase() || userData.email.split("@")[0],
                 avatar: userData.name.charAt(0).toUpperCase(),
                 bio: '',
                 joinDate: new Date().toISOString(),
