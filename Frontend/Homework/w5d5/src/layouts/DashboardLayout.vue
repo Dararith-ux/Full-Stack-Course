@@ -26,8 +26,8 @@
                     {{ currentRoute }}
                 </h2>
 
-                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
-                    + Create Post
+                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700" :class="currentRoute === 'Profile' ? 'bg-red-600 hover:bg-red-700' : ''" @click="handleLogout">
+                    {{ nav.find(n => n.name === currentRoute)?.btn || "Action" }}
                 </button>
             </header>
 
@@ -40,15 +40,21 @@
 </template>
 
 <script>
+import { useAuthStore } from "@/stores/auth";
+
 export default {
     name: "DashboardLayout",
+    setup() {
+        const authStore = useAuthStore();
+        return { authStore };
+    },
     data() {
         return {
             nav: [
-                { name: "Dashboard", icon: "🏠", route: "/dashboard" },
-                { name: "Connections", icon: "👥", route: "/dashboard/connections" },
-                { name: "Notifications", icon: "🔔", route: "/dashboard/notifications" },
-                { name: "Profile", icon: "👤", route: "/dashboard/profile" },
+                { name: "Feed", icon: "📰", route: "/social-hub/feed", btn: "+ Create Post" },
+                { name: "Connections", icon: "👥", route: "/social-hub/connections", btn: "+ Add Connection" },
+                { name: "Notifications", icon: "🔔", route: "/social-hub/notifications", btn: "Show All Notifications" },
+                { name: "Profile", icon: "👤", route: "/social-hub/profile", btn: "Logout" },
             ]
         }
     },
@@ -59,7 +65,13 @@ export default {
                     return n.name;
                 }
             }
-            return "Dashboard";
+            return "Feed";
+        },
+        handleLogout() {
+            if (this.currentRoute === "Profile") {
+                this.authStore.logout();
+                this.$router.push("/login");
+            }
         }
     }
 }

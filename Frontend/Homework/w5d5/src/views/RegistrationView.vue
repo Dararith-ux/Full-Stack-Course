@@ -86,7 +86,7 @@ export default {
   methods: {
     async handleRegister() {
       await this.authStore.register(this.userData);
-      this.$router.push("/dashboard");
+      this.$router.push("/login");
     }
   }
 };

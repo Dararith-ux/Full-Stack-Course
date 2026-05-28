@@ -1,17 +1,37 @@
 import { defineStore } from "pinia";
 import { useAuthStore } from "./auth";
+
+const USERS_STORAGE_KEY = "social-users";
+
+function loadSavedUsers() {
+    const savedUsers = localStorage.getItem(USERS_STORAGE_KEY);
+
+    if (!savedUsers) {
+        return [];
+    }
+
+    try {
+        return JSON.parse(savedUsers);
+    } catch {
+        localStorage.removeItem(USERS_STORAGE_KEY);
+        return [];
+    }
+}
+
 export const useUserStore = defineStore("user", {
     state: () => ({
-        users: []
+        users: loadSavedUsers()
     }),
     actions: {
         addUser(user) {
+            this.loadUsers();
             if(!this.users.find(u => u.id === user.id)) {
                 this.users.push(user);
                 this.saveUsers()
             }
         },
         updateUser(userId, tobeUpdated){
+            this.loadUsers();
             const user = this.getUserbyId(userId);
             if(user){
                 Object.assign(user, tobeUpdated);
@@ -52,13 +72,11 @@ export const useUserStore = defineStore("user", {
             }
         },
         saveUsers() {
-            localStorage.setItem("social-users", JSON.stringify(this.users));
+            localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(this.users));
         },
         loadUsers(){
-            const savedUsers = localStorage.getItem("social-users");
-            if(savedUsers){
-                this.users = JSON.parse(savedUsers);
-            }
+            this.users = loadSavedUsers();
+            return this.users;
         }  
     },
     getters: {
@@ -77,4 +95,3 @@ export const useUserStore = defineStore("user", {
     
     },
 });
-
