@@ -9,7 +9,9 @@ export const useWeatherStore = defineStore('weather', {
         weatherData: null,
         isLoading: true,
         searchQuery: null,
-        error : null
+        error : null,
+        defaultCity: 'Phnom Penh',
+        searchedCity: ''
     }),
     getters: {
         city: (state) => state.weatherData?.name ?? 'Unknown',
@@ -49,8 +51,10 @@ export const useWeatherStore = defineStore('weather', {
             this.weatherData = null, 
             this.searchQuery=null
         },
-        handleSearch(city){
-            
+        handleSearch() {
+            if (this.searchedCity.trim()) {                             
+                this.fetchWeatherData(this.searchedCity.trim());
+            }
         }
     }
 })

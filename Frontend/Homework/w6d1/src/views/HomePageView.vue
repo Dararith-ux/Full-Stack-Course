@@ -7,7 +7,7 @@
 <script>
 import SearchBar from '../components/SearchBar.vue'
 import WeatherCard from '../components/WeatherCard.vue'
-import fetchWeatherData from '../utils/data'
+import { useWeatherStore } from '@/stores/data.js';
 
 export default {
   name: 'HomePageView',
@@ -15,9 +15,10 @@ export default {
     SearchBar,
     WeatherCard
   },
-  async mounted() {
-    const data = await fetchWeatherData('Phnom Penh')
-    console.log(data)
-  }
+  setup(){
+    const weatherStore = useWeatherStore();
+    return { weatherStore}
+  },
+  
 }
 </script>

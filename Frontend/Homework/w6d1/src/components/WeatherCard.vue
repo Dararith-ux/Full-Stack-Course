@@ -3,7 +3,8 @@
 
     <!-- Location -->
     <div class="text-center mb-4">
-      <p class="text-sm font-medium text-sky-100 tracking-wide uppercase">📍 {{ weatherStore.city }}, {{ weatherStore.country }}</p>
+      <p class="text-sm font-medium text-sky-100 tracking-wide uppercase">📍 {{ weatherStore.city }}, {{
+        weatherStore.country }}</p>
     </div>
 
     <!-- Main Temp -->
@@ -41,6 +42,12 @@ export default {
   setup() {
     const weatherStore = useWeatherStore()
     return { weatherStore }
+  },
+  async mounted() {
+    if (!this.weatherStore.searchedCity) {
+      this.weatherStore.fetchWeatherData(this.weatherStore.defaultCity)
+    }
+    this.weatherStore.handleSearch()
   }
 }
 </script>
