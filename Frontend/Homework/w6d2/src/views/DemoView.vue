@@ -1,5 +1,5 @@
 <template>
-    <div class="min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors">
+    <div class="min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors text-white">
         <div class="container mx-auto px-4 py-8">
             <!-- Header with Dark Mode Toggle -->
             <header>
@@ -33,12 +33,18 @@
 import axios from 'axios'
 import { useWindowSize } from '@/composables/useWindow'
 import { useAsyncState } from '@/composables/useFetch'
-
+import { useClipboard } from '@/composables/useClipboard'
 const { width, height } = useWindowSize()
 
 const fetchUserData = async () => {
     const response = await axios.get('https://randomuser.me/api/')
     return response.data.results[0]
+}
+
+const { copy, copied } = useClipboard()
+
+const copyText = (text) => {
+    copy(text)
 }
 
 const {
