@@ -2,11 +2,11 @@
 <template>
   <article class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
     <h2 class="text-2xl font-bold text-gray-800 mb-3">
-      {{ post.title }}
+      {{  post.title[locale]}}
     </h2>
     
     <p class="text-gray-600 mb-4 line-clamp-3">
-      {{ post.excerpt }}
+      {{ post.excerpt[locale] }}
     </p>
     
     <div class="flex flex-wrap gap-4 text-sm text-gray-500 mb-4">
@@ -30,6 +30,9 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
+
+const { locale } = useI18n()
 defineProps({
   post: {
     type: Object,
