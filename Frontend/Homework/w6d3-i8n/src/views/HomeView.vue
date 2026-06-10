@@ -1,0 +1,104 @@
+<template>
+  <div class="min-h-screen bg-gray-50">
+    
+    <!-- Hero Section -->
+    <section class="bg-white border-b">
+      <div class="max-w-7xl mx-auto px-6 py-16 text-center">
+        <h1 class="text-5xl font-bold text-gray-900 mb-4">
+          Welcome to Our Blog
+        </h1>
+
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          Discover articles, tutorials, insights, and stories from our community.
+        </p>
+
+        <div class="mt-8 flex justify-center gap-4">
+          <button
+            class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition"
+          >
+            Explore Posts
+          </button>
+          <language-switcher/>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Section -->
+    <section class="max-w-7xl mx-auto px-6 py-12">
+      <div class="flex justify-between items-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-800">
+          Featured Posts
+        </h2>
+
+        <button
+          class="text-blue-600 hover:text-blue-700 font-medium"
+        >
+          View All →
+        </button>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <BlogPost
+          v-for="post in blogPosts"
+          :key="post.id"
+          :post="post"
+        />
+      </div>
+    </section>
+
+    <!-- Latest Posts -->
+    <section class="max-w-7xl mx-auto px-6 pb-16">
+      <h2 class="text-3xl font-bold text-gray-800 mb-8">
+        Latest Posts
+      </h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <BlogPost
+          v-for="post in posts"
+          :key="post.id"
+          :post="post"
+        />
+      </div>
+    </section>
+
+  </div>
+</template>
+<script setup>
+import { ref} from 'vue'
+import BlogPost from '@/components/BlogPost.vue'
+import LanguageSwitcher from '@/components/LanguageSwitcher.vue';
+const blogPosts = ref([
+  {
+    id: 1,
+    title: 'Getting Started with Vue.js',
+    excerpt: 'Learn the basics of Vue.js and build your first reactive application...',
+    author: 'John Doe',
+    date: new Date('2026-01-15'),
+    readTime: 5,
+    views: 1234,
+    comments: 12
+  },
+  {
+    id: 2,
+    title: 'Understanding Composables',
+    excerpt: 'Composables are reusable functions that encapsulate reactive logic...',
+    author: 'Jane Smith',
+    date: new Date('2026-01-20'),
+    readTime: 8,
+    views: 2567,
+    comments: 23
+  },
+  {
+    id: 3,
+    title: 'Building with Tailwind CSS',
+    excerpt: 'Tailwind CSS is a utility-first CSS framework for rapid UI development...',
+    author: 'Bob Johnson',
+    date: new Date('2026-01-25'),
+    readTime: 6,
+    views: 1890,
+    comments: 15
+  }
+]);
+
+
+</script>
