@@ -1,16 +1,21 @@
 <script setup>
 import { onMounted } from 'vue'
 import { useProductsStore } from '@/stores/products'
+import NavBar from '@/components/NavBar.vue'
 
-const productStore = useProductsStore()
+const productsStore = useProductsStore()
 
 onMounted(async () => {
-  await productStore.fetchProducts()
+  await productsStore.fetchProducts()
+  console.log(productsStore.products)
 })
 </script>
 
 <template>
-  <h1>You did it!</h1>
+  <div>
+    <NavBar />
+    <router-view />
+  </div>
 </template>
 
 <style scoped></style>
