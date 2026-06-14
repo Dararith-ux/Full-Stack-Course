@@ -37,7 +37,7 @@
             </div>
 
             <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-8 scrollbar-hide">
-                <button v-for="(category,index) in categories" :key="index"
+                <button v-for="(category, index) in categories" :key="index"
                     @click="productsStore.filter.category = category.toLowerCase()" :class="[
                         'flex-shrink-0 text-xs font-medium px-4 py-2 rounded-full border transition-all',
                         productsStore.filter.category === category.toLowerCase()
@@ -50,7 +50,7 @@
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div v-for="product in productsStore.filteredProducts" :key="product.id" class="group cursor-pointer">
-                    <div
+                    <div @click="productDetail(product.id)"
                         class="aspect-[3/4] bg-gray-50 rounded-2xl flex items-center justify-center text-gray-300 mb-4">
                         <img :src="product.thumbnail" :alt="product.title"
                             class="w-full h-full object-contain rounded-2xl" />
@@ -111,8 +111,16 @@ export default {
     computed: {
         products() {
             return this.productsStore.products
-        }
+        },
     },
+    methods: {
+        productDetail(productId) {
+            this.$router.push({
+                name: 'product-detail',
+                params: { id: productId }
+            })
+        }
+    }
 
 }
 </script>

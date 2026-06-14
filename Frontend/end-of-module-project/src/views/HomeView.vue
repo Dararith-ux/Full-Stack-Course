@@ -24,7 +24,7 @@
                     </div>
                 </div>
                 <div
-                    class="w-full aspect-[4/5] bg-gradient-to-br from-indigo-100 to-purple-100 rounded-3xl flex items-center justify-center text-gray-400">
+                    class="w-full aspect-[4/4] bg-gradient-to-br from-indigo-100 to-purple-100 rounded-3xl flex items-center justify-center text-gray-400">
                     <p class="text-sm">Hero Image</p>
                 </div>
             </div>
