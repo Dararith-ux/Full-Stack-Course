@@ -24,8 +24,8 @@
                     </div>
                 </div>
                 <div
-                    class="w-full aspect-[4/4] bg-gradient-to-br from-indigo-100 to-purple-100 rounded-3xl flex items-center justify-center text-gray-400">
-                    <p class="text-sm">Hero Image</p>
+                    class="w-full aspect-[4/4] bg-gradient-to-br from-indigo-100 to-purple-100 rounded-3xl flex items-center justify-center text-gray-400 overflow-hidden">
+                    <img  src="http://img.magnific.com/free-vector/worldwide-e-commerce-concept_23-2147657845.jpg?semt=ais_hybrid&w=740&q=80" alt="">
                 </div>
             </div>
         </div>

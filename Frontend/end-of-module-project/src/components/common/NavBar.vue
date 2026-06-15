@@ -9,10 +9,8 @@
       </div>
 
       <nav class="hidden md:flex items-center gap-8">
-        <a href="#" class="text-sm font-medium text-gray-700 hover:text-indigo-600 transition-colors">New Arrivals</a>
-        <a href="#" class="text-sm font-medium text-gray-700 hover:text-indigo-600 transition-colors">Men</a>
-        <a href="#" class="text-sm font-medium text-gray-700 hover:text-indigo-600 transition-colors">Women</a>
-        <a href="#" class="text-sm font-medium text-gray-700 hover:text-indigo-600 transition-colors">Sale</a>
+       <router-link to="/">Home</router-link>
+        <router-link to="/products">Products</router-link>
       </nav>
 
       <div class="flex items-center gap-5">

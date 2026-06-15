@@ -17,6 +17,12 @@ const router = createRouter({
       path: '/products/:id',
       name: 'product-detail',
       component: () => import('@/views/ProductDetail.vue')
+    },
+
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: () => import('@/views/NotFoundView.vue')
     }
   ],
 })
