@@ -94,9 +94,9 @@
                     <div class="flex items-center border border-gray-200 rounded-lg overflow-hidden">
                         <button @click="decrementQty"
                             class="w-9 h-9 bg-gray-50 hover:bg-gray-100 text-lg transition flex items-center justify-center">−</button>
-                        <input type="number" v-model.number="quantity" :min="product.minimumOrderQuantity"
+                        <input v-model.number="quantity" type="number" min="1" :max="product.stock"
                             class="w-12 h-9 text-center text-sm border-x border-gray-200 outline-none" />
-                        <button @click="incrementQty"
+                        <button @click="incrementQty" :disabled="quantity >= product.stock"
                             class="w-9 h-9 bg-gray-50 hover:bg-gray-100 text-lg transition flex items-center justify-center">+</button>
                     </div>
                     <span class="text-xs text-gray-400">Min. order: {{ product.minimumOrderQuantity }}</span>
@@ -193,17 +193,19 @@
 </template>
 <script>
 import { useProductsStore } from '@/stores/products';
+import { useCartStore } from '@/stores/cart';
 export default {
     name: "Product Detail",
     data() {
         return {
             activeImage: '',
-            quantity: 1
+            quantity: 0
         }
     },
     setup() {
         const productsStore = useProductsStore()
-        return { productsStore }
+        const cartStore = useCartStore()
+        return { productsStore, cartStore }
     },
     async created() {
         if (!this.productsStore.products.length) {
@@ -234,7 +236,7 @@ export default {
             handler(product) {
                 if (!product) return
                 this.activeImage = product.images?.[0] || product.thumbnail || ''
-                this.quantity = product.minimumOrderQuantity || 1
+                this.quantity = 1
             }
         },
         '$route.params.id': {
@@ -243,22 +245,41 @@ export default {
                     await this.productsStore.fetchProducts()
                 }
             }
+        },
+        quantity(value) {
+            if (!this.product) return
+            const minimum = 1
+            const maximum = this.product.stock
+            const nextValue = Number(value) || minimum
+
+            if (nextValue < minimum) {
+                this.quantity = minimum
+                return
+            }
+
+            if (nextValue > maximum) {
+                this.quantity = maximum
+            }
         }
     },
     methods: {
         incrementQty() {
             if (!this.product) return
-            this.quantity += 1
+            const maximum = this.product.stock
+            if (this.quantity < maximum) {
+                this.quantity += 1
+            }
         },
         decrementQty() {
             if (!this.product) return
-            const minimum = this.product.minimumOrderQuantity || 1
+            const minimum = 1
             if (this.quantity > minimum) {
                 this.quantity -= 1
             }
         },
         addToCart() {
-            console.log(`Add to cart: ${this.product?.title} x ${this.quantity}`)
+            if (!this.product) return
+            this.cartStore.addToCart(this.product.id, this.quantity)
         },
         buyNow() {
             console.log(`Buy now: ${this.product?.title} x ${this.quantity}`)

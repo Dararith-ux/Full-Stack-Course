@@ -21,11 +21,11 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
           </svg>
         </button>
-        <button class="relative text-gray-500 hover:text-indigo-600 transition-colors">
+        <button @click="cartStore.showCart = !cartStore.showCart" class="relative text-gray-500 hover:text-indigo-600 transition-colors">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9M9 21a1 1 0 1 0 2 0 1 1 0 0 0-2 0zm8 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0z" />
           </svg>
-          <span class="absolute -top-1.5 -right-1.5 bg-indigo-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">3</span>
+          <span class="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-bold text-white">{{ cartStore.itemCount }}</span>
         </button>
         <button class="hidden md:flex items-center gap-1.5 text-sm font-medium text-gray-700 hover:text-indigo-600 transition-colors">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -38,12 +38,14 @@
   </div>
 </template>
 <script>
+import { useCartStore } from '@/stores/cart'
 export default {
+
     name : 'NavBar',
     data(){
         return {
-            
+            cartStore: useCartStore()
         }
-    }
+    },
 }
 </script>
