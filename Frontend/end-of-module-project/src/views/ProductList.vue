@@ -49,22 +49,7 @@
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div v-for="product in productsStore.filteredProducts" :key="product.id" class="group cursor-pointer">
-                    <div @click="productDetail(product.id)"
-                        class="aspect-[3/4] bg-gray-50 rounded-2xl flex items-center justify-center text-gray-300 mb-4">
-                        <img :src="product.thumbnail" :alt="product.title"
-                            class="w-full h-full object-contain rounded-2xl" />
-                    </div>
-                    <p class="text-xs text-gray-400 mb-0.5">{{ product.brand ? product.brand : 'Unknown Brand' }}</p>
-                    <h3 class="text-sm font-semibold text-gray-800 mb-1 group-hover:text-indigo-600 transition-colors">
-                        {{ product.title }}</h3>
-                    <div class="flex items-center gap-2">
-                        <span class="text-base font-bold text-gray-900">
-                            ${{ productsStore.finalPrice(product.price, product.discountPercentage) }}
-                        </span>
-                        <span class="text-sm text-gray-400 line-through">${{ product.price }}</span>
-                    </div>
-                </div>
+                <ProductCard v-for="product in productsStore.filteredProducts" :key="product.id" :product="product" />
             </div>
 
         </div>
@@ -97,8 +82,10 @@
 </style>
 <script>
 import { useProductsStore } from '@/stores/products'
+import ProductCard from '@/components/product/ProductCard.vue';
 export default {
     name: 'ProductList',
+    components: { ProductCard },
     setup() {
         const productsStore = useProductsStore()
         return { productsStore }
@@ -108,19 +95,5 @@ export default {
             categories: ['All', 'Beauty', 'Fragrances', 'Groceries', 'Furniture']
         }
     },
-    computed: {
-        products() {
-            return this.productsStore.products
-        },
-    },
-    methods: {
-        productDetail(productId) {
-            this.$router.push({
-                name: 'product-detail',
-                params: { id: productId }
-            })
-        }
-    }
-
 }
 </script>

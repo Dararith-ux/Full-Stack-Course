@@ -48,7 +48,6 @@ export const useCartStore = defineStore('cart', {
         })
       }
 
-      this.showCart = true
     },
     updateQuantity(productId, quantity) {
       const cartItem = this.cartItems.find((item) => item.id === productId)

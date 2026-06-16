@@ -34,14 +34,31 @@
             <!-- Image Gallery -->
             <div class="flex flex-col gap-3">
                 <div class="w-full aspect-square rounded-xl overflow-hidden bg-gray-100">
-                    <img :src="activeImage" :alt="product.title" class="w-full h-full object-cover" />
+                    <ProductImgLoading
+                        :src="activeImage"
+                        :alt="product.title"
+                        wrapper-class="w-full h-full rounded-xl"
+                        img-class="w-full h-full object-cover"
+                    />
                 </div>
                 <div class="flex gap-2 flex-wrap">
-                    <img v-for="(img, index) in product.images" :key="index" :src="img"
-                        :alt="`${product.title} ${index + 1}`" @click="activeImage = img" :class="[
-                            'w-16 h-16 object-cover rounded-lg border-2 cursor-pointer transition',
+                    <button
+                        v-for="(img, index) in product.images"
+                        :key="index"
+                        type="button"
+                        @click="activeImage = img"
+                        :class="[
+                            'w-16 h-16 rounded-lg border-2 overflow-hidden cursor-pointer transition',
                             activeImage === img ? 'border-red-500' : 'border-transparent hover:border-red-300'
-                        ]" />
+                        ]"
+                    >
+                        <ProductImgLoading
+                            :src="img"
+                            :alt="`${product.title} ${index + 1}`"
+                            wrapper-class="w-full h-full"
+                            img-class="w-full h-full object-cover"
+                        />
+                    </button>
                 </div>
             </div>
 
@@ -194,8 +211,10 @@
 <script>
 import { useProductsStore } from '@/stores/products';
 import { useCartStore } from '@/stores/cart';
+import ProductImgLoading from '@/components/loadingui/ProductImgLoading.vue';
 export default {
     name: "Product Detail",
+    components: { ProductImgLoading },
     data() {
         return {
             activeImage: '',

@@ -25,7 +25,12 @@
                 </div>
                 <div
                     class="w-full aspect-[4/4] bg-gradient-to-br from-indigo-100 to-purple-100 rounded-3xl flex items-center justify-center text-gray-400 overflow-hidden">
-                    <img  src="http://img.magnific.com/free-vector/worldwide-e-commerce-concept_23-2147657845.jpg?semt=ais_hybrid&w=740&q=80" alt="">
+                    <ProductImgLoading
+                        src="http://img.magnific.com/free-vector/worldwide-e-commerce-concept_23-2147657845.jpg?semt=ais_hybrid&w=740&q=80"
+                        alt="Worldwide e-commerce concept"
+                        wrapper-class="w-full h-full rounded-3xl"
+                        img-class="w-full h-full object-cover rounded-3xl"
+                    />
                 </div>
             </div>
         </div>
@@ -40,8 +45,12 @@
                 <div v-for="product in products.slice(0,4)" :key="product.id" class="group cursor-pointer">
                     <div
                         class="aspect-[3/4] bg-gray-50 rounded-2xl flex items-center justify-center text-gray-300 mb-4">
-                        <img :src="product.thumbnail" :alt="product.title"
-                            class="w-full h-full object-contain rounded-2xl" />
+                        <ProductImgLoading
+                            :src="product.thumbnail"
+                            :alt="product.title"
+                            wrapper-class="w-full h-full rounded-2xl"
+                            img-class="w-full h-full object-contain rounded-2xl"
+                        />
                     </div>
                     <p class="text-xs text-gray-400 mb-0.5">ShopLane Studio</p>
                     <h3 class="text-sm font-semibold text-gray-800 mb-1 group-hover:text-indigo-600 transition-colors">
@@ -79,8 +88,10 @@
 </template>
 <script>
 import { useProductsStore } from '@/stores/products'
+import ProductImgLoading from '@/components/loadingui/ProductImgLoading.vue'
 export default {
     name: 'HomeView',
+    components: { ProductImgLoading },
     setup() {
         const productsStore = useProductsStore()
         return { productsStore }
