@@ -18,6 +18,11 @@ const router = createRouter({
       name: 'product-detail',
       component: () => import('@/views/ProductDetail.vue')
     },
+    {
+      path: '/checkout',
+      name: 'checkout',
+      component: () => import('@/views/CheckOutView.vue')
+    },
 
     {
       path: '/:pathMatch(.*)*',

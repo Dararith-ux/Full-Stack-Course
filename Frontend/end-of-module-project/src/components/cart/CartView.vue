@@ -72,11 +72,14 @@
             </div>
           </dl>
 
-          <button class="mt-5 w-full rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700">
+          <button
+            @click="$router.push('/checkout')"
+            class="mt-5 w-full rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"
+          >
             Checkout
           </button>
 
-          <button @click="closeCart" class="mt-3 w-full text-sm text-gray-500 underline underline-offset-4">
+          <button @click="$router.push('/products')" class="mt-3 w-full text-sm text-gray-500 underline underline-offset-4">
             Continue shopping
           </button>
         </div>
