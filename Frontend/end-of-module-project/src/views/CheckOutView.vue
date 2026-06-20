@@ -109,7 +109,7 @@
       <div class="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)]">
         <ShippingInfo v-if="currentStep ==1" @next="handleShippingNext" />
         <PaymentInfo v-if="currentStep == 2" @next="handlePaymentNext" @previous="currentStep--" />
-        <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+        <div class="flex max-h-[70vh] min-h-0 flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white p-6 shadow-sm lg:max-h-[calc(100vh-8rem)]">
           <div class="mb-6 flex items-center justify-between gap-4">
             <div>
               <h2 class="text-base font-semibold text-gray-900">Order summary</h2>
@@ -138,7 +138,7 @@
             Complete the shipping form to continue to the order confirmation step.
           </div>
 
-          <div class="space-y-3">
+          <div class="min-h-0 flex-1 space-y-3 overflow-y-auto pr-1">
             <div
               v-for="item in cart"
               :key="item.id"
@@ -222,13 +222,13 @@
           </div>
 
           <div class="mb-6 space-y-2 text-left">
-            <div v-for="item in cart" :key="item.id" class="flex justify-between text-sm text-gray-600">
+            <div v-for="item in confirmedOrder?.items ?? []" :key="item.id" class="flex justify-between text-sm text-gray-600">
               <span>{{ item.title }} × {{ item.quantity }}</span>
               <span>${{ (item.price * item.quantity).toFixed(2) }}</span>
             </div>
             <div class="flex justify-between border-t border-gray-100 pt-2 text-sm font-semibold text-gray-900">
               <span>Total charged</span>
-              <span>${{ cartStore.total.toFixed(2) }}</span>
+              <span>${{ Number(confirmedOrder?.total ?? 0).toFixed(2) }}</span>
             </div>
           </div>
 
@@ -248,10 +248,12 @@
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useCartStore } from '@/stores/cart'
+import { useOrdersStore } from '@/stores/orders'
 import ShippingInfo from '@/components/checkout/ShippingInfo.vue'
 import PaymentInfo from '@/components/checkout/PaymentInfo.vue'
 const router = useRouter()
 const cartStore = useCartStore()
+const ordersStore = useOrdersStore()
 
 const steps = ['Shipping', 'Payment', 'Summary', 'Confirmation']
 const currentStep = ref(1)
@@ -259,6 +261,7 @@ const showConfirmation = ref(false)
 const orderNumber = ref(`ORD-${Math.random().toString(36).slice(2, 8).toUpperCase()}`)
 const shippingInfo = ref(null)
 const paymentInfo = ref(null)
+const confirmedOrder = ref(null)
 const cart = computed(() => cartStore.cartItems)
 const itemCount = computed(() => cartStore.itemCount)
 
@@ -274,12 +277,38 @@ const handlePaymentNext = (payload) => {
 
 const openConfirmation = () => {
   if (!shippingInfo.value || !paymentInfo.value) return
+
+  const items = cart.value.map((item) => ({
+    id: item.id,
+    title: item.title,
+    price: item.price,
+    quantity: item.quantity,
+    thumbnail: item.thumbnail,
+  }))
+
+  confirmedOrder.value = {
+    id: `order-${Date.now()}`,
+    orderNumber: `#${orderNumber.value}`,
+    createdAt: new Date().toISOString(),
+    status: 'pending',
+    items,
+    shippingInfo: { ...shippingInfo.value },
+    paymentInfo: { ...paymentInfo.value },
+    subTotal: cartStore.subTotal,
+    shipping: cartStore.shipping,
+    tax: cartStore.tax,
+    total: cartStore.total,
+  }
+
+  ordersStore.addOrder(confirmedOrder.value)
+  cartStore.clearCart()
   currentStep.value = 4
   showConfirmation.value = true
 }
 
 const closeConfirmation = () => {
   showConfirmation.value = false
+  router.push('/your-orders')
 }
 
 const goShopping = () => {

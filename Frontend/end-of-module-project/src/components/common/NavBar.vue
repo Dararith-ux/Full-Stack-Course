@@ -11,6 +11,7 @@
       <nav class="hidden md:flex items-center gap-8">
        <router-link to="/">Home</router-link>
         <router-link to="/products">Products</router-link>
+        <router-link to="/your-orders">Your Orders</router-link>
       </nav>
 
       <div class="flex items-center gap-5">

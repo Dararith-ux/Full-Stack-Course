@@ -71,6 +71,10 @@ export const useCartStore = defineStore('cart', {
     removeFromCart(productId) {
       this.cartItems = this.cartItems.filter((item) => item.id !== productId)
       this.saveCart()
+    },
+    clearCart() {
+      this.cartItems = []
+      this.saveCart()
     }
   }
 })
