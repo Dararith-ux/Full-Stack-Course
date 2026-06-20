@@ -1,13 +1,16 @@
 import { defineStore } from 'pinia'
 import { useProductsStore } from './products'
-
+import { useLocalStorage } from '@/composables/useLocalStorage'
 export const useCartStore = defineStore('cart', {
-  state: () => ({
-    cartItems: [],
-    loading: false,
-    error: null,
-    showCart: false
-  }),
+  state: () => {
+    const { value } = useLocalStorage("cartItems", [])
+    return {
+      cartItems: value.value,
+      loading: false,
+      error: null,
+      showCart: false
+    }
+  },
   getters: {
     itemCount: (state) => state.cartItems.reduce((total, item) => total + item.quantity, 0),
     subTotal: (state) =>
@@ -23,6 +26,10 @@ export const useCartStore = defineStore('cart', {
     }
   },
   actions: {
+    saveCart(){
+      const { setValue } = useLocalStorage("cartItems", [])
+      setValue(this.cartItems)
+    },
     addToCart(productId, quantity = 1) {
       const productStore = useProductsStore()
       const product = productStore.products.find((p) => p.id == productId)
@@ -47,6 +54,7 @@ export const useCartStore = defineStore('cart', {
           stock: product.stock
         })
       }
+      this.saveCart()
 
     },
     updateQuantity(productId, quantity) {
@@ -57,9 +65,12 @@ export const useCartStore = defineStore('cart', {
       const nextQuantity = Math.max(1, Number(quantity) || 1)
       const maximum = cartItem.stock ?? nextQuantity
       cartItem.quantity = Math.min(nextQuantity, maximum)
+
+      this.saveCart()
     },
     removeFromCart(productId) {
       this.cartItems = this.cartItems.filter((item) => item.id !== productId)
+      this.saveCart()
     }
   }
 })
