@@ -1,11 +1,11 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
+  <div class="min-h-screen bg-slate-100 text-black">
     <div
       v-if="cart.length === 0"
-      class="flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center"
+      class="flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center bg-white"
     >
-      <div class="flex h-20 w-20 items-center justify-center rounded-full bg-gray-100">
-        <svg class="h-10 w-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="flex h-20 w-20 items-center justify-center border-2 border-black rounded-none bg-accent shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <svg class="h-10 w-10 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -14,11 +14,11 @@
           />
         </svg>
       </div>
-      <h2 class="text-xl font-semibold text-gray-800">Your cart is empty</h2>
-      <p class="max-w-xs text-sm text-gray-500">Add some items to your cart before proceeding to checkout.</p>
+      <h2 class="text-2xl font-black uppercase text-black font-display">Your cart is empty</h2>
+      <p class="max-w-xs text-sm font-medium text-black">Add some items to your cart before proceeding to checkout.</p>
       <button
         @click="goShopping"
-        class="mt-2 rounded-lg bg-gray-900 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-gray-700"
+        class="mt-4 border-2 border-black bg-black text-white hover:bg-accent hover:text-black font-black uppercase tracking-wider px-6 py-2.5 text-sm rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer"
       >
         Continue shopping
       </button>
@@ -26,17 +26,17 @@
 
     <div v-else class="mx-auto max-w-4xl px-4 py-10 lg:px-8">
       <div class="mb-8">
-        <h1 class="text-2xl font-semibold tracking-tight text-gray-900">Checkout</h1>
-        <p class="mt-1 text-sm text-gray-500">Order summary before confirming your purchase.</p>
+        <h1 class="text-3xl font-black uppercase tracking-tight text-black font-display">Checkout</h1>
+        <p class="mt-1 text-sm font-mono text-gray-600">Order summary before confirming your purchase.</p>
       </div>
 
-      <div class="mb-10 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-5">
+      <div class="mb-10 border-4 border-black bg-white p-4 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:p-5 text-black rounded-none">
         <div class="flex items-center justify-between gap-3">
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-gray-400">Checkout progress</p>
-            <h2 class="mt-1 text-sm font-semibold text-gray-900">Complete shipping and review</h2>
+            <p class="text-[10px] font-mono font-black uppercase tracking-[0.24em] text-gray-600">Checkout progress</p>
+            <h2 class="mt-1 text-sm font-black uppercase text-black">Complete shipping and review</h2>
           </div>
-          <div class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600">
+          <div class="border-2 border-black bg-accent px-3 py-1 text-xs font-mono font-bold text-black rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
             Step {{ currentStep }} of {{ steps.length }}
           </div>
         </div>
@@ -46,39 +46,39 @@
             v-for="(label, i) in steps"
             :key="label"
             :class="[
-              'relative overflow-hidden rounded-xl border px-4 py-4 transition-all duration-200',
+              'relative overflow-hidden rounded-none border-2 px-4 py-4 transition-all duration-200',
               currentStep === i + 1
-                ? 'border-gray-900 bg-gray-900 text-white shadow-lg shadow-gray-200'
+                ? 'border-black bg-black text-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]'
                 : currentStep > i + 1
-                ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
-                : 'border-gray-200 bg-gray-50 text-gray-500'
+                ? 'border-black bg-accent text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]'
+                : 'border-black bg-white text-gray-400'
             ]"
           >
             <div class="flex items-start gap-3">
               <div
                 :class="[
-                  'flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold transition-colors',
+                  'flex h-10 w-10 shrink-0 items-center justify-center rounded-none text-sm font-semibold transition-colors',
                   currentStep === i + 1
-                    ? 'bg-white/15 text-white ring-1 ring-white/20'
+                    ? 'bg-white/20 text-white border border-white font-mono'
                     : currentStep > i + 1
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-white text-gray-400 ring-1 ring-gray-200'
+                    ? 'bg-black text-white border border-black'
+                    : 'bg-white text-gray-400 border border-gray-200'
                 ]"
               >
                 <svg v-if="currentStep > i + 1" class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
                 </svg>
-                <span v-else>{{ i + 1 }}</span>
+                <span v-else class="font-mono font-bold">{{ i + 1 }}</span>
               </div>
 
               <div class="min-w-0">
                 <p
                   :class="[
-                    'text-[11px] font-semibold uppercase tracking-[0.22em]',
+                    'text-[9px] font-mono uppercase tracking-[0.22em]',
                     currentStep === i + 1
-                      ? 'text-white/65'
+                      ? 'text-white/80'
                       : currentStep > i + 1
-                      ? 'text-emerald-700'
+                      ? 'text-black font-bold'
                       : 'text-gray-400'
                   ]"
                 >
@@ -86,39 +86,34 @@
                 </p>
                 <p
                   :class="[
-                    'mt-1 text-sm font-semibold',
+                    'mt-1 text-sm font-black uppercase',
                     currentStep === i + 1
                       ? 'text-white'
                       : currentStep > i + 1
-                      ? 'text-emerald-900'
-                      : 'text-gray-600'
+                      ? 'text-black'
+                      : 'text-gray-500'
                   ]"
                 >
                   {{ label }}
                 </p>
               </div>
             </div>
-
-            <div
-              v-if="currentStep === i + 1"
-              class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-white/0 via-white/70 to-white/0"
-            />
           </div>
         </div>
       </div>
       <div class="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)]">
         <ShippingInfo v-if="currentStep ==1" @next="handleShippingNext" />
         <PaymentInfo v-if="currentStep == 2" @next="handlePaymentNext" @previous="currentStep--" />
-        <div class="flex max-h-[70vh] min-h-0 flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white p-6 shadow-sm lg:max-h-[calc(100vh-8rem)]">
+        <div class="flex max-h-[70vh] min-h-0 flex-col overflow-hidden rounded-none border-4 border-black bg-white p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] lg:max-h-[calc(100vh-8rem)] text-black">
           <div class="mb-6 flex items-center justify-between gap-4">
             <div>
-              <h2 class="text-base font-semibold text-gray-900">Order summary</h2>
-              <p class="mt-1 text-sm text-gray-500">{{ itemCount }} item<span v-if="itemCount !== 1">s</span> in your cart.</p>
+              <h2 class="text-lg font-black uppercase text-black font-display">Order summary</h2>
+              <p class="mt-1 text-xs font-mono text-gray-600">{{ itemCount }} item<span v-if="itemCount !== 1">s</span> in your cart.</p>
             </div>
             <button
               @click="openConfirmation"
               :disabled="!shippingInfo"
-              class="rounded-xl bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-50"
+              class="border-2 border-black bg-accent text-black hover:bg-black hover:text-white font-black uppercase tracking-wider px-5 py-2.5 text-sm rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 disabled:-translate-x-0 disabled:-translate-y-0 disabled:shadow-none"
             >
               Confirm order
             </button>
@@ -126,15 +121,15 @@
 
           <div
             v-if="shippingInfo"
-            class="mb-6 rounded-xl border border-gray-100 bg-gray-50 px-4 py-3 text-sm text-gray-600"
+            class="mb-6 border-2 border-black bg-accent/10 px-4 py-3 text-sm text-black rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-mono"
           >
-            <p class="font-medium text-gray-900">{{ shippingInfo.fullName }}</p>
+            <p class="font-bold text-black uppercase">{{ shippingInfo.fullName }}</p>
             <p>{{ shippingInfo.address }}</p>
             <p>{{ shippingInfo.city }}, {{ shippingInfo.postalCode }}</p>
-            <p class="mt-1 text-xs text-gray-400">{{ shippingInfo.email }} · {{ shippingInfo.phone }}</p>
+            <p class="mt-1 text-xs text-gray-500 font-sans font-bold">{{ shippingInfo.email }} · {{ shippingInfo.phone }}</p>
           </div>
 
-          <div v-else class="mb-6 rounded-xl border border-dashed border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-400">
+          <div v-else class="mb-6 border-2 border-dashed border-black bg-white px-4 py-3 text-sm text-gray-500 rounded-none font-mono">
             Complete the shipping form to continue to the order confirmation step.
           </div>
 
@@ -142,50 +137,50 @@
             <div
               v-for="item in cart"
               :key="item.id"
-              class="flex items-center gap-3 rounded-xl bg-gray-50 px-4 py-3"
+              class="flex items-center gap-3 border-2 border-black bg-white px-4 py-3 rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
             >
               <div class="relative shrink-0">
-                <div class="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg bg-white">
+                <div class="flex h-12 w-12 items-center justify-center overflow-hidden rounded-none border border-black bg-white">
                   <img
                     v-if="item.thumbnail"
                     :src="item.thumbnail"
                     :alt="item.title"
                     class="h-full w-full object-cover"
                   />
-                  <span v-else class="text-sm font-medium text-gray-400">No image</span>
+                  <span v-else class="text-xs font-mono font-medium text-gray-400">No image</span>
                 </div>
                 <span
-                  class="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-gray-800 text-[10px] font-bold text-white"
+                  class="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center border border-black bg-accent text-[10px] font-mono font-bold text-black rounded-none shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]"
                 >
                   {{ item.quantity }}
                 </span>
               </div>
 
               <div class="min-w-0 flex-1">
-                <p class="truncate text-sm font-medium text-gray-900">{{ item.title }}</p>
-                <p class="text-xs text-gray-400">Unit price: ${{ Number(item.price).toFixed(2) }}</p>
+                <p class="truncate text-sm font-black uppercase text-black font-display">{{ item.title }}</p>
+                <p class="text-xs font-mono text-gray-500">Unit price: ${{ Number(item.price).toFixed(2) }}</p>
               </div>
 
-              <p class="text-sm font-semibold text-gray-900">${{ (item.price * item.quantity).toFixed(2) }}</p>
+              <p class="text-sm font-bold text-black font-mono bg-accent/25 px-2 py-0.5 border border-black rounded-none">${{ (item.price * item.quantity).toFixed(2) }}</p>
             </div>
           </div>
 
-          <div class="mt-6 border-t border-gray-100 pt-4 text-sm text-gray-500">
-            <div class="flex justify-between">
-              <span>Subtotal</span>
-              <span>${{ cartStore.subTotal.toFixed(2) }}</span>
+          <div class="mt-6 border-t-2 border-black pt-4 text-sm text-black font-medium">
+            <div class="flex justify-between items-center">
+              <span class="font-mono text-xs uppercase tracking-wider text-gray-600">Subtotal</span>
+              <span class="font-bold font-mono">${{ cartStore.subTotal.toFixed(2) }}</span>
             </div>
-            <div class="mt-2 flex justify-between">
-              <span>Shipping</span>
-              <span>${{ cartStore.shipping.toFixed(2) }}</span>
+            <div class="mt-2 flex justify-between items-center">
+              <span class="font-mono text-xs uppercase tracking-wider text-gray-600">Shipping</span>
+              <span class="font-bold font-mono">${{ cartStore.shipping.toFixed(2) }}</span>
             </div>
-            <div class="mt-2 flex justify-between">
-              <span>Tax</span>
-              <span>${{ cartStore.tax.toFixed(2) }}</span>
+            <div class="mt-2 flex justify-between items-center">
+              <span class="font-mono text-xs uppercase tracking-wider text-gray-600">Tax</span>
+              <span class="font-bold font-mono">${{ cartStore.tax.toFixed(2) }}</span>
             </div>
-            <div class="mt-3 flex justify-between border-t border-gray-100 pt-3 text-base font-semibold text-gray-900">
+            <div class="mt-3 flex justify-between items-center border-t-2 border-black pt-3 text-base font-black uppercase text-black font-display">
               <span>Total</span>
-              <span>${{ cartStore.total.toFixed(2) }}</span>
+              <span class="font-mono text-lg font-black text-black bg-accent px-2 py-0.5 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">${{ cartStore.total.toFixed(2) }}</span>
             </div>
           </div>
         </div>
@@ -198,35 +193,35 @@
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
         @click.self="closeConfirmation"
       >
-        <div class="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-2xl">
-          <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-green-50">
-            <svg class="h-8 w-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        <div class="w-full max-w-md border-4 border-black bg-white p-8 text-center shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] text-black rounded-none">
+          <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center border-2 border-black bg-accent shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] rounded-none">
+            <svg class="h-8 w-8 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
             </svg>
           </div>
 
-          <h2 class="mb-2 text-xl font-semibold text-gray-900">Order confirmed!</h2>
-          <p class="mb-1 text-sm text-gray-500">
-            Thank you<span v-if="shippingInfo">, <span class="font-medium text-gray-700">{{ shippingInfo.fullName }}</span></span>.
+          <h2 class="mb-2 text-2xl font-black uppercase text-black font-display">Order confirmed!</h2>
+          <p class="mb-1 text-sm font-medium text-black">
+            Thank you<span v-if="shippingInfo">, <span class="font-black text-black underline">{{ shippingInfo.fullName }}</span></span>.
           </p>
-          <p class="mb-6 text-sm text-gray-500">
+          <p class="mb-6 text-xs text-gray-600 font-mono">
             <span v-if="shippingInfo">
-              A confirmation has been sent to <span class="font-medium text-gray-700">{{ shippingInfo.email }}</span>.
+              A confirmation has been sent to {{ shippingInfo.email }}.
             </span>
             <span v-else>Your order has been placed successfully.</span>
           </p>
 
-          <div class="mb-6 rounded-xl bg-gray-50 px-4 py-3">
-            <p class="mb-1 text-xs text-gray-400">Order number</p>
-            <p class="font-mono text-base font-semibold text-gray-800">#{{ orderNumber }}</p>
+          <div class="mb-6 border-2 border-black bg-accent/20 px-4 py-3 rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+            <p class="mb-1 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-600">Order number</p>
+            <p class="font-mono text-base font-black text-black">#{{ orderNumber }}</p>
           </div>
 
-          <div class="mb-6 space-y-2 text-left">
-            <div v-for="item in confirmedOrder?.items ?? []" :key="item.id" class="flex justify-between text-sm text-gray-600">
+          <div class="mb-6 space-y-2 text-left border-t border-dashed border-black pt-4">
+            <div v-for="item in confirmedOrder?.items ?? []" :key="item.id" class="flex justify-between text-xs font-mono text-gray-700">
               <span>{{ item.title }} × {{ item.quantity }}</span>
-              <span>${{ (item.price * item.quantity).toFixed(2) }}</span>
+              <span class="font-bold">${{ (item.price * item.quantity).toFixed(2) }}</span>
             </div>
-            <div class="flex justify-between border-t border-gray-100 pt-2 text-sm font-semibold text-gray-900">
+            <div class="flex justify-between border-t-2 border-black pt-2 text-sm font-black uppercase text-black font-display">
               <span>Total charged</span>
               <span>${{ Number(confirmedOrder?.total ?? 0).toFixed(2) }}</span>
             </div>
@@ -234,7 +229,7 @@
 
           <button
             @click="closeConfirmation"
-            class="w-full rounded-xl bg-gray-900 py-3 text-sm font-semibold text-white transition-colors hover:bg-gray-700"
+            class="w-full border-2 border-black bg-black text-white hover:bg-accent hover:text-black font-black uppercase tracking-wider py-3 text-sm rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer"
           >
             Done
           </button>

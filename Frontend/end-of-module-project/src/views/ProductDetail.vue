@@ -3,15 +3,15 @@
         Loading product details...
     </div>
 
-    <div v-else-if="!product" class="max-w-5xl mx-auto px-4 py-8 text-gray-500">
+    <div v-else-if="!product" class="max-w-5xl mx-auto px-4 py-8 text-black font-mono font-bold border-2 border-black bg-white">
         Product not found.
     </div>
 
-    <div v-else class="max-w-5xl mx-auto px-4 py-8 font-sans text-gray-900 ">
+    <div v-else class="max-w-5xl mx-auto px-4 py-8 font-sans text-black">
         <button @click="$router.back()"
-            class="cursor-pointer flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-indigo-600 transition-colors group">
+            class="cursor-pointer flex items-center gap-2 text-xs font-mono font-bold uppercase text-black transition-all group">
             <span
-                class="w-8 h-8 rounded-xl border border-gray-200 flex items-center justify-center group-hover:border-indigo-300 group-hover:bg-indigo-50 transition-all">
+                class="w-8 h-8 rounded-none border-2 border-black bg-white flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] group-hover:-translate-y-0.5 group-hover:-translate-x-0.5 group-hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] group-active:translate-y-0.5 group-active:translate-x-0.5 group-active:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
@@ -20,25 +20,25 @@
             Back
         </button>
         <!-- Breadcrumb -->
-        <nav class="text-sm text-gray-400 mb-6 capitalize">
+        <nav class="text-xs font-mono uppercase tracking-wider text-black my-6 flex items-center gap-1">
             <span>Home</span>
-            <span class="mx-2">/</span>
+            <span class="mx-1">/</span>
             <span>{{ product.category }}</span>
-            <span class="mx-2">/</span>
-            <span class="text-gray-800 font-medium">{{ product.title }}</span>
+            <span class="mx-1">/</span>
+            <span class="font-extrabold bg-accent border border-black px-1.5 py-0.5 shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]">{{ product.title }}</span>
         </nav>
 
         <!-- Main Section -->
-        <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div class="bg-white border-4 border-black rounded-none shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-10 text-black">
 
             <!-- Image Gallery -->
             <div class="flex flex-col gap-3">
-                <div class="w-full aspect-square rounded-xl overflow-hidden bg-gray-100">
+                <div class="w-full aspect-square border-2 border-black rounded-none overflow-hidden bg-white">
                     <ProductImgLoading
                         :src="activeImage"
                         :alt="product.title"
-                        wrapper-class="w-full h-full rounded-xl"
-                        img-class="w-full h-full object-cover"
+                        wrapper-class="w-full h-full rounded-none"
+                        img-class="w-full h-full object-contain rounded-none"
                     />
                 </div>
                 <div class="flex gap-2 flex-wrap">
@@ -48,15 +48,15 @@
                         type="button"
                         @click="activeImage = img"
                         :class="[
-                            'w-16 h-16 rounded-lg border-2 overflow-hidden cursor-pointer transition',
-                            activeImage === img ? 'border-red-500' : 'border-transparent hover:border-red-300'
+                            'w-16 h-16 border-2 border-black rounded-none overflow-hidden cursor-pointer transition shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 hover:-translate-x-0.5 hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]',
+                            activeImage === img ? 'bg-accent opacity-100' : 'bg-white opacity-70 hover:opacity-100'
                         ]"
                     >
                         <ProductImgLoading
                             :src="img"
                             :alt="`${product.title} ${index + 1}`"
-                            wrapper-class="w-full h-full"
-                            img-class="w-full h-full object-cover"
+                            wrapper-class="w-full h-full rounded-none"
+                            img-class="w-full h-full object-cover rounded-none"
                         />
                     </button>
                 </div>
@@ -66,114 +66,114 @@
             <div class="flex flex-col gap-4">
 
                 <!-- Brand & SKU -->
-                <div class="flex justify-between text-xs text-gray-400 uppercase tracking-widest">
+                <div class="flex justify-between text-xs font-mono font-bold uppercase tracking-wider text-gray-600">
                     <span>{{ product.brand }}</span>
                     <span>SKU: {{ product.sku }}</span>
                 </div>
 
                 <!-- Title -->
-                <h1 class="text-2xl font-bold leading-snug">{{ product.title }}</h1>
+                <h1 class="text-3xl font-black uppercase leading-tight font-display text-black">{{ product.title }}</h1>
 
                 <!-- Rating -->
                 <div class="flex items-center gap-2">
                     <div class="flex">
                         <span v-for="n in 5" :key="n"
-                            :class="n <= Math.round(product.rating) ? 'text-amber-400' : 'text-gray-200'"
+                            :class="n <= Math.round(product.rating) ? 'text-black' : 'text-gray-200'"
                             class="text-lg">★</span>
                     </div>
-                    <span class="font-semibold text-sm">{{ product.rating }}</span>
-                    <span class="text-gray-400 text-sm">({{ reviews.length }} reviews)</span>
+                    <span class="font-mono text-sm font-bold text-black">{{ product.rating }}</span>
+                    <span class="text-xs font-mono text-gray-500">({{ reviews.length }} reviews)</span>
                 </div>
 
                 <!-- Price -->
                 <div class="flex items-center gap-3">
-                    <span class="text-3xl font-extrabold text-red-500">${{ discountedPrice }}</span>
-                    <span class="text-base text-gray-400 line-through">${{ product.price.toFixed(2) }}</span>
-                    <span class="bg-red-50 text-red-500 text-xs font-bold px-2.5 py-1 rounded-full">
+                    <span class="text-3xl font-black font-mono text-black bg-accent border-2 border-black px-3 py-1 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mr-1">${{ discountedPrice }}</span>
+                    <span class="text-base text-gray-500 line-through font-mono">${{ product.price.toFixed(2) }}</span>
+                    <span class="bg-black text-white text-xs font-mono font-bold px-2.5 py-1 border border-black rounded-none shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]">
                         -{{ product.discountPercentage }}%
                     </span>
                 </div>
 
                 <!-- Description -->
-                <p class="text-sm text-gray-600 leading-relaxed">{{ product.description }}</p>
+                <p class="text-sm font-medium text-black leading-relaxed">{{ product.description }}</p>
 
                 <!-- Availability -->
                 <div class="flex items-center gap-2 text-sm">
-                    <span :class="product.availabilityStatus === 'In Stock' ? 'bg-emerald-400' : 'bg-red-400'"
-                        class="w-2.5 h-2.5 rounded-full"></span>
-                    <span>{{ product.availabilityStatus }}</span>
-                    <span class="text-gray-400">({{ product.stock }} left)</span>
+                    <span :class="product.availabilityStatus === 'In Stock' ? 'bg-accent' : 'bg-red-500'"
+                        class="w-2.5 h-2.5 border border-black shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]"></span>
+                    <span class="font-mono text-sm font-bold text-black">{{ product.availabilityStatus }}</span>
+                    <span class="text-xs font-mono text-gray-500">({{ product.stock }} left)</span>
                 </div>
 
                 <!-- Quantity -->
                 <div class="flex items-center gap-3 flex-wrap">
-                    <span class="text-sm font-medium">Quantity</span>
-                    <div class="flex items-center border border-gray-200 rounded-lg overflow-hidden">
+                    <span class="text-xs font-mono font-bold uppercase text-black">Quantity</span>
+                    <div class="flex items-center border-2 border-black bg-white rounded-none overflow-hidden">
                         <button @click="decrementQty"
-                            class="w-9 h-9 bg-gray-50 hover:bg-gray-100 text-lg transition flex items-center justify-center">−</button>
+                            class="w-9 h-9 bg-white hover:bg-accent border-r-2 border-black text-lg font-bold transition flex items-center justify-center cursor-pointer">−</button>
                         <input v-model.number="quantity" type="number" min="1" :max="product.stock"
-                            class="w-12 h-9 text-center text-sm border-x border-gray-200 outline-none" />
+                            class="w-12 h-9 text-center text-sm font-mono font-bold text-black outline-none" />
                         <button @click="incrementQty" :disabled="quantity >= product.stock"
-                            class="w-9 h-9 bg-gray-50 hover:bg-gray-100 text-lg transition flex items-center justify-center">+</button>
+                            class="w-9 h-9 bg-white hover:bg-accent border-l-2 border-black text-lg font-bold transition flex items-center justify-center cursor-pointer">+</button>
                     </div>
-                    <span class="text-xs text-gray-400">Min. order: {{ product.minimumOrderQuantity }}</span>
+                    <span class="text-xs font-mono text-gray-500">Min. order: {{ product.minimumOrderQuantity }}</span>
                 </div>
 
                 <!-- Actions -->
-                <div class="flex gap-3">
+                <div class="flex gap-3 mt-4">
                     <button @click="addToCart"
-                        class="flex-1 py-3 rounded-xl bg-gray-900 text-white font-semibold text-sm hover:bg-gray-700 active:scale-95 transition">Add
+                        class="flex-1 py-3 border-2 border-black bg-black text-white hover:bg-accent hover:text-black font-black uppercase text-sm rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer">Add
                         to Cart</button>
                     <button @click="buyNow"
-                        class="flex-1 py-3 rounded-xl bg-red-500 text-white font-semibold text-sm hover:bg-red-600 active:scale-95 transition">Buy
+                        class="flex-1 py-3 border-2 border-black bg-accent text-black hover:bg-black hover:text-white font-black uppercase text-sm rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer">Buy
                         Now</button>
                 </div>
 
                 <!-- Tags -->
-                <div class="flex gap-2 flex-wrap pt-1">
+                <div class="flex gap-2 flex-wrap pt-3 border-t border-dashed border-black mt-2">
                     <span v-for="tag in tags" :key="tag"
-                        class="text-xs text-gray-400 bg-gray-100 rounded-full px-3 py-1">#{{ tag }}</span>
+                        class="text-xs font-mono text-black border border-black bg-accent px-2.5 py-1 rounded-none shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]">#{{ tag }}</span>
                 </div>
 
             </div>
         </div>
 
         <!-- Details Panel -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8">
 
-            <div class="bg-white rounded-2xl shadow-sm p-6">
-                <h3 class="text-sm font-bold mb-4">Product Details</h3>
+            <div class="bg-white border-2 border-black rounded-none p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-black">
+                <h3 class="text-base font-black uppercase mb-4 font-display">Product Details</h3>
                 <ul class="flex flex-col gap-3">
-                    <li class="flex justify-between text-sm">
-                        <span class="text-gray-400">Weight</span>
-                        <span class="font-medium">{{ product.weight }}g</span>
+                    <li class="flex justify-between items-center text-sm">
+                        <span class="text-gray-600 font-mono text-xs uppercase tracking-wider">Weight</span>
+                        <span class="font-bold font-mono text-sm">{{ product.weight }}g</span>
                     </li>
-                    <li class="flex justify-between text-sm">
-                        <span class="text-gray-400">Dimensions</span>
-                        <span class="font-medium text-right">{{ product.dimensions.width }} × {{
+                    <li class="flex justify-between items-center text-sm">
+                        <span class="text-gray-600 font-mono text-xs uppercase tracking-wider">Dimensions</span>
+                        <span class="font-bold font-mono text-sm text-right">{{ product.dimensions.width }} × {{
                             product.dimensions.height }} × {{ product.dimensions.depth }} cm</span>
                     </li>
-                    <li class="flex justify-between text-sm">
-                        <span class="text-gray-400">Barcode</span>
-                        <span class="font-medium">{{ product.meta.barcode }}</span>
+                    <li class="flex justify-between items-center text-sm">
+                        <span class="text-gray-600 font-mono text-xs uppercase tracking-wider">Barcode</span>
+                        <span class="font-bold font-mono text-sm">{{ product.meta.barcode }}</span>
                     </li>
                 </ul>
             </div>
 
-            <div class="bg-white rounded-2xl shadow-sm p-6">
-                <h3 class="text-sm font-bold mb-4">Shipping & Returns</h3>
+            <div class="bg-white border-2 border-black rounded-none p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-black">
+                <h3 class="text-base font-black uppercase mb-4 font-display">Shipping & Returns</h3>
                 <ul class="flex flex-col gap-3">
-                    <li class="flex justify-between text-sm">
-                        <span class="text-gray-400">Shipping</span>
-                        <span class="font-medium text-right">{{ product.shippingInformation }}</span>
+                    <li class="flex justify-between items-center text-sm">
+                        <span class="text-gray-600 font-mono text-xs uppercase tracking-wider">Shipping</span>
+                        <span class="font-bold font-mono text-sm text-right">{{ product.shippingInformation }}</span>
                     </li>
-                    <li class="flex justify-between text-sm">
-                        <span class="text-gray-400">Warranty</span>
-                        <span class="font-medium">{{ product.warrantyInformation }}</span>
+                    <li class="flex justify-between items-center text-sm">
+                        <span class="text-gray-600 font-mono text-xs uppercase tracking-wider">Warranty</span>
+                        <span class="font-bold font-mono text-sm">{{ product.warrantyInformation }}</span>
                     </li>
-                    <li class="flex justify-between text-sm">
-                        <span class="text-gray-400">Returns</span>
-                        <span class="font-medium">{{ product.returnPolicy }}</span>
+                    <li class="flex justify-between items-center text-sm">
+                        <span class="text-gray-600 font-mono text-xs uppercase tracking-wider">Returns</span>
+                        <span class="font-bold font-mono text-sm">{{ product.returnPolicy }}</span>
                     </li>
                 </ul>
             </div>
@@ -181,27 +181,27 @@
         </div>
 
         <!-- Reviews -->
-        <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mt-5">
-            <h2 class="text-lg font-bold mb-6">Customer Reviews</h2>
+        <div class="bg-white border-2 border-black rounded-none p-6 md:p-8 mt-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-black">
+            <h2 class="text-xl font-black uppercase mb-6 font-display">Customer Reviews</h2>
             <div class="flex flex-col gap-5">
                 <div v-for="(review, index) in reviews" :key="index"
-                    :class="index < reviews.length - 1 ? 'border-b border-gray-100 pb-5' : ''">
-                    <div class="flex items-center gap-3 mb-2">
+                    :class="index < reviews.length - 1 ? 'border-b-2 border-dashed border-black pb-5' : ''">
+                    <div class="flex items-center gap-3 mb-3">
                         <div
-                            class="w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center font-bold text-base flex-shrink-0">
+                            class="w-10 h-10 rounded-none border-2 border-black bg-accent text-black flex items-center justify-center font-black text-base flex-shrink-0 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                             {{ review.reviewerName.charAt(0) }}
                         </div>
                         <div class="flex-1">
-                            <p class="text-sm font-semibold">{{ review.reviewerName }}</p>
-                            <p class="text-xs text-gray-400">{{ formatDate(review.date) }}</p>
+                            <p class="text-sm font-black text-black uppercase">{{ review.reviewerName }}</p>
+                            <p class="text-xs font-mono text-gray-500">{{ formatDate(review.date) }}</p>
                         </div>
                         <div class="flex">
                             <span v-for="n in 5" :key="n"
-                                :class="n <= review.rating ? 'text-amber-400' : 'text-gray-200'"
+                                :class="n <= review.rating ? 'text-black' : 'text-gray-200'"
                                 class="text-sm">★</span>
                         </div>
                     </div>
-                    <p class="text-sm text-gray-600 leading-relaxed">{{ review.comment }}</p>
+                    <p class="text-sm font-medium text-black leading-relaxed">{{ review.comment }}</p>
                 </div>
             </div>
         </div>

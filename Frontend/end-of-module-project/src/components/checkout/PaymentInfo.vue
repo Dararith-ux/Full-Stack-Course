@@ -1,61 +1,61 @@
 <template>
-  <div class="max-w-2xl mx-auto p-6 bg-white rounded-xl shadow">
-    <h2 class="text-2xl font-bold mb-6">Payment Information</h2>
+  <div class="max-w-2xl mx-auto p-6 bg-white border-4 border-black rounded-none shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] text-black">
+    <h2 class="text-2xl font-black uppercase text-black font-display mb-6">Payment Information</h2>
 
     <form class="space-y-4">
       <div>
-        <label class="block mb-1 font-medium">Card Number</label>
+        <label class="block mb-1.5 text-xs font-mono font-bold uppercase text-black">Card Number</label>
         <input
           v-model="payment.cardNumber"
           type="text"
           maxlength="16"
-          class="w-full border rounded-lg px-4 py-2"
+          class="w-full border-2 border-black rounded-none bg-white text-black px-4 py-2 text-sm font-mono focus:outline-none focus:bg-accent/10"
           placeholder="1234567812345678"
         />
-        <p v-if="errors.cardNumber" class="text-red-500 text-sm">
+        <p v-if="errors.cardNumber" class="text-red-600 text-xs font-mono font-bold mt-1">
           {{ errors.cardNumber }}
         </p>
       </div>
 
       <div class="grid grid-cols-2 gap-4">
         <div>
-          <label class="block mb-1 font-medium">Expiry Date</label>
+          <label class="block mb-1.5 text-xs font-mono font-bold uppercase text-black">Expiry Date</label>
           <input
             v-model="payment.expiryDate"
             type="text"
             maxlength="5"
-            class="w-full border rounded-lg px-4 py-2"
+            class="w-full border-2 border-black rounded-none bg-white text-black px-4 py-2 text-sm font-mono focus:outline-none focus:bg-accent/10"
             placeholder="MM/YY"
           />
-          <p v-if="errors.expiryDate" class="text-red-500 text-sm">
+          <p v-if="errors.expiryDate" class="text-red-600 text-xs font-mono font-bold mt-1">
             {{ errors.expiryDate }}
           </p>
         </div>
 
         <div>
-          <label class="block mb-1 font-medium">CVV</label>
+          <label class="block mb-1.5 text-xs font-mono font-bold uppercase text-black">CVV</label>
           <input
             v-model="payment.cvv"
             type="password"
             maxlength="3"
-            class="w-full border rounded-lg px-4 py-2"
+            class="w-full border-2 border-black rounded-none bg-white text-black px-4 py-2 text-sm font-mono focus:outline-none focus:bg-accent/10"
             placeholder="123"
           />
-          <p v-if="errors.cvv" class="text-red-500 text-sm">
+          <p v-if="errors.cvv" class="text-red-600 text-xs font-mono font-bold mt-1">
             {{ errors.cvv }}
           </p>
         </div>
       </div>
 
       <div>
-        <label class="block mb-1 font-medium">Cardholder Name</label>
+        <label class="block mb-1.5 text-xs font-mono font-bold uppercase text-black">Cardholder Name</label>
         <input
           v-model="payment.cardholderName"
           type="text"
-          class="w-full border rounded-lg px-4 py-2"
+          class="w-full border-2 border-black rounded-none bg-white text-black px-4 py-2 text-sm font-mono focus:outline-none focus:bg-accent/10"
           placeholder="Enter cardholder name"
         />
-        <p v-if="errors.cardholderName" class="text-red-500 text-sm">
+        <p v-if="errors.cardholderName" class="text-red-600 text-xs font-mono font-bold mt-1">
           {{ errors.cardholderName }}
         </p>
       </div>
@@ -64,7 +64,7 @@
         <button
           type="button"
           @click="emit('previous')"
-          class="border border-gray-300 text-gray-700 px-6 py-2 rounded-lg"
+          class="border-2 border-black bg-white text-black font-black uppercase px-6 py-2.5 rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer"
         >
           Previous
         </button>
@@ -72,7 +72,7 @@
         <button
           type="button"
           @click="handleNext"
-          class="bg-indigo-600 text-white px-6 py-2 rounded-lg"
+          class="border-2 border-black bg-black text-white hover:bg-accent hover:text-black font-black uppercase px-6 py-2.5 rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer"
         >
           Next
         </button>
