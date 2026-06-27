@@ -5,6 +5,7 @@ export const useProductsStore = defineStore('products', {
         products: [],
         loading: false,
         error: null,
+        inputSearchRef : null,
         filter: {
             category: 'all',
             search: '',

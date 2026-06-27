@@ -24,7 +24,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
                     </svg>
-                    <input v-model="productsStore.filter.search" type="text" placeholder="Search products..."
+                    <input ref="inputSearchRef" v-model="productsStore.filter.search" type="text" placeholder="Search products..."
                         class="w-full pl-10 pr-4 py-2.5 text-sm border-2 border-black rounded-none bg-white text-black font-mono placeholder-gray-500 focus:outline-none focus:bg-accent/10 transition-all" />
                 </div>
                 <select v-model="productsStore.filter.sortBy"
@@ -95,5 +95,8 @@ export default {
             categories: ['All', 'Beauty', 'Fragrances', 'Groceries', 'Furniture']
         }
     },
+    mounted() {
+        this.productsStore.inputSearchRef?.focus()
+    }
 }
 </script>
