@@ -4,6 +4,7 @@ import { useProductsStore } from '@/stores/products'
 import NavBar from '@/components/common/NavBar.vue'
 import CartView from './components/cart/CartView.vue'
 import { useCartStore } from '@/stores/cart'
+
 const productsStore = useProductsStore()
 const cartStore = useCartStore()
 
