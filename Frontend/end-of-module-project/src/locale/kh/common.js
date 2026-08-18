@@ -5,6 +5,9 @@ export default {
     yourOrder: 'ការបញ្ជាទិញរបស់អ្នក',
     signin: 'ចូលគណនី'
   },
+  global:{
+    back: 'ថយក្រោយ'
+  },
   hero: {
     badge: 'រដូវកាលថ្មី ឆ្នាំ ២០២៦',
 
@@ -32,6 +35,18 @@ export default {
     summerEssentials: 'បញ្ចុះតម្លៃរហូតដល់ ៤០%',
 
     checkoutCode: 'ប្រើកូដ',
-    payment: 'នៅពេលទូទាត់ប្រាក់'
+    payment: 'នៅពេលទូទាត់ប្រាក់',
+    shopTheSale: 'ទិញឥឡូវនេះ'
+  },
+  productList:{
+    allProduct: 'ទំនិញទាំងអស់',
+    search: 'ស្វែងរកទំនិញ...',
+    category: {
+      all: 'ទាំងអស់',
+      beauty: 'គ្រឿងសម្អាង',
+      fragrances: 'ទឹកអប់',
+      groceries: 'អាហារ',
+      furniture: 'គ្រឿងសង្ហារឹម'
+    }
   }
 };

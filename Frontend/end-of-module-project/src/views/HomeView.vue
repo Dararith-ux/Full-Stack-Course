@@ -80,8 +80,8 @@
                             class="font-mono bg-white px-2 py-1 border border-black text-black font-extrabold shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">SUMMER40</span> {{ t('common.promo.payment') }}</p>
                 </div>
                 <button
-                    class="flex-shrink-0 bg-black text-white hover:bg-white hover:text-black font-black uppercase tracking-wider px-8 py-4 border-2 border-black rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-100 ease-in-out cursor-pointer">Shop
-                    the Sale</button>
+                @click="$router.push('/products')"
+                    class="flex-shrink-0 bg-black text-white hover:bg-white hover:text-black font-black uppercase tracking-wider px-8 py-4 border-2 border-black rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-100 ease-in-out cursor-pointer">{{ t('common.promo.shopTheSale') }}</button>
             </div>
         </div>
 

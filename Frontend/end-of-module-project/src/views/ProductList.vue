@@ -11,9 +11,10 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                         </svg>
                     </span>
-                    Back
+                    {{ t('common.global.back') }}
                 </button>
-                <h1 class="text-3xl font-black text-black uppercase tracking-tight font-display">All Products</h1>
+                <h1 class="text-3xl font-black text-black uppercase tracking-tight font-display">{{
+                    t('common.productList.allProduct') }}</h1>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-3 mb-4">
@@ -24,7 +25,8 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
                     </svg>
-                    <input ref="inputSearchRef" v-model="productsStore.filter.search" type="text" placeholder="Search products..."
+                    <input ref="inputSearchRef" v-model="productsStore.filter.search" type="text"
+                        :placeholder="t('common.productList.search')"
                         class="w-full pl-10 pr-4 py-2.5 text-sm border-2 border-black rounded-none bg-white text-black font-mono placeholder-gray-500 focus:outline-none focus:bg-accent/10 transition-all" />
                 </div>
                 <select v-model="productsStore.filter.sortBy"
@@ -37,14 +39,14 @@
             </div>
 
             <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-8 scrollbar-hide">
-                <button v-for="(category, index) in categories" :key="index"
-                    @click="productsStore.filter.category = category.toLowerCase()" :class="[
+                <button v-for="category in categories" :key="category.value"
+                    @click="productsStore.filter.category = category.value" :class="[
                         'flex-shrink-0 text-xs font-mono uppercase tracking-wider px-4 py-2 rounded-none border-2 border-black transition-all cursor-pointer',
-                        productsStore.filter.category === category.toLowerCase()
+                        productsStore.filter.category === category.value
                             ? 'bg-accent text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold'
                             : 'text-black bg-white hover:bg-accent/30'
                     ]">
-                    {{ category }}
+                    {{ $t(category.label) }}
                 </button>
             </div>
 
@@ -83,16 +85,24 @@
 <script>
 import { useProductsStore } from '@/stores/products'
 import ProductCard from '@/components/product/ProductCard.vue';
+import { useI18n } from 'vue-i18n';
 export default {
     name: 'ProductList',
     components: { ProductCard },
     setup() {
         const productsStore = useProductsStore()
-        return { productsStore }
+        const { t, locale } = useI18n()
+        return { productsStore, t, locale }
     },
     data() {
         return {
-            categories: ['All', 'Beauty', 'Fragrances', 'Groceries', 'Furniture']
+            categories: [
+                { value: 'all', label: 'common.productList.category.all' },
+                { value: 'beauty', label: 'common.productList.category.beauty' },
+                { value: 'fragrances', label: 'common.productList.category.fragrances' },
+                { value: 'groceries', label: 'common.productList.category.groceries' },
+                { value: 'furniture', label: 'common.productList.category.furniture' }
+            ]
         }
     },
     mounted() {

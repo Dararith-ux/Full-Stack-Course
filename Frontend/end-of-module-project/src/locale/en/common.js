@@ -5,6 +5,9 @@ export default {
     yourOrder: 'Your Orders',
     signin: 'Sign In'
   },
+  global:{
+    back: 'back'
+  },
   hero: {
     badge: 'New Season 2026',
 
@@ -30,6 +33,18 @@ export default {
     limitedTimeOffer: 'Limited Time Offer',
     summerEssentials: 'Up to 40% Off',
     checkoutCode: 'Use code',
-    payment: 'at payment'
+    payment: 'at payment',
+    shopTheSale: 'Shop the sale'
+  },
+  productList:{
+    allProduct: 'All Products',
+    search: 'Search products...',
+    category: {
+      all: 'all',
+      beauty: 'beauty',
+      fragrances: 'fragrances',
+      groceries: 'groceries',
+      furniture: 'furniture'
+    }
   }
 };
