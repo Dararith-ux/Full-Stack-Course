@@ -21,5 +21,15 @@ export default {
       shopNow: 'Shop Now',
       lookbook: 'View Lookbook'
     }
+  },
+  products: {
+    featuredProduct: 'Featured Products',
+    viewAllProducts: 'View All',
+  },
+  promo: {
+    limitedTimeOffer: 'Limited Time Offer',
+    summerEssentials: 'Up to 40% Off',
+    checkoutCode: 'Use code',
+    payment: 'at payment'
   }
 };

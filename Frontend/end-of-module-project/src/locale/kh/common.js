@@ -21,5 +21,17 @@ export default {
       shopNow: 'ទិញឥឡូវនេះ',
       lookbook: 'មើល Lookbook'
     }
+  },
+  products: {
+    featuredProduct: 'ទំនិញពេញនិយម',
+    viewAllProducts: 'មើលទំនិញទាំងអស់',
+  },
+  promo: {
+    limitedTimeOffer: 'ការផ្តល់ជូនមានកំណត់',
+
+    summerEssentials: 'បញ្ចុះតម្លៃរហូតដល់ ៤០%',
+
+    checkoutCode: 'ប្រើកូដ',
+    payment: 'នៅពេលទូទាត់ប្រាក់'
   }
 };

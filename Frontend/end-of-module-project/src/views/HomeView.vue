@@ -14,7 +14,7 @@
                             class="bg-accent px-2 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"> {{t('common.hero.title.highlight')}}</span>
                          {{t('common.hero.title.line2')}}
                     </h1>
-                    <p class="text-black text-lg mb-8 max-w-md font-medium border-l-4 border-black pl-4">Discover
+                    <p class="text-black text-lg mb-8 max-w-md font-medium border-l-4 border-black pl-4">
                          {{t('common.hero.description')}}</p>
                     <div class="flex items-center gap-4">
                         <button
@@ -36,10 +36,9 @@
         <!-- Featured Products -->
         <div class="max-w-7xl mx-auto px-6 py-16">
             <div class="flex items-end justify-between mb-10">
-                <h2 class="text-3xl font-black text-black uppercase tracking-tight font-display">Featured Products</h2>
+                <h2 class="text-3xl font-black text-black uppercase tracking-tight font-display">{{t('common.products.featuredProduct')}}</h2>
                 <router-link to="/products"
-                    class="text-sm font-bold uppercase tracking-wider text-black bg-white border-2 border-black px-4 py-2 hover:bg-accent hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">View
-                    all →</router-link>
+                    class="text-sm font-bold uppercase tracking-wider text-black bg-white border-2 border-black px-4 py-2 hover:bg-accent hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">{{t('common.products.viewAllProducts')}}→</router-link>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div v-for="product in products.slice(0, 4)" :key="product.id"
@@ -71,15 +70,14 @@
             class="mx-6 mb-16 rounded-none bg-accent border-4 border-black px-10 py-14 max-w-7xl md:mx-auto shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] text-black">
             <div class="flex flex-col md:flex-row items-center justify-between gap-8">
                 <div>
-                    <p class="text-black text-xs font-mono font-black uppercase tracking-widest mb-2">Limited Time Offer
+                    <p class="text-black text-xs font-mono font-black uppercase tracking-widest mb-2">
+                        {{t('common.promo.limitedTimeOffer')}}
                     </p>
-                    <h2 class="text-3xl md:text-5xl font-black text-black mb-3 uppercase tracking-tighter font-display">
-                        Up to 40% Off<br />Summer Essentials
+                    <h2 class="text-3xl md:text-5xl font-black text-black mb-3 uppercase tracking-tighter font-display ">
+                        {{ t('common.promo.summerEssentials') }}<br/>Summer Essentials
                     </h2>
-                    <p class="text-black text-sm font-medium">Use code <span
-                            class="font-mono bg-white px-2 py-1 border border-black text-black font-extrabold shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">SUMMER40</span>
-                        at
-                        checkout</p>
+                    <p class="text-black text-sm font-medium">{{ t('common.promo.checkoutCode') }}<span
+                            class="font-mono bg-white px-2 py-1 border border-black text-black font-extrabold shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">SUMMER40</span> {{ t('common.promo.payment') }}</p>
                 </div>
                 <button
                     class="flex-shrink-0 bg-black text-white hover:bg-white hover:text-black font-black uppercase tracking-wider px-8 py-4 border-2 border-black rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-100 ease-in-out cursor-pointer">Shop
