@@ -8,9 +8,9 @@
 
     <div class="min-w-0 flex-1">
       <h3 class="line-clamp-2 text-sm font-black uppercase text-black font-display">{{ item.title }}</h3>
-      <p class="mt-1 text-xs text-gray-500 font-mono">${{ item.price.toFixed(2) }} each</p>
+      <p class="mt-1 text-xs text-gray-500 font-mono">${{ item.price.toFixed(2) }} {{ t('common.yourCart.orderInfo.each') }}</p>
       <p class="mt-1.5 text-sm font-bold text-black font-mono bg-accent/40 border border-black px-1.5 py-0.5 inline-block">
-        Total: ${{ (item.price * item.quantity).toFixed(2) }}
+        {{ t('common.yourCart.orderInfo.total') }}: ${{ (item.price * item.quantity).toFixed(2) }}
       </p>
     </div>
 
@@ -39,7 +39,7 @@
       </div>
 
       <button @click="cartStore.removeFromCart(item.id)" class="text-xs font-mono font-bold uppercase text-black hover:text-red-500 transition-colors cursor-pointer">
-        Remove
+        {{ t('common.yourCart.orderInfo.remove') }}
       </button>
     </div>
   </li>
@@ -47,7 +47,7 @@
 
 <script>
 import { useCartStore } from '@/stores/cart'
-
+import {useI18n} from 'vue-i18n'
 export default {
   name: 'CartItem',
   props: {
@@ -57,8 +57,9 @@ export default {
     }
   },
   setup() {
+    const { t } = useI18n()
     const cartStore = useCartStore()
-    return { cartStore }
+    return { cartStore ,t}
   },
   methods: {
     changeQuantity(quantity) {

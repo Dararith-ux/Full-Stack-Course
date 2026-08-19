@@ -48,5 +48,85 @@ export default {
       groceries: 'អាហារ',
       furniture: 'គ្រឿងសង្ហារឹម'
     }
+  },
+  productDetail: {
+    breadCrumps:{
+      home: 'ទំព័រដើម',
+      beauty: 'គ្រឿងសម្អាង',
+      fragrances: 'ទឹកអប់',
+      groceries: 'អាហារ',
+      furniture: 'គ្រឿងសង្ហារឹម'
+    },
+    detail:{
+      review: 'ការវាយតម្លៃ',
+      instock: 'នៅក្នុងស្តុក',
+      outofstock: 'អស់ពីស្តុក',
+      quantity: 'ចំនួន',
+      addtocart: 'បន្ថែមទៅក្នុងកន្រ្តក',
+      buyNow: 'ទិញឥឡូវនេះ'
+    },
+    productInfo: {
+      productdetail: 'ពិពណ៌នាផលិតផល',
+      weight: 'ទំងន់',
+      dimensions: 'ទំហំ',
+      barcode: 'លេខបារកូដ',
+    },
+    shipping:{
+      shippingandreturn: 'ការដឹកជញ្ជូន និងការតផ្ញើត្រឡប់',
+      shipping: 'ការដឹកជញ្ជូន',
+      return: 'ការផ្ញើត្រឡប់',
+      warranty: 'ការធានា',
+    },
+    customerReview:{
+      review: 'ការវាយតម្លៃរបស់អតិថិជន'
+    }
+  },
+  yourOrder: {
+    orderHistory: {
+      history: 'ប្រវត្តិការបញ្ជាទិញ',
+      yourOrders: 'ការបញ្ជាទិញរបស់អ្នក',
+      title: 'ទំនិញដែលអ្នកបានបញ្ជាទិញរួចហើយត្រូវបានរក្សាទុកនៅទីនេះ។',
+      continueShopping: 'បន្តទិញទំនិញ',
+    },
+    status:{
+      pending : 'កំពុងរង់ចាំ',
+      delivered : 'បានដឹកជញ្ជូន',
+      completed : 'បានបញ្ចប់'
+    },
+    date: {
+      placeOn: 'បានបញ្ជាទិញនៅថ្ងៃទី',
+      by: 'ដោយ'
+    },
+    total: 'សរុប',
+    updateStatus: 'កែប្រែស្ថានភាពទំនិញ',
+    item: 'ប្រភេទ',
+    orderedProduct:{
+      quantity: 'ចំនួន',
+      unitPrice: 'តម្លៃក្នុង១ទំនិញ',
+    },
+    shippingInfo: {
+      shippingDetail: 'ព័ត៌មានលម្អិតការដឹកជញ្ជូន',
+      subTotal: 'តម្លៃសរុបនៃទំនិញទាំងអស់',
+      shippingFee: 'ថ្លៃដឹកជញ្ជូន',
+      tax: 'ពន្ធ',
+      total: 'តម្លៃដែលត្រូវបង់សរុប',
+    }
+  },
+  yourCart: {
+    yourCart: 'កន្រ្តករបស់អ្នក',
+    items: 'ទំនិញ',
+    orderInfo:{
+      each: 'មួយ',
+      total: 'សរុប',
+      remove: 'លុបចោល',
+    },
+    checkoutInfo: {
+      subtotal: 'តម្លៃសរុបនៃទំនិញទាំងអស់',
+      vat: 'ពន្ធ',
+      shipping: 'ថ្លៃដឹកជញ្ជូន',
+      total: 'តម្លៃដែលត្រូវបង់សរុប',
+      checkOut: 'ដាក់បញ្ជាទិញ',
+      continueShopping: 'បន្តទិញទំនិញ',
+    }
   }
 };

@@ -7,8 +7,8 @@
     >
       <div class="flex items-center justify-between border-b-4 border-black px-6 py-5 bg-white">
         <div>
-          <h2 class="text-xl font-black uppercase text-black font-display">Your cart</h2>
-          <p class="text-xs font-mono text-gray-500">{{ cartStore.itemCount }} item{{ cartStore.itemCount === 1 ? '' : 's' }}</p>
+          <h2 class="text-xl font-black uppercase text-black font-display">{{ t('common.yourCart.yourCart') }}</h2>
+          <p class="text-xs font-mono text-gray-500">{{ cartStore.itemCount }} {{ t('common.yourCart.items') }}</p>
         </div>
 
         <button @click="closeCart" class="text-3xl leading-none text-black font-bold hover:text-red-500 transition-colors cursor-pointer">
@@ -52,22 +52,22 @@
         <div class="border-t-4 border-black px-6 py-5 bg-white">
           <dl class="space-y-3 text-sm text-black font-medium">
             <div class="flex justify-between items-center">
-              <dt class="font-mono text-xs uppercase tracking-wider text-gray-600">Subtotal</dt>
+              <dt class="font-mono text-xs uppercase tracking-wider text-gray-600">{{ t('common.yourCart.checkoutInfo.subtotal') }}</dt>
               <dd class="font-bold font-mono text-black">${{ cartStore.subTotal.toFixed(2) }}</dd>
             </div>
 
             <div class="flex justify-between items-center">
-              <dt class="font-mono text-xs uppercase tracking-wider text-gray-600">VAT</dt>
+              <dt class="font-mono text-xs uppercase tracking-wider text-gray-600">{{ t('common.yourCart.checkoutInfo.vat') }}</dt>
               <dd class="font-bold font-mono text-black">${{ cartStore.tax.toFixed(2) }}</dd>
             </div>
 
             <div class="flex justify-between items-center">
-              <dt class="font-mono text-xs uppercase tracking-wider text-gray-600">Shipping</dt>
+              <dt class="font-mono text-xs uppercase tracking-wider text-gray-600">{{ t('common.yourCart.checkoutInfo.shipping') }}</dt>
               <dd class="font-bold font-mono text-black">${{ cartStore.shipping.toFixed(2) }}</dd>
             </div>
 
             <div class="flex justify-between items-center border-t-2 border-black pt-3 text-base font-black uppercase text-black font-display">
-              <dt>Total</dt>
+              <dt>{{ t('common.yourCart.checkoutInfo.total') }}</dt>
               <dd class="font-mono text-lg font-black text-black bg-accent px-2 py-0.5 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">${{ cartStore.total.toFixed(2) }}</dd>
             </div>
           </dl>
@@ -76,11 +76,11 @@
             @click="$router.push('/checkout'); closeCart();"
             class="mt-5 w-full border-2 border-black bg-accent text-black hover:bg-black hover:text-white font-black uppercase tracking-wider px-5 py-3 text-sm rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer"
           >
-            Checkout
+            {{ t('common.yourCart.checkoutInfo.checkOut') }}
           </button>
 
           <button @click="$router.push('/products'); closeCart();" class="mt-4 w-full text-center text-xs font-mono font-bold uppercase tracking-wider text-black hover:underline cursor-pointer block">
-            Continue shopping
+            {{ t('common.yourCart.checkoutInfo.continueShopping') }}
           </button>
         </div>
       </template>
@@ -91,7 +91,7 @@
 <script>
 import { useCartStore } from '@/stores/cart'
 import CartItem from './CartItem.vue'
-
+import { useI18n } from 'vue-i18n'
 export default {
   name: 'CartSummary',
 
@@ -101,7 +101,8 @@ export default {
 
   setup() {
     const cartStore = useCartStore()
-    return { cartStore }
+    const { t } = useI18n()
+    return { cartStore,t }
   },
   methods: {
     closeCart() {

@@ -17,13 +17,13 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                 </svg>
             </span>
-            Back
+            {{ t('common.global.back') }}
         </button>
         <!-- Breadcrumb -->
         <nav class="text-xs font-mono uppercase tracking-wider text-black my-6 flex items-center gap-1">
-            <span>Home</span>
+            <span>{{ t('common.productDetail.breadCrumps.home') }}</span>
             <span class="mx-1">/</span>
-            <span>{{ product.category }}</span>
+            <span>{{ t(`common.productDetail.breadCrumps.${product.category}`)  }}</span>
             <span class="mx-1">/</span>
             <span class="font-extrabold bg-accent border border-black px-1.5 py-0.5 shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]">{{ product.title }}</span>
         </nav>
@@ -82,7 +82,7 @@
                             class="text-lg">★</span>
                     </div>
                     <span class="font-mono text-sm font-bold text-black">{{ product.rating }}</span>
-                    <span class="text-xs font-mono text-gray-500">({{ reviews.length }} reviews)</span>
+                    <span class="text-xs font-mono text-gray-500">({{ reviews.length }} {{ t('common.productDetail.detail.review') }})</span>
                 </div>
 
                 <!-- Price -->
@@ -101,13 +101,13 @@
                 <div class="flex items-center gap-2 text-sm">
                     <span :class="product.availabilityStatus === 'In Stock' ? 'bg-accent' : 'bg-red-500'"
                         class="w-2.5 h-2.5 border border-black shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]"></span>
-                    <span class="font-mono text-sm font-bold text-black">{{ product.availabilityStatus }}</span>
+                    <span class="font-mono text-sm font-bold text-black">{{ t(`common.productDetail.detail.${product.availabilityStatus.trim().toLowerCase().replace(/\s+/g, '')}`) }}</span>
                     <span class="text-xs font-mono text-gray-500">({{ product.stock }} left)</span>
                 </div>
 
                 <!-- Quantity -->
                 <div class="flex items-center gap-3 flex-wrap">
-                    <span class="text-xs font-mono font-bold uppercase text-black">Quantity</span>
+                    <span class="text-xs font-mono font-bold uppercase text-black">{{ t('common.productDetail.detail.quantity') }}</span>
                     <div class="flex items-center border-2 border-black bg-white rounded-none overflow-hidden">
                         <button @click="decrementQty"
                             class="w-9 h-9 bg-white hover:bg-accent border-r-2 border-black text-lg font-bold transition flex items-center justify-center cursor-pointer">−</button>
@@ -116,17 +116,14 @@
                         <button @click="incrementQty" :disabled="quantity >= product.stock"
                             class="w-9 h-9 bg-white hover:bg-accent border-l-2 border-black text-lg font-bold transition flex items-center justify-center cursor-pointer">+</button>
                     </div>
-                    <span class="text-xs font-mono text-gray-500">Min. order: {{ product.minimumOrderQuantity }}</span>
                 </div>
 
                 <!-- Actions -->
                 <div class="flex gap-3 mt-4">
                     <button @click="addToCart"
-                        class="flex-1 py-3 border-2 border-black bg-black text-white hover:bg-accent hover:text-black font-black uppercase text-sm rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer">Add
-                        to Cart</button>
+                        class="flex-1 py-3 border-2 border-black bg-black text-white hover:bg-accent hover:text-black font-black uppercase text-sm rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer">{{ t('common.productDetail.detail.addtocart') }}</button>
                     <button @click="buyNow"
-                        class="flex-1 py-3 border-2 border-black bg-accent text-black hover:bg-black hover:text-white font-black uppercase text-sm rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer">Buy
-                        Now</button>
+                        class="flex-1 py-3 border-2 border-black bg-accent text-black hover:bg-black hover:text-white font-black uppercase text-sm rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer">{{ t('common.productDetail.detail.buyNow') }}</button>
                 </div>
 
                 <!-- Tags -->
@@ -142,37 +139,37 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8">
 
             <div class="bg-white border-2 border-black rounded-none p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-black">
-                <h3 class="text-base font-black uppercase mb-4 font-display">Product Details</h3>
+                <h3 class="text-base font-black uppercase mb-4 font-display">{{ t('common.productDetail.productInfo.productdetail') }}</h3>
                 <ul class="flex flex-col gap-3">
                     <li class="flex justify-between items-center text-sm">
-                        <span class="text-gray-600 font-mono text-xs uppercase tracking-wider">Weight</span>
+                        <span class="text-gray-600 font-mono text-xs uppercase tracking-wider">{{ t('common.productDetail.productInfo.weight') }}</span>
                         <span class="font-bold font-mono text-sm">{{ product.weight }}g</span>
                     </li>
                     <li class="flex justify-between items-center text-sm">
-                        <span class="text-gray-600 font-mono text-xs uppercase tracking-wider">Dimensions</span>
+                        <span class="text-gray-600 font-mono text-xs uppercase tracking-wider">{{ t('common.productDetail.productInfo.dimensions') }}</span>
                         <span class="font-bold font-mono text-sm text-right">{{ product.dimensions.width }} × {{
                             product.dimensions.height }} × {{ product.dimensions.depth }} cm</span>
                     </li>
                     <li class="flex justify-between items-center text-sm">
-                        <span class="text-gray-600 font-mono text-xs uppercase tracking-wider">Barcode</span>
+                        <span class="text-gray-600 font-mono text-xs uppercase tracking-wider">{{ t('common.productDetail.productInfo.barcode') }}</span>
                         <span class="font-bold font-mono text-sm">{{ product.meta.barcode }}</span>
                     </li>
                 </ul>
             </div>
 
             <div class="bg-white border-2 border-black rounded-none p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-black">
-                <h3 class="text-base font-black uppercase mb-4 font-display">Shipping & Returns</h3>
+                <h3 class="text-base font-black uppercase mb-4 font-display">{{ t('common.productDetail.shipping.shippingandreturn') }}</h3>
                 <ul class="flex flex-col gap-3">
                     <li class="flex justify-between items-center text-sm">
-                        <span class="text-gray-600 font-mono text-xs uppercase tracking-wider">Shipping</span>
+                        <span class="text-gray-600 font-mono text-xs uppercase tracking-wider">{{ t('common.productDetail.shipping.shipping') }}</span>
                         <span class="font-bold font-mono text-sm text-right">{{ product.shippingInformation }}</span>
                     </li>
                     <li class="flex justify-between items-center text-sm">
-                        <span class="text-gray-600 font-mono text-xs uppercase tracking-wider">Warranty</span>
+                        <span class="text-gray-600 font-mono text-xs uppercase tracking-wider">{{ t('common.productDetail.shipping.warranty') }}</span>
                         <span class="font-bold font-mono text-sm">{{ product.warrantyInformation }}</span>
                     </li>
                     <li class="flex justify-between items-center text-sm">
-                        <span class="text-gray-600 font-mono text-xs uppercase tracking-wider">Returns</span>
+                        <span class="text-gray-600 font-mono text-xs uppercase tracking-wider">{{ t('common.productDetail.shipping.return') }}</span>
                         <span class="font-bold font-mono text-sm">{{ product.returnPolicy }}</span>
                     </li>
                 </ul>
@@ -182,7 +179,7 @@
 
         <!-- Reviews -->
         <div class="bg-white border-2 border-black rounded-none p-6 md:p-8 mt-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-black">
-            <h2 class="text-xl font-black uppercase mb-6 font-display">Customer Reviews</h2>
+            <h2 class="text-xl font-black uppercase mb-6 font-display">{{ t('common.productDetail.customerReview.review') }}</h2>
             <div class="flex flex-col gap-5">
                 <div v-for="(review, index) in reviews" :key="index"
                     :class="index < reviews.length - 1 ? 'border-b-2 border-dashed border-black pb-5' : ''">
@@ -211,6 +208,7 @@
 <script>
 import { useProductsStore } from '@/stores/products';
 import { useCartStore } from '@/stores/cart';
+import { useI18n } from 'vue-i18n';
 import ProductImgLoading from '@/components/loadingui/ProductImgLoading.vue';
 export default {
     name: "Product Detail",
@@ -224,7 +222,8 @@ export default {
     setup() {
         const productsStore = useProductsStore()
         const cartStore = useCartStore()
-        return { productsStore, cartStore }
+        const {t, locale} = useI18n()
+        return { productsStore, cartStore, t, locale }
     },
     async created() {
         if (!this.productsStore.products.length) {

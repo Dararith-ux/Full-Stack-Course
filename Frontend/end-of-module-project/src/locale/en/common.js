@@ -1,3 +1,5 @@
+import { remove } from "vue";
+
 export default {
   nav: {
     home: 'Home',
@@ -5,7 +7,7 @@ export default {
     yourOrder: 'Your Orders',
     signin: 'Sign In'
   },
-  global:{
+  global: {
     back: 'back'
   },
   hero: {
@@ -36,7 +38,7 @@ export default {
     payment: 'at payment',
     shopTheSale: 'Shop the sale'
   },
-  productList:{
+  productList: {
     allProduct: 'All Products',
     search: 'Search products...',
     category: {
@@ -45,6 +47,86 @@ export default {
       fragrances: 'fragrances',
       groceries: 'groceries',
       furniture: 'furniture'
+    }
+  },
+  productDetail: {
+    breadCrumps: {
+      home: 'Home',
+      beauty: 'Beauty',
+      fragrances: 'Fragrances',
+      groceries: 'Groceries',
+      furniture: 'Furniture'
+    },
+    detail: {
+      review: 'Review(s)',
+      instock: 'In Stock',
+      outofstock: 'Out of Stock',
+      quantity: 'Quantity',
+      addtocart: 'Add to Cart',
+      buyNow: 'Buy Now'
+    },
+    productInfo: {
+      productdetail: 'Product Detail',
+      weight: 'Weight',
+      dimensions: 'Dimensions',
+      barcode: 'Barcode',
+    },
+    shipping: {
+      shippingandreturn: 'Shipping & Return',
+      shipping: 'Shipping',
+      return: 'Return',
+      warranty: 'Warranty',
+    },
+    customerReview: {
+      review: 'Customer Review'
+    }
+  },
+  yourOrder: {
+    orderHistory: {
+      history: 'Order History',
+      yourOrders: 'Your Orders',
+      title: 'Product you already checked out are stored here.',
+      continueShopping: 'Continue Shopping',
+    },
+    status:{
+      pending: 'Pending',
+      delivered: 'Delivered',
+      completed: 'Completed'
+    },
+    date: {
+      placeOn: 'Place on',
+      by: 'by'
+    },
+    total: 'Total',
+    updateStatus: 'កែប្រែស្ថានភាពទំនិញ',
+    items: 'Item(s)',
+    orderedProduct:{
+      quantity: 'Quantity',
+      unitPrice: 'Unit Price',
+    },
+    shippingInfo: {
+      shippingDetail: 'Shipping Detail',
+      subTotal: 'Subtotal',
+      shippingFee: 'Shipping Fee',
+      tax: 'Tax',
+      total: 'Total',
+    }
+  },
+  yourCart: {
+    yourCart: 'Your Cart',
+    items: 'Item(s)',
+    orderInfo:{
+      each: 'Each',
+      total: 'Total',
+      remove: 'Remove',
+    },
+    checkoutInfo: {
+      subtotal: 'Subtotal',
+      vat: 'VAT',
+      shipping: 'Shipping',
+      total: 'Total',
+      checkOut: 'Checkout',
+      continueShopping: 'Continue Shopping',
     }
   }
 };

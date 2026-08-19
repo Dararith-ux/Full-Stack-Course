@@ -3,16 +3,16 @@
     <div class="mx-auto max-w-6xl px-4 py-10 lg:px-8">
       <div class="mb-10 flex flex-col gap-5 border-4 border-black bg-white px-6 py-7 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:flex-row sm:items-end sm:justify-between sm:px-8 text-black rounded-none">
         <div>
-          <p class="text-[10px] font-mono font-black uppercase tracking-[0.36em] text-gray-600">Order history</p>
-          <h1 class="mt-3 text-3xl font-black uppercase tracking-tight text-black sm:text-4xl font-display">Your orders</h1>
-          <p class="mt-3 max-w-2xl text-sm font-medium text-black">Products you already checked out are stored here.</p>
+          <p class="text-[10px] font-mono font-black uppercase tracking-[0.36em] text-gray-600">{{ t('common.yourOrder.orderHistory.history') }}</p>
+          <h1 class="mt-3 text-3xl font-black uppercase tracking-tight text-black sm:text-4xl font-display">{{ t('common.yourOrder.orderHistory.yourOrders') }}</h1>
+          <p class="mt-3 max-w-2xl text-sm font-medium text-black">{{ t('common.yourOrder.orderHistory.title') }}</p>
         </div>
 
         <router-link
           to="/products"
           class="inline-flex items-center justify-center border-2 border-black bg-black px-5 py-3 text-sm font-black uppercase tracking-wider text-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all rounded-none cursor-pointer"
         >
-          Continue shopping
+          {{ t('common.yourOrder.orderHistory.continueShopping') }}
         </router-link>
       </div>
 
@@ -48,28 +48,28 @@
                       statusClass(order.status)
                     ]"
                   >
-                    {{ order.status }}
+                    {{ t(`common.yourOrder.status.${order.status}`) }}
                   </span>
                 </div>
                 <p class="mt-2 text-xs font-mono text-gray-600">
-                  Placed on {{ formatDate(order.createdAt) }} by {{ order.shippingInfo.fullName }}
+                  {{  t(`common.yourOrder.date.placeOn`)}} {{ formatDate(order.createdAt) }} {{  t(`common.yourOrder.date.by`)}}  {{ order.shippingInfo.fullName }}
                 </p>
               </div>
 
               <div class="grid gap-3 text-sm text-black sm:grid-cols-2 lg:min-w-[320px] lg:text-right">
                 <div class="rounded-none border-2 border-black bg-white px-4 py-3 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] text-left">
-                  <p class="text-[10px] font-mono font-bold uppercase tracking-[0.24em] text-gray-500">Total</p>
+                  <p class="text-[10px] font-mono font-bold uppercase tracking-[0.24em] text-gray-500">{{ t('common.yourOrder.total') }}</p>
                   <p class="mt-1 text-lg font-black font-mono text-black">${{ Number(order.total).toFixed(2) }}</p>
                 </div>
                 <label class="block rounded-none border-2 border-black bg-white px-4 py-3 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] text-left">
-                  <span class="text-[10px] font-mono font-bold uppercase tracking-[0.24em] text-gray-500">Update status</span>
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-[0.24em] text-gray-500">{{ t('common.yourOrder.updateStatus') }}</span>
                   <select
                     :value="order.status"
                     @change="setOrderStatus(order.id, $event.target.value)"
                     class="mt-2 w-full border-2 border-black bg-accent px-3 py-2 text-sm font-mono font-bold text-black outline-none transition focus:bg-accent"
                   >
                     <option v-for="status in statuses" :key="status" :value="status">
-                      {{ capitalize(status) }}
+                      {{ t(`common.yourOrder.status.${status}`) }}
                     </option>
                   </select>
                 </label>
@@ -80,8 +80,8 @@
           <div class="grid gap-6 px-6 py-6 sm:px-7 lg:grid-cols-[minmax(0,1.2fr)_320px]">
             <div>
               <div class="mb-4 flex items-center justify-between">
-                <h3 class="text-[10px] font-mono font-bold uppercase tracking-[0.24em] text-gray-500">Products</h3>
-                <span class="border-2 border-black bg-accent px-3 py-1 text-xs font-mono font-bold text-black rounded-none shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]">{{ order.items.length }} items</span>
+                <h3 class="text-[10px] font-mono font-bold uppercase tracking-[0.24em] text-gray-500">{{ t('common.nav.products') }}</h3>
+                <span class="border-2 border-black bg-accent px-3 py-1 text-xs font-mono font-bold text-black rounded-none shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]">{{ order.items.length }} {{ t('common.yourOrder.item') }}</span>
               </div>
               <div class="space-y-3">
                 <div
@@ -97,8 +97,8 @@
                   <div class="min-w-0 flex-1">
                     <p class="truncate text-sm font-black uppercase text-black font-display">{{ item.title }}</p>
                     <div class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs font-mono text-gray-500">
-                      <p>Quantity: {{ item.quantity }}</p>
-                      <p>Unit price: ${{ Number(item.price).toFixed(2) }}</p>
+                      <p>{{ t('common.yourOrder.orderedProduct.quantity') }}: {{ item.quantity }}</p>
+                      <p>{{ t('common.yourOrder.orderedProduct.unitPrice') }}: ${{ Number(item.price).toFixed(2) }}</p>
                     </div>
                   </div>
 
@@ -108,7 +108,7 @@
             </div>
 
             <div class="rounded-none border-4 border-black bg-white p-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-black">
-              <h3 class="text-[10px] font-mono font-bold uppercase tracking-[0.24em] text-gray-500">Shipping details</h3>
+              <h3 class="text-[10px] font-mono font-bold uppercase tracking-[0.24em] text-gray-500">{{ t('common.yourOrder.shippingInfo.shippingDetail') }}</h3>
               <div class="mt-4 space-y-2 text-sm font-mono text-black font-medium">
                 <p class="font-bold uppercase text-black font-sans">{{ order.shippingInfo.fullName }}</p>
                 <p>{{ order.shippingInfo.address }}</p>
@@ -119,19 +119,19 @@
 
               <div class="mt-5 border-t-2 border-black pt-4 text-sm text-black font-medium">
                 <div class="flex justify-between items-center">
-                  <span class="font-mono text-xs uppercase tracking-wider text-gray-600">Subtotal</span>
+                  <span class="font-mono text-xs uppercase tracking-wider text-gray-600">{{ t('common.yourOrder.shippingInfo.subTotal') }}</span>
                   <span class="font-bold font-mono text-black">${{ Number(order.subTotal).toFixed(2) }}</span>
                 </div>
                 <div class="mt-2 flex justify-between items-center">
-                  <span class="font-mono text-xs uppercase tracking-wider text-gray-600">Shipping</span>
+                  <span class="font-mono text-xs uppercase tracking-wider text-gray-600">{{ t('common.yourOrder.shippingInfo.shippingFee') }}</span>
                   <span class="font-bold font-mono text-black">${{ Number(order.shipping).toFixed(2) }}</span>
                 </div>
                 <div class="mt-2 flex justify-between items-center">
-                  <span class="font-mono text-xs uppercase tracking-wider text-gray-600">Tax</span>
+                  <span class="font-mono text-xs uppercase tracking-wider text-gray-600">{{ t('common.yourOrder.shippingInfo.tax') }}</span>
                   <span class="font-bold font-mono text-black">${{ Number(order.tax).toFixed(2) }}</span>
                 </div>
                 <div class="mt-3 flex justify-between items-center border-t-2 border-black pt-3 text-base font-black uppercase text-black font-display">
-                  <span>Total</span>
+                  <span>{{ t('common.yourOrder.shippingInfo.total') }}</span>
                   <span class="font-mono text-lg font-black text-black bg-accent px-2 py-0.5 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">${{ Number(order.total).toFixed(2) }}</span>
                 </div>
               </div>
@@ -146,9 +146,9 @@
 <script setup>
 import { computed } from 'vue'
 import { useOrdersStore } from '@/stores/orders'
-
+import { useI18n } from 'vue-i18n'
 const ordersStore = useOrdersStore()
-
+const {t, locale} = useI18n()
 const statuses = ['pending', 'delivered', 'completed']
 const orders = computed(() => ordersStore.orders)
 
