@@ -1,5 +1,6 @@
 import { remove } from "vue";
 
+
 export default {
   nav: {
     home: 'Home',
@@ -128,5 +129,59 @@ export default {
       checkOut: 'Checkout',
       continueShopping: 'Continue Shopping',
     }
+  },
+  checkoutPage:{
+    checkout: 'Checkout',
+    subtitle: 'Order summary before confirming your purchase',
+    checkoutProgress: 'Checkout Progress',
+    subtitle: 'Complete shipping and review',
+    currentStep: 'Current Step',
+    pending: 'Pending',
+    completed: 'Completed',
+    label:{
+      shipping: 'Shipping',
+      payment: 'Payment',
+      summary: 'Summary',
+      confirmation: 'Confirmation'
+    },
+    next: 'Next',
+    previous: 'Previous',
+
+
+    step1:{
+      shippingInfo: 'Shipping Info',
+      subtitle: 'Enter delivery details before confirming your order',
+      fullName: 'Full Name',
+      enterFullName: 'Enter full name',
+      email: 'Email',
+      phoneNumber: 'Phone Number',
+      address: 'Address',
+      streetandhouse: 'Street and house number',
+      city: 'City',
+      phnompenh: 'Phnom Penh',
+      postalCode: 'Postal Code',
+    },
+    step2:{
+      paymentInfo: 'Payment Information',
+      cardNumber: 'Card Number',
+      expiryDate: 'Expiry Date',
+      cardholderName: 'Cardholder Name',
+    },
+    step3: {
+      completionHandler: 'Complete the shipping form to continue to the order confirmation step.',
+      orderSummary: 'Order Summary',
+      itemsInCart: 'items in your cart',
+      unitPrice: 'Unit Price',
+      subTotal: 'Subtotal',
+      shippingFee: 'Shipping Fee',
+      tax: 'Tax',
+      total: 'Total',
+      confirmOrder: 'Confirm Order',
+    }
+  },
+  emptyCart: {
+    title: 'Your cart is empty',
+    subtitle: 'Add some items to your cart before proceeding to checkout.',
+    continueShopping: 'Continue Shopping',
   }
 };

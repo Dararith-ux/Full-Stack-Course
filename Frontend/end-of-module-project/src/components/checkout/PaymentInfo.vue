@@ -1,10 +1,10 @@
 <template>
   <div class="max-w-2xl mx-auto p-6 bg-white border-4 border-black rounded-none shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] text-black">
-    <h2 class="text-2xl font-black uppercase text-black font-display mb-6">Payment Information</h2>
+    <h2 class="text-2xl font-black uppercase text-black font-display mb-6">{{ t('common.checkoutPage.step2.paymentInfo') }} </h2>
 
     <form class="space-y-4">
       <div>
-        <label class="block mb-1.5 text-xs font-mono font-bold uppercase text-black">Card Number</label>
+        <label class="block mb-1.5 text-xs font-mono font-bold uppercase text-black">{{ t('common.checkoutPage.step2.cardNumber') }} </label>
         <input
           v-model="payment.cardNumber"
           type="text"
@@ -19,7 +19,7 @@
 
       <div class="grid grid-cols-2 gap-4">
         <div>
-          <label class="block mb-1.5 text-xs font-mono font-bold uppercase text-black">Expiry Date</label>
+          <label class="block mb-1.5 text-xs font-mono font-bold uppercase text-black">{{ t('common.checkoutPage.step2.expiryDate') }} </label>
           <input
             v-model="payment.expiryDate"
             type="text"
@@ -48,7 +48,7 @@
       </div>
 
       <div>
-        <label class="block mb-1.5 text-xs font-mono font-bold uppercase text-black">Cardholder Name</label>
+        <label class="block mb-1.5 text-xs font-mono font-bold uppercase text-black">{{ t('common.checkoutPage.step2.cardholderName') }} </label>
         <input
           v-model="payment.cardholderName"
           type="text"
@@ -66,7 +66,7 @@
           @click="emit('previous')"
           class="border-2 border-black bg-white text-black font-black uppercase px-6 py-2.5 rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer"
         >
-          Previous
+          {{t('common.checkoutPage.previous')}}
         </button>
 
         <button
@@ -74,7 +74,7 @@
           @click="handleNext"
           class="border-2 border-black bg-black text-white hover:bg-accent hover:text-black font-black uppercase px-6 py-2.5 rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer"
         >
-          Next
+          {{t('common.checkoutPage.next')}}
         </button>
       </div>
     </form>
@@ -83,16 +83,15 @@
 
 <script setup>
 import { ref } from 'vue'
-
+import { useI18n } from 'vue-i18n'
 const emit = defineEmits(['next', 'previous'])
-
 const payment = ref({
   cardNumber: '',
   expiryDate: '',
   cvv: '',
   cardholderName: ''
 })
-
+const { t } = useI18n()
 const errors = ref({})
 
 const validateForm = () => {

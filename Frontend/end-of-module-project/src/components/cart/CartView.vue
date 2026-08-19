@@ -34,13 +34,13 @@
             d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25h9.75c.621 0 1.164-.42 1.318-1.021l1.432-5.58A1.125 1.125 0 0018.91 6H5.37m2.13 8.25L5.106 5.272M7.5 14.25L6.75 17.25h10.5M9 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm9 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"
           />
         </svg>
-        <p class="text-xl font-black uppercase text-black font-display">Your cart is empty</p>
-        <p class="mt-2 max-w-xs text-sm text-gray-600 font-medium">Add a product to see your order summary here.</p>
+        <p class="text-xl font-black uppercase text-black font-display">{{ t('common.emptyCart.title') }}</p>
+        <p class="mt-2 max-w-xs text-sm text-gray-600 font-medium">{{ t('common.emptyCart.subtitle') }}</p>
         <button
           @click="closeCart"
           class="mt-6 border-2 border-black bg-black text-white hover:bg-accent hover:text-black font-black uppercase tracking-wider px-5 py-3 text-sm rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer"
         >
-          Continue shopping
+          {{ t('common.emptyCart.continueShopping') }}
         </button>
       </div>
 
