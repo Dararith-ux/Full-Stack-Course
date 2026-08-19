@@ -1,4 +1,8 @@
 export default {
+  pageNotFound: {
+    subtitle: "រកពុំឃើញទំព័រដែលអ្នកកំពុងស្វែងរក។",
+    backToHome: 'ត្រឡប់ទៅទំព័រដើម'
+  },
   nav: {
     home: 'ទំព័រដើម',
     products: 'ទំនិញ',

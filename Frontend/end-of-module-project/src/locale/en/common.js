@@ -2,6 +2,10 @@ import { remove } from "vue";
 
 
 export default {
+  pageNotFound: {
+    subtitle: "Oops! The page you're looking for doesn't exist.",
+    backToHome: 'Back to Home'
+  },
   nav: {
     home: 'Home',
     products: 'Products',
