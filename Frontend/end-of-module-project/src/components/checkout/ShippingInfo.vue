@@ -57,8 +57,16 @@
     </div>
 </template>
 <script setup>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+
+const props = defineProps({
+  initialData: {
+    type: Object,
+    default: () => null,
+  },
+})
+
 const emit = defineEmits(['next'])
 const { t } = useI18n()
 const shipping = ref({
@@ -71,6 +79,21 @@ const shipping = ref({
 })
 
 const errors = ref({})
+
+watch(
+  () => props.initialData,
+  (value) => {
+    shipping.value = {
+      fullName: value?.fullName ?? '',
+      email: value?.email ?? '',
+      phone: value?.phone ?? '',
+      address: value?.address ?? '',
+      city: value?.city ?? '',
+      postalCode: value?.postalCode ?? '',
+    }
+  },
+  { immediate: true }
+)
 
 const validateForm = () => {
   errors.value = {}
@@ -108,7 +131,7 @@ const validateForm = () => {
 
 const handleNext = () => {
   if (validateForm()) {
-    emit('next', shipping.value)
+    emit('next', { ...shipping.value })
   }
 }
 </script>

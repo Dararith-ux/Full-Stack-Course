@@ -87,8 +87,8 @@
         </div>
       </div>
       <div class="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)]">
-        <ShippingInfo v-if="currentStep == 1" @next="handleShippingNext" />
-        <PaymentInfo v-if="currentStep == 2" @next="handlePaymentNext" @previous="currentStep--" />
+        <ShippingInfo v-if="currentStep == 1" :initial-data="shippingInfo" @next="handleShippingNext" />
+        <PaymentInfo v-if="currentStep == 2" :initial-data="paymentInfo" @next="handlePaymentNext" @previous="currentStep--" />
         <div
           class="flex max-h-[70vh] min-h-0 flex-col overflow-hidden rounded-none border-4 border-black bg-white p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] lg:max-h-[calc(100vh-8rem)] text-black">
           <div class="mb-6 flex items-center justify-between gap-4">

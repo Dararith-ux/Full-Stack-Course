@@ -82,8 +82,16 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+
+const props = defineProps({
+  initialData: {
+    type: Object,
+    default: () => null,
+  },
+})
+
 const emit = defineEmits(['next', 'previous'])
 const payment = ref({
   cardNumber: '',
@@ -93,6 +101,19 @@ const payment = ref({
 })
 const { t } = useI18n()
 const errors = ref({})
+
+watch(
+  () => props.initialData,
+  (value) => {
+    payment.value = {
+      cardNumber: value?.cardNumber ?? '',
+      expiryDate: value?.expiryDate ?? '',
+      cvv: value?.cvv ?? '',
+      cardholderName: value?.cardholderName ?? '',
+    }
+  },
+  { immediate: true }
+)
 
 const validateForm = () => {
   errors.value = {}
@@ -124,7 +145,7 @@ const validateForm = () => {
 
 const handleNext = () => {
   if (validateForm()) {
-    emit('next', payment.value)
+    emit('next', { ...payment.value })
   }
 }
 </script>
