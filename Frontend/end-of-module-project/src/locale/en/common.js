@@ -103,7 +103,7 @@ export default {
       by: 'by'
     },
     total: 'Total',
-    updateStatus: 'កែប្រែស្ថានភាពទំនិញ',
+    updateStatus: 'Update Order Status',
     items: 'Item(s)',
     orderedProduct:{
       quantity: 'Quantity',
