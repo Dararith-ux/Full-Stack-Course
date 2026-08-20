@@ -30,7 +30,26 @@
           </router-link>
         </nav>
 
-        <div class="flex items-center gap-3 sm:gap-5">
+        <div class="flex items-center gap-2 sm:gap-5">
+          <router-link
+            to="/"
+            class="flex items-center justify-center rounded-none border-2 border-black bg-white p-2 text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:hidden"
+            exact-active-class="bg-accent">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10.25 12 3l9 7.25V21H3v-10.75Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 21v-6h6v6" />
+            </svg>
+          </router-link>
+
+          <router-link
+            to="/products"
+            class="flex items-center justify-center rounded-none border-2 border-black bg-white p-2 text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:hidden"
+            active-class="bg-accent">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7 12 3 4 7m16 0v10l-8 4-8-4V7m16 0-8 4m-8-4 8 4m0 0v10" />
+            </svg>
+          </router-link>
+
           <button
             @click="goToProductsSearch"
             class="hidden items-center justify-center rounded-none border-2 border-black bg-white p-2 text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] md:flex">
@@ -102,14 +121,15 @@
           <span class="font-mono text-xs">{{ locale === 'en' ? 'KH' : 'EN' }}</span>
         </button>
 
-        <button
-          @click="toggleMobileCart"
+        <router-link
+          to="/your-orders"
+          @click="closeMobileMenu"
           class="flex w-full items-center justify-between border-2 border-black bg-black px-4 py-3 text-left text-sm font-black uppercase tracking-wider text-white">
-          <span>Cart</span>
-          <span class="min-w-[28px] border-2 border-black bg-accent px-2 py-0.5 text-center font-mono text-xs text-black">
-            {{ cartStore.itemCount }}
-          </span>
-        </button>
+          <span>{{ t('common.nav.yourOrder') }}</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5h10M9 9h10M9 13h10M9 17h10M5 5h.01M5 9h.01M5 13h.01M5 17h.01" />
+          </svg>
+        </router-link>
       </div>
     </div>
   </div>
@@ -156,11 +176,6 @@ export default {
       cartStore.showCart = !cartStore.showCart
     }
 
-    const toggleMobileCart = () => {
-      toggleCart()
-      closeMobileMenu()
-    }
-
     const toggleMobileLocale = () => {
       toggleLocale()
       closeMobileMenu()
@@ -176,7 +191,6 @@ export default {
       t,
       toggleCart,
       toggleLocale,
-      toggleMobileCart,
       toggleMobileLocale,
     }
   },
