@@ -1,8 +1,10 @@
 import express from "express";
 const apiRouter = express.Router();
 
-import authorsRouter from "./authors.js";
+import authorRouter from "./authors.js";
+import categoryRouter from "./categories.js";
 
-apiRouter.use("/authors", authorsRouter);
+apiRouter.use("/categories", categoryRouter);
+apiRouter.use("/authors", authorRouter);
 
 export default apiRouter;

@@ -3,8 +3,8 @@ import { authors as initialAuthor  } from "../src/data.js";
 let authors = [...initialAuthor];
 
 
-const router = express.Router();
-router.get("/", (req, res) => {
+const authorRouter = express.Router();
+authorRouter.get("/", (req, res) => {
     res.status(200).json({
         success: true,
         message: "Successfully get authors",
@@ -13,7 +13,7 @@ router.get("/", (req, res) => {
 });
 
 
-router.get("/:id", (req, res) => {
+authorRouter.get("/:id", (req, res) => {
     const authorId = parseInt(req.params.id);
     const author = authors.find(a => a.id === authorId);
 
@@ -32,7 +32,7 @@ router.get("/:id", (req, res) => {
 });
 
 
-router.post("/", (req, res) => {
+authorRouter.post("/", (req, res) => {
     const { name, email, bio } = req.body;
 
     if (!name || !email) {
@@ -67,7 +67,7 @@ router.post("/", (req, res) => {
 });
 
 
-router.put("/:id", (req, res) => {
+authorRouter.put("/:id", (req, res) => {
     const authorId = parseInt(req.params.id);
     const { name, email, bio } = req.body;
 
@@ -99,7 +99,7 @@ router.put("/:id", (req, res) => {
     });
 });
 
-router.delete("/:id", (req, res) => {
+authorRouter.delete("/:id", (req, res) => {
     const authorId = parseInt(req.params.id)
     if(!authorId){
         return res.status(400).json({
@@ -123,4 +123,4 @@ router.delete("/:id", (req, res) => {
 })
 
 
-export default router;
+export default authorRouter;
