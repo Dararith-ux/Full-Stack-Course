@@ -1,126 +1,200 @@
 import express from "express";
-import { authors as initialAuthor  } from "../src/data.js";
+import { posts as initialPosts, categories as initialCategories, authors as initialAuthor } from "../src/data.js";
+let categories = [...initialCategories];
 let authors = [...initialAuthor];
+let posts = [...initialPosts];
 
 
-const router = express.Router();
-router.get("/", (req, res) => {
+const postRouter = express.Router();
+
+postRouter.get("/", (req, res) => {
     res.status(200).json({
         success: true,
-        message: "Successfully get authors",
-        data: authors
+        message: "Successfully get posts",
+        data: posts
     });
 });
 
 
-router.get("/:id", (req, res) => {
-    const authorId = parseInt(req.params.id);
-    const author = authors.find(a => a.id === authorId);
+postRouter.get("/:id", (req, res) => {
+    const postId = parseInt(req.params.id);
+    const post = posts.find(p => p.id === postId);
 
-    if (!author) {
+    if (!post) {
         return res.status(404).json({
             success: false,
-            message: "Author not found"
+            message: "Post not found"
         });
     }
 
     res.status(200).json({
         success: true,
-        message: "Successfully get author",
-        data: author
+        message: "Successfully get post",
+        data: post
     });
 });
 
+// {
+//         id: 3,
+//         title: "REST API Best Practices",
+//         slug: "rest-api-best-practices",
+//         content: "A well-designed REST API should be simple and consistent...",
+//         authorId: 3,
+//         categoryId: 4,
+//         published: true,
+//         createdAt: "2024-01-25T12:00:00Z",
+//         updatedAt: "2024-01-25T12:00:00Z"
+//     },
 
-router.post("/", (req, res) => {
-    const { name, email, bio } = req.body;
+postRouter.post("/", (req, res) => {
+    const {
+        title,
+        slug,
+        content,
+        authorId,
+        categoryId,
+        published
+    } = req.body;
 
-    if (!name || !email) {
+
+    if (!title || !content || !authorId || !categoryId) {
         return res.status(400).json({
             success: false,
-            message: "Name and Email are required."
+            message: "Title, content, authorId, and categoryId are required."
+        });
+    }
+    const authorExists = authors.some(a => a.id === authorId);
+    if (!authorExists) {
+        return res.status(400).json({
+            success: false,
+            message: "Author with the given authorId does not exist."
         });
     }
 
-    const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailFormat.test(email)) {
+    const categoryExists = categories.some(c => c.id === categoryId);
+    if (!categoryExists) {
         return res.status(400).json({
             success: false,
-            message: "Invalid email format."
+            message: "Category with the given categoryId does not exist."
         });
     }
-    const newAuthor = {
-        id: authors.length + 1,
-        name: name,
-        email: email,
-        bio: bio || "Lorem ipsum....",
-        createdAt: new Date().toISOString()
+
+
+    const newPost = {
+        id: posts.length + 1,
+        title: title,
+        slug: slug ? slug.toLowerCase().replace(/\s+/g, "-") : title.toLowerCase().replace(/\s+/g, "-"),
+        content: content,
+        authorId: authorId,
+        categoryId: categoryId,
+        published: published ?? false,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
     };
 
-    authors.push(newAuthor);
+    posts.push(newPost);
 
     return res.status(201).json({
         success: true,
-        message: "Successfully created new author.",
-        data: newAuthor
+        message: "Successfully created new post.",
+        data: newPost
     });
 });
 
 
-router.put("/:id", (req, res) => {
-    const authorId = parseInt(req.params.id);
-    const { name, email, bio } = req.body;
 
-    const author = authors.find(a => a.id === authorId);
-    if (!author) {
+postRouter.put("/:id", (req, res) => {
+
+    const postId = Number(req.params.id);
+
+    const {
+        title,
+        slug,
+        content,
+        authorId,
+        categoryId,
+        published
+    } = req.body;
+
+    const post = posts.find(p => p.id === postId);
+
+    if (!post) {
         return res.status(404).json({
             success: false,
-            message: "Author not found"
+            message: "Post not found."
         });
     }
 
-    if (name) author.name = name;
-    if (email) {
-        const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailFormat.test(email)) {
-            return res.status(400).json({
+    if (title) {
+        post.title = title;
+    }
+
+    if (slug) {
+        post.slug = slug.toLowerCase().replace(/\s+/g, "-");
+    }
+
+    if (content) {
+        post.content = content;
+    }
+
+    if (authorId) {
+        const authorExists = authors.find(a => a.id === authorId);
+
+        if (!authorExists) {
+            return res.status(404).json({
                 success: false,
-                message: "Invalid email format."
+                message: "Author with the given authorId does not exist."
             });
         }
-        author.email = email;
+
+        post.authorId = authorId;
     }
-    if (bio) author.bio = bio;
+
+    if (categoryId) {
+        const categoryExists = categories.find(c => c.id === categoryId);
+
+        if (!categoryExists) {
+            return res.status(404).json({
+                success: false,
+                message: "Category with the given categoryId does not exist."
+            });
+        }
+
+        post.categoryId = categoryId;
+    }
+
+    if (published !== undefined) {
+        post.published = published;
+    }
+
+    post.updatedAt = new Date().toISOString();
 
     return res.status(200).json({
         success: true,
-        message: "Successfully updated author.",
-        data: author
+        message: "Successfully updated post.",
+        data: post
     });
 });
 
-router.delete("/:id", (req, res) => {
-    const authorId = parseInt(req.params.id)
-    if(!authorId){
-        return res.status(400).json({
-            success: false,
-            message: "Please input id"
-        })
-    }
-    const deleteAuthor = authors.find((a)=> a.id === authorId)
-    if(!deleteAuthor){
+postRouter.delete("/:id", (req, res) => {
+    const id = parseInt(req.params.id);
+
+    const deletePost = posts.find((p) => p.id === id);
+
+    if (!deletePost) {
         return res.status(404).json({
             success: false,
-            message: "Author not found."
-        })
+            message: "Post not found."
+        });
     }
-    authors = authors.filter((a)=> a.id !== authorId)
+
+    posts = posts.filter((p) => p.id !== id);
+
     return res.status(200).json({
-            success: true,
-            message: `Deleted author ${authorId}, name: ${deleteAuthor.name}`,
-            data: authors
-        })
-})
+        success: true,
+        message: `Deleted post ${id}, name: ${deletePost.title}`,
+        data: deletePost
+    });
+});
 
-
-export default router;
+export default postRouter;
