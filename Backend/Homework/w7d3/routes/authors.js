@@ -1,7 +1,7 @@
 import express from "express";
-import { authors as initialAuthor  } from "../src/data.js";
+import { authors as initialAuthor, posts as initialPosts  } from "../src/data.js";
 let authors = [...initialAuthor];
-
+let posts = [...initialPosts]
 
 const authorRouter = express.Router();
 authorRouter.get("/", (req, res) => {
@@ -121,6 +121,32 @@ authorRouter.delete("/:id", (req, res) => {
             data: authors
         })
 })
+
+
+
+
+// nested routes
+
+authorRouter.get("/:id/posts", (req, res) => {
+    const authorId = parseInt(req.params.id);
+    const author = authors.find(a => a.id === authorId);
+
+    if (!author) {
+        return res.status(404).json({
+            success: false,
+            message: "Author not found"
+        });
+    }
+
+    const result = posts.filter((p) => p.authorId === authorId)
+
+    res.status(200).json({
+        success: true,
+        message: `Successfully get post of author id ${authorId}, author name ${author.name}`,
+        data: result
+    });
+});
+
 
 
 export default authorRouter;
