@@ -14,7 +14,7 @@ const authenticate = (req, res, next) => {
         })
     }
 
-    const token = authHeader.split('')[1]
+    const token = authHeader.split(' ')[1]
     const user = users.find((u) => u.token === token)
 
 
@@ -54,4 +54,4 @@ const authorize = (...roles) => {
 
 
 
-export default { authenticate, authorize, users }
+export { authenticate, authorize, users }
