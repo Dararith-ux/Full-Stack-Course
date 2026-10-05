@@ -1,5 +1,5 @@
 import express from 'express'
-import { authenticate } from '../middleware/auth.js'
+import { authenticate, users } from '../middleware/auth.js'
 import { validate } from '../middleware/validate.js'
 import { userSchema } from '../schema/userSchema.js'
 
@@ -26,8 +26,13 @@ userRouter.post('/', validate(userSchema), (req, res) => {
         id: Date.now(),
         ...req.body,
         role: 'user',
-        createdAt: new Date().toISOString()
+        createdAt: new Date().toISOString(),
+        token: `user-token-${Date.now()}`
     }
+
+    // Refactor: save the registered user so authenticate can find this token later.
+    users.push(newUser)
+
     res.status(201).json({
         success: true,
         message: 'Successfully register user',
