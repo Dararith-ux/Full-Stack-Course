@@ -1,4 +1,4 @@
-const users = [
+let users = [
     { id: 1, name: 'Admin User', email: 'admin@example.com', role: 'admin', token: 'admin-token-456' },
     { id: 2, name: 'Regular User', email: 'user@example.com', role: 'user', token: 'user-token-123' },
     { id: 3, name: 'Moderator', email: 'mod@example.com', role: 'moderator', token: 'mod-token-789' }
@@ -6,7 +6,6 @@ const users = [
 
 const authenticate = (req, res, next) => {
     const authHeader = req.headers.authorization
-
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
         return res.status(401).json({
             success: false,
