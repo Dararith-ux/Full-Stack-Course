@@ -23,22 +23,6 @@ adminRouter.get('/users', (req, res) => {
     })
 })
 
-
-adminRouter.post('/users', validate(userSchema), (req, res) => {
-    const newUser = {
-        id: Date.now(),
-        ...req.body,
-        role: 'user',
-        createdAt: new Date().toISOString()
-    }
-    users.push(newUser)
-    res.status(201).json({
-        success: true,
-        message: 'Successfully register user',
-        user: newUser
-    })
-})
-
 adminRouter.delete('/users/:id', (req, res) => {
     const userId = parseInt(req.params.id)
     const userIndex = users.findIndex(u => u.id === userId)
@@ -48,6 +32,12 @@ adminRouter.delete('/users/:id', (req, res) => {
             success: false,
             message: 'User not found'
         })
+    }
+    if (userId === req.user.id) {
+        return res.status(400).json({
+            success: false,
+            message: 'Cannot delete your own account'
+        });
     }
 
     // Refactor: splice changes the original users array; filter alone did not delete anything.

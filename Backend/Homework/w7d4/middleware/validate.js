@@ -1,7 +1,6 @@
 const validate = (schema) => {
     return (req, res, next) => {
         const errors = []
-
         for (const field in schema) {
             const rules = schema[field]
             const value = req.body[field]
@@ -22,8 +21,13 @@ const validate = (schema) => {
                 errors.push(`${field} must be number. `)
             }
             if (rules.type === 'email') {
-                if (rules.type === 'number' && typeof (value) !== 'number') {
-                    errors.push(`${field} must be number. `)
+                if (typeof (value) !== 'string') {
+                    errors.push(`${field} must be a valid email. `)
+                    continue;
+                }
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if(!emailRegex.test(value)) {
+                    errors.push(`${field} must be a valid email. `)
                 }
             }
 

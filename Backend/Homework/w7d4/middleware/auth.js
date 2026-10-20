@@ -18,7 +18,7 @@ const authenticate = (req, res, next) => {
 
 
     if (!user) {
-        return res.status(404).json({
+        return res.status(401).json({
             success: false,
             message: "User not found or Invalid token"
         })
@@ -37,7 +37,7 @@ const authorize = (...roles) => {
             })
         }
         if (!roles.includes(req.user.role)) {
-            return res.status(401).json({
+            return res.status(403).json({
                 success: false,
                 message: "Not authorized",
                 required: roles,
