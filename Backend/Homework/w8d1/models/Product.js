@@ -35,7 +35,15 @@ const productSchema = new mongoose.Schema(
     comparePrice: {
       type: Number,
       min: 0,
-      validate: integerValidator,
+      validate: [
+        integerValidator,
+        {
+          validator: function (value) {
+            return value == null || value >= this.price;
+          },
+          message: "comparePrice must be greater than or equal to price",
+        },
+      ],
     },
     category: {
       type: mongoose.Schema.Types.ObjectId,
@@ -113,10 +121,7 @@ const productSchema = new mongoose.Schema(
 );
 
 productSchema.virtual("discountPercentage").get(function () {
-  if (!this.comparePrice || this.comparePrice <= this.price) {
-    return 0;
-  }
-
+  if (!this.comparePrice || this.comparePrice <= this.price) return 0;
   return Math.round(
     ((this.comparePrice - this.price) / this.comparePrice) * 100
   );
@@ -126,12 +131,13 @@ productSchema.virtual("inStock").get(function () {
   return this.stockQuantity > 0;
 });
 
+// Instance method: reduce this product's stock
 productSchema.methods.reduceStock = async function (quantity = 1) {
   if (!Number.isSafeInteger(quantity) || quantity <= 0) {
-    throw new Error("Quantity must be a positive integer");
+    throw new Error("Quantity must be a positive whole number");
   }
 
-  if (this.stockQuantity < quantity) {
+  if (quantity > this.stockQuantity) {
     throw new Error("Insufficient stock");
   }
 
@@ -144,19 +150,22 @@ productSchema.methods.reduceStock = async function (quantity = 1) {
   return this.save();
 };
 
+// Static method: find products belonging to a category
 productSchema.statics.findByCategory = function (categoryId) {
   return this.find({ category: categoryId });
 };
 
+// Pre-save hook: generate the slug and calculate the discount
 productSchema.pre("save", function () {
   if (this.isModified("name") || !this.slug) {
     const baseSlug = this.name
+      .normalize("NFKD")
       .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9]+/g, "-")
+      .trim()
+      .replace(/[^\p{L}\p{N}]+/gu, "-")
       .replace(/^-+|-+$/g, "");
 
+    // The document ID allows products to share the same name.
     this.slug = `${baseSlug || "product"}-${this._id.toString()}`;
   }
 
@@ -165,5 +174,6 @@ productSchema.pre("save", function () {
     (this.comparePrice ?? this.price) - this.price
   );
 });
+
 
 export default mongoose.model("Product", productSchema);

@@ -60,29 +60,38 @@ const reviewSchema = new mongoose.Schema(
     }
 );
 
-reviewSchema.statics.calculateAverageRating = async function (productId) {
-    const result = await this.aggregate([
-        { $match: { product: new mongoose.Types.ObjectId(productId) } },
+reviewSchema.statics.calculateProductAverageRating = async function (
+    productId
+) {
+    const id = new mongoose.Types.ObjectId(productId.toString());
+
+    const results = await this.aggregate([
+        {
+            $match: { product: id },
+        },
         {
             $group: {
                 _id: "$product",
-                averageRating: { $avg: "$rating" },
-                ratingCount: { $sum: 1 },
+                average: { $avg: "$rating" },
+                count: { $sum: 1 },
             },
         },
     ]);
 
-    const rating = result[0] ?? { averageRating: 0, ratingCount: 0 };
+    const stats = results[0];
 
-    await mongoose.model("Product").findByIdAndUpdate(productId, {
-        "rating.average": Math.round(rating.averageRating * 10) / 10,
-        "rating.count": rating.ratingCount,
+    const rating = {
+        average: stats ? Math.round(stats.average * 10) / 10 : 0,
+        count: stats ? stats.count : 0,
+    };
+
+    await mongoose.model("Product").findByIdAndUpdate(id, {
+        $set: { rating },
     });
+
+    return rating;
 };
 
-reviewSchema.post("save", async function () {
-    await this.constructor.calculateAverageRating(this.product);
-});
 
 
 const Review = mongoose.model("Review", reviewSchema);
