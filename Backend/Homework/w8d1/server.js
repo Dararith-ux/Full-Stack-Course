@@ -1,7 +1,7 @@
 import express from 'express'   
 import dotenv from 'dotenv'
 import connectDB from './configs/database.js'
-
+import router from './routes/index.js'
 dotenv.config()
 const app = express()
 
@@ -15,6 +15,8 @@ app.use(express.json())
 app.get('/', (req, res) => {
   res.send('Hello, World!')
 })
+
+app.use('/api', router)
 
 // Start the server
 const PORT = process.env.PORT || 3000
