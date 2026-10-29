@@ -62,23 +62,71 @@ productRouter.get('/', async (req, res) => {
 // READ ONE - GET /api/products/:id
 productRouter.get('/:id', async (req, res) => {
     try {
+        const foundProduct = await ProductModel.findById(req.params.id);
+        if (!foundProduct || foundProduct.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: `No products with ${req.params.id} found`,
+                data: []
+            });
+        }
+        return res.status(200).json({
+            success: true,
+            message: `Get Product ${req.params.id} successfully`,
+            data: foundProduct // Placeholder for actual product data
+        });
         // Find by ID
         // Check if exists (return 404 if not)
         // Populate category
         // Return product
     } catch (error) {
         // Handle error
+        return res.status(500).json({
+            success: false,
+            message: 'Error retrieving product',
+            error: error.message
+        });
     }
 });
 
 // UPDATE - PUT /api/products/:id
 productRouter.put('/:id', async (req, res) => {
     try {
+        const updatedProduct = await ProductModel.findById(
+            req.params.id,
+        )
+
+        if (!updatedProduct) {
+            return res.status(404).json({
+                success: false,
+                message: `No product with ID ${req.params.id} found`,
+                data: []
+            });
+        }
+
+        updatedProduct.set(req.body);
+        updatedProduct.updatedAt = new Date();
+        await updatedProduct.save();
+        
+        return res.status(200).json({
+            success: true,
+            message: `Product ${req.params.id} updated successfully`,
+            data: updatedProduct
+        });
         // findByIdAndUpdate with options
         // Check if exists
         // Return updated product
     } catch (error) {
         // Handle error
+        return res.status(
+            error.name === 'CastError' || error.name === 'ValidationError'
+                ? 400
+                : 500
+        ).json({
+            success: false,
+            message: 'Error updating product',
+            error: error.message
+        });
     }
 });
 
