@@ -40,8 +40,8 @@ categoryRouter.get('/', async (req, res) => {
         const categories = await categoryModel.find();
         // The README only requires listing categories; no filters are required.
         if (!categories || categories.length === 0) {
-            return res.status(404).json({
-                success: false,
+            return res.status(200).json({
+                success: true,
                 message: 'No categories found',
                 data: []
             });

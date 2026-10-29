@@ -26,6 +26,12 @@ const productSchema = new mongoose.Schema(
       minlength: 10,
       maxlength: 2000,
     },
+    reviews: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Review",
+      },
+    ],
     price: {
       type: Number,
       required: true,
