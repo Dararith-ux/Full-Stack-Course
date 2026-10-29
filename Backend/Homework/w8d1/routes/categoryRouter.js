@@ -65,4 +65,67 @@ categoryRouter.get('/', async (req, res) => {
     }
 });
 
+
+// PUT /api/categories/:id — update a category (README requirement)
+categoryRouter.put('/:id', async (req, res) => {
+    try {
+        // TODO 1: Fetch categories from MongoDB with Category.find(...).
+        const updateCategory = await categoryModel.findById(req.params.id);
+        // The README only requires listing categories; no filters are required.
+        if (!updateCategory) {
+            return res.status(404).json({
+                success: false,
+                message: 'No categories found',
+                data: []
+            });
+        }
+
+        updateCategory.set(req.body);
+        updateCategory.updatedAt = new Date();
+        await updateCategory.save();
+
+        return res.status(200).json({
+            success: true,
+            message: 'Categories retrieved successfully',
+            data: updateCategory
+        });
+        // Example shape:
+        // { success: true, data: categories }
+        // TODO 2: Return HTTP 200 with a JSON response containing the categories.
+    } catch (error) {
+        // TODO 3: Handle server/database errors and return an appropriate
+        return res.status(500).json({
+            success: false,
+            message: 'Error updating categories',
+            error: error.message
+        });
+        // server error status with a JSON response containing the error message.
+    }
+});
+
+// delete
+categoryRouter.delete('/:id', async (req, res) => {
+    try {
+        const deleteCategory = await categoryModel.findByIdAndDelete(req.params.id);
+        if (!deleteCategory) {
+            return res.status(404).json({
+                success: false,
+                message: `No category with ID ${req.params.id} found`,
+                data: []
+            });
+        }
+        return res.status(200).json({
+            success: true,
+            message: `Category ${req.params.id} deleted successfully`,
+            data: deleteCategory
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: 'Error deleting category',
+            error: error.message
+        });
+    }
+});
+
 export default categoryRouter;
