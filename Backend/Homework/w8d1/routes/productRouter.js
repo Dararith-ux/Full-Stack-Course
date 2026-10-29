@@ -107,7 +107,7 @@ productRouter.put('/:id', async (req, res) => {
         updatedProduct.set(req.body);
         updatedProduct.updatedAt = new Date();
         await updatedProduct.save();
-        
+
         return res.status(200).json({
             success: true,
             message: `Product ${req.params.id} updated successfully`,
@@ -133,11 +133,29 @@ productRouter.put('/:id', async (req, res) => {
 // DELETE - DELETE /api/products/:id  
 productRouter.delete('/:id', async (req, res) => {
     try {
+        const deleteProduct = await ProductModel.findByIdAndDelete(req.params.id);
+        if (!deleteProduct) {
+            return res.status(404).json({
+                success: false,
+                message: `No product with ID ${req.params.id} found`,
+                data: []
+            });
+        }
+        return res.status(200).json({
+            success: true,
+            message: `Product ${req.params.id} deleted successfully`,
+            data: deleteProduct
+        });
         // Find and delete
         // Check if exists
         // Return success message
     } catch (error) {
         // Handle error
+        return res.status(500).json({
+            success: false,
+            message: 'Error deleting product',
+            error: error.message
+        });
     }
 });
 
