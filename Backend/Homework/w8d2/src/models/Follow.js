@@ -22,11 +22,9 @@ const followSchema = new mongoose.Schema({
 followSchema.index({ follower: 1, following: 1 }, { unique: true });
 
 // Prevent self-following
-followSchema.pre('save', function(next) {
+followSchema.pre('save', function () {
   if (this.follower.equals(this.following)) {
-    next(new Error('Cannot follow yourself'));
-  } else {
-    next();
+    throw new Error('Cannot follow yourself');
   }
 });
 

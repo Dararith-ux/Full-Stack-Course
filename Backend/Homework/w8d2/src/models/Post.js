@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose'
 
 // Comment subdocument schema
 const commentSchema = new mongoose.Schema({
@@ -112,4 +112,5 @@ postSchema.statics.getFeed = async function(userId) {
     .limit(50);
 };
 
-module.exports = mongoose.model('Post', postSchema);
+const Post = mongoose.model('Post', postSchema);
+export default Post;
