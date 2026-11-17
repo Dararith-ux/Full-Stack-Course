@@ -34,6 +34,24 @@ async function getAllUser (req, res) {
   }
 }
 
+async function getUserByUsername(req, res) {
+  try {
+    const user = await userModel.findOne({ username: req.params.username })
+              .populate('followerCount')
+              .populate('followingCount')
+              .populate('postCount');
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    res.status(200).json({
+        message: 'User retrieved successfully',
+        data: user
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+}
+
 async function getUserById(req, res) {
   try {
     const user = await userModel.findById(req.params.id)
@@ -170,6 +188,6 @@ async function getFollowing(req, res) {
   }
 }
 
-export { createUser, getAllUser, getUserById, updateUser, deleteUser, followUser, unfollowUser, getFollowers, getFollowing };
+export { createUser, getAllUser, getUserById, getUserByUsername, updateUser, deleteUser, followUser, unfollowUser, getFollowers, getFollowing };
 
 
