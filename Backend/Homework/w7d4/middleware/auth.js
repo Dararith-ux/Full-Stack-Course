@@ -1,7 +1,15 @@
+import { loadEnvFile } from "node:process"
+
+try {
+    loadEnvFile(new URL("../.env", import.meta.url))
+} catch (error) {
+    if (error.code !== "ENOENT") throw error
+}
+
 let users = [
-    { id: 1, name: 'Admin User', email: 'admin@example.com', role: 'admin', token: 'admin-token-456' },
-    { id: 2, name: 'Regular User', email: 'user@example.com', role: 'user', token: 'user-token-123' },
-    { id: 3, name: 'Moderator', email: 'mod@example.com', role: 'moderator', token: 'mod-token-789' }
+    { id: 1, name: 'Admin User', email: 'admin@example.com', role: 'admin', token: process.env.ADMIN_TOKEN },
+    { id: 2, name: 'Regular User', email: 'user@example.com', role: 'user', token: process.env.USER_TOKEN },
+    { id: 3, name: 'Moderator', email: 'mod@example.com', role: 'moderator', token: process.env.MODERATOR_TOKEN }
 ];
 
 const authenticate = (req, res, next) => {
@@ -14,7 +22,7 @@ const authenticate = (req, res, next) => {
     }
 
     const token = authHeader.split(' ')[1]
-    const user = users.find((u) => u.token === token)
+    const user = users.find((u) => token && u.token === token)
 
 
     if (!user) {

@@ -96,21 +96,21 @@ GET /api/users/profile
 # Login to get token
 POST /api/auth/login
 Body: { "email": "user@example.com", "password": "password123" }
-→ 200 OK: { "token": "user-token-123", "user": {...} }
+→ 200 OK: { "token": "${USER_TOKEN}", "user": {...} }
 
 # User profile with auth
 GET /api/users/profile
-Headers: Authorization: Bearer user-token-123
+Headers: Authorization: Bearer ${USER_TOKEN}
 → 200 OK: { "user": {...} }
 
 # Admin route with user token
 GET /api/admin/users
-Headers: Authorization: Bearer user-token-123
+Headers: Authorization: Bearer ${USER_TOKEN}
 → 403 Forbidden: "Insufficient permissions"
 
 # Admin route with admin token
 GET /api/admin/users
-Headers: Authorization: Bearer admin-token-456
+Headers: Authorization: Bearer ${ADMIN_TOKEN}
 → 200 OK: { "users": [...] }
 
 # Invalid data validation
@@ -182,9 +182,9 @@ module.exports = logger;
 ```javascript
 // Mock users database
 const users = [
-  { id: 1, name: 'Admin User', email: 'admin@example.com', role: 'admin', token: 'admin-token-456' },
-  { id: 2, name: 'Regular User', email: 'user@example.com', role: 'user', token: 'user-token-123' },
-  { id: 3, name: 'Moderator', email: 'mod@example.com', role: 'moderator', token: 'mod-token-789' }
+  { id: 1, name: 'Admin User', email: 'admin@example.com', role: 'admin', token: '${ADMIN_TOKEN}' },
+  { id: 2, name: 'Regular User', email: 'user@example.com', role: 'user', token: '${USER_TOKEN}' },
+  { id: 3, name: 'Moderator', email: 'mod@example.com', role: 'moderator', token: '${MODERATOR_TOKEN}' }
 ];
 
 // Authentication middleware
@@ -641,8 +641,8 @@ app.use(errorHandler);
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
   console.log('\n📋 Available test credentials:');
-  console.log('Admin: admin@example.com / password123 (token: admin-token-456)');
-  console.log('User:  user@example.com / password123 (token: user-token-123)');
+  console.log('Admin: admin@example.com / password123 (token: ${ADMIN_TOKEN})');
+  console.log('User:  user@example.com / password123 (token: ${USER_TOKEN})');
 });
 ```
 

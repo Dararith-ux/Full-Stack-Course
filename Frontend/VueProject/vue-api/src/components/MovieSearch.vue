@@ -93,7 +93,7 @@ export default {
       this.error = null;
       
       try {
-        const API_KEY = '8c5df5a0'; // Replace with your actual API key
+        const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
         const response = await axios.get('https://www.omdbapi.com/', {
           params: {
             apikey: API_KEY,

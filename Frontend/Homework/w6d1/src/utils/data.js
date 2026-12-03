@@ -1,5 +1,5 @@
 import axios from 'axios';
-const API_KEY = '63eed664c6d381887082dae0793d5ad0';
+const API_KEY = import.meta.env.VITE_API_KEY;
 const BASE_URL = 'https://api.openweathermap.org/data/2.5/weather';
 
 // Example request

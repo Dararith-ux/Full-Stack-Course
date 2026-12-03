@@ -21,7 +21,7 @@ authRouter.post('/login', (req, res) => {
             message: 'No user with this email. Register?'
         });
     }
-    if (password !== 'password123') {
+    if (password !== process.env.COURSE_LOGIN_PASSWORD) {
         return res.status(404).json({
             success: false,
             message: 'Incorrect Password'

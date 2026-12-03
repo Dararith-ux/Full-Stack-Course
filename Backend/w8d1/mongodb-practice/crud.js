@@ -1,6 +1,11 @@
 import { MongoClient } from "mongodb";
 
-const uri = "mongodb+srv://admin:t4OWjgnOF8QBPouZ@rith-fullstack-db.lys7jbf.mongodb.net/?appName=rith-fullstack-db";
+import dotenv from "dotenv";
+import { fileURLToPath } from "node:url";
+
+dotenv.config({ path: fileURLToPath(new URL("./.env", import.meta.url)) });
+const uri = process.env.MONGODB_URI;
+if (!uri) throw new Error("Set MONGODB_URI in mongodb-practice/.env");
 
 const client = new MongoClient(uri);
 

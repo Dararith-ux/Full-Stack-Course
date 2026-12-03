@@ -248,12 +248,12 @@ The router path is appended to the mount path. For example `userRouter.get('/pro
 Sample tokens (`middleware/auth.js`):
 
 ```text
-Admin: admin-token-456
-User:  user-token-123
-Mod:   mod-token-789
+Admin: ${ADMIN_TOKEN}
+User:  ${USER_TOKEN}
+Mod:   ${MODERATOR_TOKEN}
 ```
 
-Send a token as `Authorization: Bearer user-token-123`.
+Send a token as `Authorization: Bearer ${USER_TOKEN}`.
 
 ## Status codes and reminders
 
