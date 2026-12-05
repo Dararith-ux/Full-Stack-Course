@@ -50,7 +50,7 @@ const userSchema = new mongoose.Schema({
   }
 }, {
   timestamps: true,
-  toJSON: { virtuals: true },
+  toJSON: { virtuals: true, transform(_doc, json) { delete json.password; return json; } },
   toObject: { virtuals: true }
 });
 

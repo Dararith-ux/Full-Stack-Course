@@ -79,16 +79,11 @@ postSchema.virtual('commentCount').get(function() {
 
 // Instance method: add like
 postSchema.methods.addLike = function(userId) {
-  if (!this.likes.includes(userId)) {
-    this.likes.push(userId);
-  }
-  return this.save();
+  return this.constructor.findByIdAndUpdate(this._id, { $addToSet: { likes: userId } }, { new: true });
 };
 
-// Instance method: remove like
 postSchema.methods.removeLike = function(userId) {
-  this.likes = this.likes.filter(id => !id.equals(userId));
-  return this.save();
+  return this.constructor.findByIdAndUpdate(this._id, { $pull: { likes: userId } }, { new: true });
 };
 
 // Static method: get feed for user
@@ -99,8 +94,7 @@ postSchema.statics.getFeed = async function(userId) {
   const following = await Follow.find({ follower: userId }).select('following');
   const followingIds = following.map(f => f.following);
   
-  // Include user's own posts
-  followingIds.push(userId);
+
   
   // Get posts from followed users
   return this.find({ 

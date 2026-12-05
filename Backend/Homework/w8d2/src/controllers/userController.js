@@ -1,5 +1,5 @@
 import userModel from '../models/User.js';
-import postModel from '../models/Post.js';
+import mongoose from 'mongoose';
 import followModel from '../models/Follow.js';
 
 
@@ -24,7 +24,7 @@ async function getAllUser (req, res) {
     if (!users || users.length === 0) {
       return res.status(200).json({ message: 'User not found', data: [] });
     }
-    res.status(201).json({
+    res.status(200).json({
         message: 'Users retrieved successfully',
         count: users.length,
         data: users
@@ -74,7 +74,7 @@ async function getUserById(req, res) {
 
 async function updateUser(req, res) {
   try {
-    const updatedUser = await userModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    const updatedUser = await userModel.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
     if (!updatedUser) {
       return res.status(404).json({ message: 'User not found' });
     }
@@ -115,6 +115,12 @@ async function followUser(req, res) {
       return res.status(404).json({ message: 'Target user not found' });
     }
 
+    if (!mongoose.isObjectIdOrHexString(followerId)) {
+      return res.status(400).json({ message: 'A valid followerId is required' });
+    }
+    if (!await userModel.exists({ _id: followerId })) {
+      return res.status(404).json({ message: 'Follower not found' });
+    }
     const existingFollow = await followModel.findOne({ follower: followerId, following: targetId });
     if (existingFollow) {
       return res.status(400).json({ message: 'You are already following this user' });
@@ -163,7 +169,7 @@ async function unfollowUser(req, res) {
 async function getFollowers(req, res) {
   try {
     const userId = req.params.id;
-    const followers = await followModel.find({ following: userId }).populate('follower', 'username avatar');
+    const followers = await followModel.find({ following: userId }).populate('follower', 'name username avatar bio');
     res.status(200).json({
         message: 'Followers retrieved successfully',
         count: followers.length,
@@ -177,7 +183,7 @@ async function getFollowers(req, res) {
 async function getFollowing(req, res) {
   try {
     const userId = req.params.id;
-    const following = await followModel.find({ follower: userId }).populate('following', 'username avatar');
+    const following = await followModel.find({ follower: userId }).populate('following', 'name username avatar bio');
     res.status(200).json({
         message: 'Following retrieved successfully',
         count: following.length,
@@ -191,3 +197,8 @@ async function getFollowing(req, res) {
 export { createUser, getAllUser, getUserById, getUserByUsername, updateUser, deleteUser, followUser, unfollowUser, getFollowers, getFollowing };
 
 
+
+export async function isFollowing(req, res) {
+  const relationship = await followModel.exists({ follower: req.params.id, following: req.params.targetId });
+  res.json({ isFollowing: Boolean(relationship) });
+}
