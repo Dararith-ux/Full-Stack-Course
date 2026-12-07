@@ -129,7 +129,7 @@ productSchema.index({ name: 'text', description: 'text' });
 
 // Virtuals
 productSchema.virtual('onSale').get(function() {
-  return this.comparePrice && this.comparePrice > this.price;
+  return this.comparePrice > this.price;
 });
 
 productSchema.virtual('discount').get(function() {

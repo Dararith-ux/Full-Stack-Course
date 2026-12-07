@@ -1,106 +1,65 @@
-class QueryBuilder {
-  constructor(query, queryString) {
-    this.query = query;
-    this.queryString = queryString;
-  }
-  
-  // Filter by exact match and range operators
-  filter() {
-    const queryObj = { ...this.queryString };
-    
-    // Remove pagination, sort, search fields
-    const excludedFields = ['page', 'limit', 'sort', 'fields', 'search', 'cursor'];
-    excludedFields.forEach(field => delete queryObj[field]);
-    
-    // Handle special filters
-    if (queryObj.inStock === 'true') {
-      queryObj.stock = { $gt: 0 };
-      delete queryObj.inStock;
-    }
-    
-    if (queryObj.onSale === 'true') {
-      // Products with comparePrice > price
-      this.query = this.query.where('comparePrice').exists(true).gt('price');
-      delete queryObj.onSale;
-    }
-    
-    if (queryObj.minPrice || queryObj.maxPrice) {
-      const priceQuery = {};
-      if (queryObj.minPrice) priceQuery.$gte = Number(queryObj.minPrice);
-      if (queryObj.maxPrice) priceQuery.$lte = Number(queryObj.maxPrice);
-      queryObj.price = priceQuery;
-      delete queryObj.minPrice;
-      delete queryObj.maxPrice;
-    }
-    
-    if (queryObj.minRating) {
-      queryObj['rating.average'] = { $gte: Number(queryObj.minRating) };
-      delete queryObj.minRating;
-    }
-    
-    if (queryObj.tags) {
-      queryObj.tags = { $in: queryObj.tags.split(',').map(t => t.trim()) };
-    }
-    
-    // Boolean filters
-    if (queryObj.featured !== undefined) {
-      queryObj.featured = queryObj.featured === 'true';
-    }
-    
-    this.query = this.query.find(queryObj);
-    return this;
-  }
-  
-  // Search
-  search() {
-    if (this.queryString.search) {
-      this.query = this.query.find({
-        $text: { $search: this.queryString.search }
-      });
-    }
-    return this;
-  }
-  
-  // Sort
-  sort() {
-    if (this.queryString.sort) {
-      const sortBy = this.queryString.sort.split(',').join(' ');
-      this.query = this.query.sort(sortBy);
-    } else {
-      this.query = this.query.sort('-createdAt');
-    }
-    return this;
-  }
-  
-  // Field selection
-  limitFields() {
-    if (this.queryString.fields) {
-      const fields = this.queryString.fields.split(',').join(' ');
-      this.query = this.query.select(fields);
-    } else {
-      this.query = this.query.select('-__v');
-    }
-    return this;
-  }
-  
-  // Pagination
-  paginate() {
-    const page = parseInt(this.queryString.page) || 1;
-    const limit = Math.min(parseInt(this.queryString.limit) || 20, 100);
-    const skip = (page - 1) * limit;
-    
-    this.query = this.query.skip(skip).limit(limit);
-    
-    this.page = page;
-    this.limit = limit;
-    
-    return this;
-  }
-  
-  // Execute query
-  async execute() {
-    return await this.query;
-  }
+export function check(condition, message, status = 400) {
+  if (!condition) throw Object.assign(new Error(message), { status });
 }
 
-export default QueryBuilder;
+export function pageOptions(query) {
+  const page = Number(query.page ?? 1);
+  const limit = Number(query.limit ?? 20);
+  check(Number.isSafeInteger(page) && page > 0, 'page must be a positive integer');
+  check(Number.isSafeInteger(limit) && limit > 0, 'limit must be a positive integer');
+  return { page, limit: Math.min(limit, 100) };
+}
+
+export function pagination(page, limit, total) {
+  const totalPages = Math.ceil(total / limit);
+  return { page, currentPage: page, limit, total, totalPages, hasNextPage: page < totalPages, hasPrevPage: page > 1 };
+}
+
+export function fieldMap(value, model, sorting = false) {
+  check(typeof value === 'string', 'Expected comma-separated field names');
+  const entries = value.split(',').map(token => {
+    const descending = sorting && token.startsWith('-');
+    const key = descending ? token.slice(1) : token;
+    check(model.schema.path(key) || model.schema.nested[key] === true ||
+      (model.modelName === 'Product' && ['discount', 'onSale'].includes(key)), 'Unknown field: ' + key);
+    return [key, descending ? -1 : 1];
+  });
+  return Object.fromEntries(entries);
+}
+
+export function productFilters(query) {
+  const filters = { status: query.status ?? 'active' };
+  check(['active','draft','out_of_stock','discontinued'].includes(filters.status), 'Invalid status');
+  const match = { ...filters };
+  for (const key of ['category','brand','tags','search']) {
+    if (query[key] === undefined) continue;
+    check(typeof query[key] === 'string' && query[key].trim(), 'Invalid ' + key);
+    filters[key] = query[key].trim();
+    if (key === 'search') match.$text = { $search: filters.search };
+    else if (key === 'tags') match.tags = { $in: filters.tags.toLowerCase().split(',').map(tag => tag.trim()) };
+    else match[key] = key === 'category' ? filters[key].toLowerCase() : filters[key];
+  }
+  for (const key of ['minPrice','maxPrice','minRating']) {
+    if (query[key] === undefined) continue;
+    const n = Number(query[key]);
+    check(typeof query[key] === 'string' && query[key].trim() && Number.isFinite(n) && n >= 0, 'Invalid ' + key);
+    filters[key] = n;
+    if (key === 'minRating') match['rating.average'] = { $gte: n };
+    else (match.price ??= {})[key === 'minPrice' ? '$gte' : '$lte'] = n;
+  }
+  for (const key of ['featured','onSale','inStock']) {
+    if (query[key] === undefined) continue;
+    check(['true','false'].includes(query[key]), 'Invalid ' + key);
+    filters[key] = query[key] === 'true';
+    if (key === 'featured') match.featured = filters.featured;
+    if (key === 'inStock') match.stock = filters.inStock ? { $gt: 0 } : 0;
+    if (key === 'onSale') match.$expr = { [filters.onSale ? '$gt' : '$lte']: [{ $ifNull: ['$comparePrice', 0] }, '$price'] };
+  }
+  return { filters, match };
+}
+
+export function bodyFields(body, allowed) {
+  check(body && typeof body === 'object' && !Array.isArray(body), 'Expected a JSON object');
+  for (const key of Object.keys(body)) check(allowed.includes(key), 'Unknown or read-only field: ' + key);
+  return body;
+}
