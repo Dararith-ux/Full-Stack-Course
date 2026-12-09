@@ -1,0 +1,14 @@
+{
+  "name": "w8d4-blog-validation",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "express-validator": "^7.3.2"
+  },
+  "type": "module"
+}
