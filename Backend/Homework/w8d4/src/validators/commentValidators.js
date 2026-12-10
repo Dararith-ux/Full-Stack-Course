@@ -1,14 +1,9 @@
-import { body, param } from 'express-validator';
+import { textField, mongoId, routeId } from './fields.js';
 
-export const create = [
-  // TODO 5a: Require content (trim, 10–1000, then escape HTML). Require valid Mongo IDs
-  // in both body("post") and body("author").
-];
+function content() {
+  return textField('content').isLength({ min: 10, max: 1000 }).withMessage('Comment must be 10-1000 characters').escape();
+}
 
-export const id = [
-  // TODO 5b: Check the comment ID URL parameter.
-];
-
-export const update = [
-  // TODO 5c: Require content using the same rules as create. The route already checks the ID first.
-];
+export const create = [content(), mongoId('author', 'author'), mongoId('post', 'post')];
+export const update = [content()];
+export const id = routeId('comment');

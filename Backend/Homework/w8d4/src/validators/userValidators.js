@@ -1,21 +1,44 @@
-import { body, param } from 'express-validator';
+import { body } from 'express-validator';
+import { users } from '../fixtures.js';
+import { textField, routeId } from './fields.js';
+
+function name(optional) {
+  return textField('name', optional)
+    .isLength({ min: 3 }).withMessage('Name must be at least 3 characters')
+    .isLength({ max: 50 }).withMessage('Name must not exceed 50 characters')
+    .matches(/^[a-zA-Z ]+$/).withMessage('Name can only contain letters and spaces');
+}
+
+function email(optional) {
+  return textField('email', optional).isEmail().withMessage('Invalid email address').bail().normalizeEmail();
+}
+
+function uniqueEmail(optional = false) {
+  return email(optional).custom((value, { req }) =>
+    !users.some(user => user.email === value && user.id !== req.params.id)
+  ).withMessage('Email already registered');
+}
+
+const bio = () => textField('bio', true).isLength({ max: 500 }).withMessage('Bio must not exceed 500 characters').escape();
 
 export const register = [
-  // TODO 2a: Require a name (trim, 3–50 letters/spaces), normalize and validate email.
-  // Reject an existing email using users in fixtures.js. Require 8+ password characters
-  // and uppercase, lowercase, digit and symbol. Check confirmPassword matches exactly.
-  // Keep passwords as typed. Trim and escape optional bio (max 500).
+  name(false), uniqueEmail(),
+  body('password').isString().withMessage('Password is required').bail()
+    .isLength({ min: 8 }).withMessage('Password must be at least 8 characters')
+    .matches(/^(?=[\s\S]*[a-z])(?=[\s\S]*[A-Z])(?=[\s\S]*\d)(?=[\s\S]*[^\w\s]|[\s\S]*_)/)
+    .withMessage('Password must contain uppercase, lowercase, number, and special character'),
+  body('confirmPassword').custom((value, { req }) => typeof value === 'string' && value === req.body.password)
+    .withMessage('Passwords do not match'),
+  bio()
 ];
 
 export const login = [
-  // TODO 2b: Validate normalized email and require a nonempty password.
+  email(false),
+  body('password').isString().bail().notEmpty().withMessage('Password is required')
 ];
 
-export const id = [
-  // TODO 2c: Check param("id") with isMongoId().
-];
-
+export const id = routeId('user');
 export const update = [
-  // TODO 2d: Make name, email, bio and avatar URL optional. Reuse registration field rules.
-  // Exclude req.params.id when checking email uniqueness.
+  name(true), uniqueEmail(true), bio(),
+  textField('avatar', true).isURL().withMessage('Avatar must be a valid URL')
 ];

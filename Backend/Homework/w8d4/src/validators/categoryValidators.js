@@ -1,15 +1,18 @@
-import { body, param } from 'express-validator';
+import { categories } from '../fixtures.js';
+import { textField, routeId } from './fields.js';
 
-export const create = [
-  // TODO 4a: Require name and slug (trim, 2–50). Allow lowercase letters, digits and hyphens in slug.
-  // Check slug uniqueness against categories in fixtures.js. Trim and escape text fields.
-  // Validate optional description (max 500) and color (# plus six hex digits).
-];
+function fields(optional) {
+  return [
+    textField('name', optional).isLength({ min: 2, max: 50 }).withMessage('Category name must be 2-50 characters').escape(),
+    textField('slug', optional).isLength({ min: 2, max: 50 }).withMessage('Slug must be 2-50 characters')
+      .matches(/^[a-z0-9-]+$/).withMessage('Slug can only contain lowercase letters, numbers, and hyphens')
+      .custom((slug, { req }) => !categories.some(category => category.slug === slug && category.id !== req.params.id))
+      .withMessage('Slug already exists'),
+    textField('description', true).isLength({ max: 500 }).withMessage('Description must not exceed 500 characters').escape(),
+    textField('color', true).matches(/^#[a-f\d]{6}$/i).withMessage('Color must be a valid hex color code')
+  ];
+}
 
-export const id = [
-  // TODO 4b: Check the category ID URL parameter.
-];
-
-export const update = [
-  // TODO 4c: Apply create rules only to supplied fields. Exclude the current ID in the slug lookup.
-];
+export const create = fields(false);
+export const update = fields(true);
+export const id = routeId('category');
