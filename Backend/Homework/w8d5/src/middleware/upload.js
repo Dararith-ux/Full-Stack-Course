@@ -51,7 +51,5 @@ const filterFile = (req, file, cb) => {
     }
 }
 
-const uploadSingle = multer({ storage: storage, limit: { fileSize: 5 * 1024 * 1024 }, fileFilter: filterFile })
-const uploadMultiple = multer({ storage: storage, limit: { fileSize: 5 * 1024 * 1024, files : 10 }, fileFilter: filterFile }).array('files', 10)
-
-export default { uploadSingle, uploadMultiple };
+export const uploadSingleMiddleware = multer({ storage: storage, limit: { fileSize: 5 * 1024 * 1024 }, fileFilter: filterFile }).single('image')
+export const uploadMultipleMiddleware = multer({ storage: storage, limit: { fileSize: 5 * 1024 * 1024, files : 10 }, fileFilter: filterFile }).array('files', 10)
