@@ -1,6 +1,6 @@
 import path from 'path';
 import fs from 'fs';
-import { promisify } from 'util';
+
 
 async function uploadSingle(req, res) {
     try {
@@ -43,11 +43,11 @@ async function uploadMultiple(req, res) {
             path: file.path
         }));
 
+        const legacy = req.path === '/multiple';
         res.status(201).json({
             success: true,
-            message: 'Files uploaded successfully',
-            count: filesData.length,
-            data: filesData
+            message: `${filesData.length} images uploaded successfully`,
+            ...(legacy ? { count: filesData.length, data: filesData } : { data: { count: filesData.length, files: filesData } })
         });
     }
     catch (error) {
@@ -58,3 +58,19 @@ async function uploadMultiple(req, res) {
 
 
 export { uploadSingle, uploadMultiple };
+
+export async function deleteImage(req, res, next) {
+    const { filename } = req.params;
+    if (!/^[a-zA-Z0-9_.-]+$/.test(filename) || filename.startsWith('.')) {
+        return res.status(400).json({ success: false, message: 'Invalid filename' });
+    }
+    for (const directory of ['uploads', 'uploads/posts', 'uploads/users']) {
+        try {
+            await fs.promises.unlink(path.join(directory, filename));
+            return res.json({ success: true, message: 'File deleted successfully', filename });
+        } catch (error) {
+            if (error.code !== 'ENOENT') return next(error);
+        }
+    }
+    res.status(404).json({ success: false, message: 'File not found' });
+}

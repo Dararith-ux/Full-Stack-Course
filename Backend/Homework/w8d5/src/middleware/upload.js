@@ -16,15 +16,7 @@ uploadsDir.forEach((dir) => {
 // storage configuration for multer
 const storage = multer.diskStorage({
     destination: function (req, file, cb) {
-        let uploadPath = 'uploads'
-
-        if (req.baseUrl.includes('users') || (req.originalUrl.includes('users'))) {
-            uploadPath = 'uploads/users';
-        }
-        if (req.baseUrl.includes('posts') || (req.originalUrl.includes('posts'))) {
-            uploadPath = 'uploads/posts';
-        }
-        cb(null, uploadPath);
+        cb(null, 'uploads');
     },
     filename: function (req, file, cb) {
         const sanitized = file.originalname.replace(/[^a-zA-Z0-9.-]/g, '_');
@@ -38,18 +30,15 @@ const storage = multer.diskStorage({
 })
 
 const filterFile = (req, file, cb) => {
-    const allowedExtension = /jpeg|jpg|png|gif|webp$/;
-
-    const extname = allowedExtension.test(path.extname(file.originalname).toLowerCase());
-
-    const mimetype = allowedExtension.test(file.mimetype);
-
-    if (extname && mimetype) {
+    const types = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.gif': 'image/gif', '.webp': 'image/webp' };
+    if (types[path.extname(file.originalname).toLowerCase()] === file.mimetype) {
         return cb(null, true);
     } else {
-        cb(new Error('Only images are allowed'));
+        cb(Object.assign(new Error('Choose a JPEG, PNG, GIF, or WebP image'), { status: 400 }));
     }
 }
 
-export const uploadSingleMiddleware = multer({ storage: storage, limit: { fileSize: 5 * 1024 * 1024 }, fileFilter: filterFile }).single('image')
-export const uploadMultipleMiddleware = multer({ storage: storage, limit: { fileSize: 5 * 1024 * 1024, files : 10 }, fileFilter: filterFile }).array('files', 10)
+export const uploadSingleMiddleware = multer({ storage: storage, limits: { fileSize: 5 * 1024 * 1024 }, fileFilter: filterFile }).single('image')
+const multiple = multer({ storage: storage, limits: { fileSize: 5 * 1024 * 1024, files : 10 }, fileFilter: filterFile });
+export const uploadMultipleMiddleware = multiple.array('images', 10);
+export const legacyMultipleMiddleware = multiple.array('files', 10);
