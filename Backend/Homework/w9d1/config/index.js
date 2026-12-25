@@ -1,11 +1,8 @@
-import dotenv from 'dotenv';
-import { fileURLToPath } from 'node:url';
+import env from './env.js';
 import { validate, integer, boolean } from './validate.js';
 
-const env = process.env.NODE_ENV ?? 'development';
-if (!['development', 'test', 'production'].includes(env)) throw new Error('Invalid NODE_ENV');
-dotenv.config({ path: fileURLToPath(new URL('../.env.' + env, import.meta.url)), quiet: true });
 const e = process.env;
+
 validate({ ...e, NODE_ENV: env });
 
 export default Object.freeze({
